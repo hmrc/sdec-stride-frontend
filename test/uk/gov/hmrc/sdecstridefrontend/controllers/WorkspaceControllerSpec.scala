@@ -15,6 +15,7 @@
  */
 
 package uk.gov.hmrc.sdecstridefrontend.controllers
+
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -25,8 +26,9 @@ import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
-import uk.gov.hmrc.sdecstridefrontend.models.{StaffAuth, TestStaff}
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
 class WorkspaceControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
@@ -42,14 +44,17 @@ class WorkspaceControllerSpec extends AnyWordSpec with Matchers with GuiceOneApp
   private val fakeRequest = FakeRequest("GET", "/sdec-stride-frontend")
   private val controller  = app.injector.instanceOf[WorkspaceController]
 
-  "GET /" should:
-    "return 200" in:
+  "GET /" should {
+    "return 200" in {
       val result = controller.onPageLoad(fakeRequest)
       status(result) mustBe Status.OK
+    }
 
-    "return HTML" in:
+    "return HTML" in {
       val result = controller.onPageLoad(fakeRequest)
       contentType(result) mustBe Some("text/html")
       charset(result) mustBe Some("utf-8")
+    }
+  }
 
 }

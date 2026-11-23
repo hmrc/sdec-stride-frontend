@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.sdecstridefrontend.models
+package uk.gov.hmrc.sdecstridefrontend.forms
 
 import play.api.libs.json.{Json, OFormat}
 
@@ -29,5 +29,5 @@ final case class RecipientDetails(
 )
 
 object RecipientDetails {
-  implicit val format: OFormat[RecipientDetails] = Json.format[RecipientDetails]
+  given format: OFormat[RecipientDetails] = Json.format[RecipientDetails]
 }

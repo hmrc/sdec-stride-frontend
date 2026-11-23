@@ -36,25 +36,16 @@ class ThreadDetailsControllerSpec extends AnyWordSpec with Matchers with GuiceOn
     app.injector.instanceOf[ThreadDetailsController]
 
   "onPageLoad" should {
-
     "return 200" in {
-      val request = FakeRequest(
-        "GET",
-        "/create-thread/thread-details"
-      )
-
-      val result = controller.onPageLoad(request)
+      val request = FakeRequest("GET", "/create-thread/thread-details")
+      val result  = controller.onPageLoad(request)
 
       status(result) mustBe Status.OK
     }
 
     "return HTML" in {
-      val request = FakeRequest(
-        "GET",
-        "/create-thread/thread-details"
-      )
-
-      val result = controller.onPageLoad(request)
+      val request = FakeRequest("GET", "/create-thread/thread-details")
+      val result  = controller.onPageLoad(request)
 
       contentType(result) mustBe Some("text/html")
       charset(result) mustBe Some("utf-8")
@@ -62,15 +53,9 @@ class ThreadDetailsControllerSpec extends AnyWordSpec with Matchers with GuiceOn
   }
 
   "onSubmit" should {
-
     "return BAD_REQUEST when the form is invalid" in {
-      val request =
-        FakeRequest(
-          "POST",
-          "/create-thread/thread-details"
-        ).withFormUrlEncodedBody()
-
-      val result = controller.onSubmit(request)
+      val request = FakeRequest("POST", "/create-thread/thread-details").withFormUrlEncodedBody()
+      val result  = controller.onSubmit(request)
 
       status(result) mustBe Status.BAD_REQUEST
     }
@@ -96,4 +81,5 @@ class ThreadDetailsControllerSpec extends AnyWordSpec with Matchers with GuiceOn
       )
     }
   }
+
 }
