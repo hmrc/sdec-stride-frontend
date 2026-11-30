@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -41,7 +42,7 @@ class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
           FakeRequest("GET", "/create-thread/thread-type")
         )
 
-      status(result) shouldBe Status.OK
+      status(result) mustBe Status.OK
     }
 
     "return HTML" in {
@@ -50,8 +51,8 @@ class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
           FakeRequest("GET", "/create-thread/thread-type")
         )
 
-      contentType(result) shouldBe Some("text/html")
-      charset(result)     shouldBe Some("utf-8")
+      contentType(result) mustBe Some("text/html")
+      charset(result) mustBe Some("utf-8")
     }
   }
 
@@ -63,7 +64,7 @@ class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
           FakeRequest("POST", "/create-thread/thread-type")
         )
 
-      status(result) shouldBe Status.BAD_REQUEST
+      status(result) mustBe Status.BAD_REQUEST
     }
 
     "redirect to ThreadDetails when Request is selected" in {
@@ -75,9 +76,9 @@ class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
             )
         )
 
-      status(result) shouldBe Status.SEE_OTHER
+      status(result) mustBe Status.SEE_OTHER
 
-      redirectLocation(result) shouldBe Some(
+      redirectLocation(result) mustBe Some(
         routes.ThreadDetailsController.onPageLoad().url
       )
     }
@@ -91,9 +92,9 @@ class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
             )
         )
 
-      status(result) shouldBe Status.SEE_OTHER
+      status(result) mustBe Status.SEE_OTHER
 
-      redirectLocation(result) shouldBe Some(
+      redirectLocation(result) mustBe Some(
         routes.ThreadTypeController.onPageLoad().url
       )
     }
@@ -107,9 +108,9 @@ class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
             )
         )
 
-      status(result) shouldBe Status.SEE_OTHER
+      status(result) mustBe Status.SEE_OTHER
 
-      redirectLocation(result) shouldBe Some(
+      redirectLocation(result) mustBe Some(
         routes.ThreadTypeController.onPageLoad().url
       )
     }

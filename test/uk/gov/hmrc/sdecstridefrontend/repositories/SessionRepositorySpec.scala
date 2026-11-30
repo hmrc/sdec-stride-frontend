@@ -17,12 +17,13 @@
 package uk.gov.hmrc.sdecstridefrontend.repositories
 
 import org.scalatest.concurrent.ScalaFutures
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.Configuration
 import uk.gov.hmrc.mongo.test.DefaultPlayMongoRepositorySupport
 import uk.gov.hmrc.sdecstridefrontend.config.AppConfig
-import uk.gov.hmrc.sdecstridefrontend.models.UserAnswers
+import uk.gov.hmrc.sdecstridefrontend.forms.UserAnswers
 
 import java.time.{Clock, Instant, ZoneOffset}
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -43,13 +44,13 @@ class SessionRepositorySpec
   "SessionRepository" should {
     "save and read back answers" in {
       repository.set(UserAnswers("id1")).futureValue
-      repository.get("id1").futureValue.map(_.id) shouldBe Some("id1")
+      repository.get("id1").futureValue.map(_.id) mustBe Some("id1")
     }
 
     "clear answers" in {
       repository.set(UserAnswers("id2")).futureValue
       repository.clear("id2").futureValue
-      repository.get("id2").futureValue shouldBe None
+      repository.get("id2").futureValue mustBe None
     }
   }
 }

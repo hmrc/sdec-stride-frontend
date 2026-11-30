@@ -17,9 +17,10 @@
 package uk.gov.hmrc.sdecstridefrontend.forms
 
 import org.scalatest.OptionValues.convertOptionToValuable
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import uk.gov.hmrc.sdecstridefrontend.models.{ThreadType, ThreadTypeOptions}
+import uk.gov.hmrc.sdecstridefrontend.forms.models.ThreadType
 
 class ThreadTypeFormProviderSpec extends AnyWordSpec with Matchers {
 
@@ -35,9 +36,9 @@ class ThreadTypeFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe false
+      result.hasErrors mustBe false
 
-      result.value shouldBe Some(
+      result.value mustBe Some(
         ThreadType(ThreadTypeOptions.Request)
       )
     }
@@ -50,9 +51,9 @@ class ThreadTypeFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe false
+      result.hasErrors mustBe false
 
-      result.value shouldBe Some(
+      result.value mustBe Some(
         ThreadType(ThreadTypeOptions.Send)
       )
     }
@@ -65,9 +66,9 @@ class ThreadTypeFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe false
+      result.hasErrors mustBe false
 
-      result.value shouldBe Some(
+      result.value mustBe Some(
         ThreadType(ThreadTypeOptions.SendAndRequest)
       )
     }
@@ -76,9 +77,9 @@ class ThreadTypeFormProviderSpec extends AnyWordSpec with Matchers {
       val result =
         form.bind(Map.empty[String, String])
 
-      result.hasErrors shouldBe true
+      result.hasErrors mustBe true
 
-      result.error("threadType").value.message shouldBe
+      result.error("threadType").value.message mustBe
         "label.select_what_you_need_to_do"
     }
 
@@ -90,7 +91,7 @@ class ThreadTypeFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe true
+      result.hasErrors mustBe true
     }
 
     "fill a ThreadType correctly" in {
@@ -99,7 +100,7 @@ class ThreadTypeFormProviderSpec extends AnyWordSpec with Matchers {
           ThreadType(ThreadTypeOptions.Request)
         )
 
-      filled("threadType").value shouldBe Some("Request")
+      filled("threadType").value mustBe Some("Request")
     }
   }
 }

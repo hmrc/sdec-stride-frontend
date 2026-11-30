@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.views.createthread
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.select.Elements
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -58,59 +59,59 @@ class RecipientDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
   "RecipientDetailsView" should {
 
     "have the Recipient details page title" in {
-      page.title() shouldBe s"$pageTitle - $serviceName - GOV.UK"
+      page.title() mustBe s"$pageTitle - $serviceName - GOV.UK"
     }
 
     "show a Recipient details h1" in {
       val h1Elements: Elements = page.getElementsByTag("h1")
-      h1Elements.size() shouldBe 1
-      h1Elements.text() shouldBe pageTitle
+      h1Elements.size() mustBe 1
+      h1Elements.text() mustBe pageTitle
     }
 
     "post the form to the submit route" in {
       val form = page.select("#main-content form")
-      form.attr("method") shouldBe "POST"
-      form.attr("action") shouldBe routes.RecipientDetailsController.onSubmit().url
+      form.attr("method") mustBe "POST"
+      form.attr("action") mustBe routes.RecipientDetailsController.onSubmit().url
     }
 
     textInputs.foreach { case (name, labelText) =>
       s"show a $labelText text input" in {
         val input = page.select(s"#main-content input#$name")
 
-        input.size()       shouldBe 1
-        input.attr("name") shouldBe name
-        input.attr("type") shouldBe "text"
+        input.size() mustBe 1
+        input.attr("name") mustBe name
+        input.attr("type") mustBe "text"
 
-        page.select(s"#main-content label[for=$name]").text() shouldBe labelText
+        page.select(s"#main-content label[for=$name]").text() mustBe labelText
       }
     }
 
     "show Yes/No radios for an existing case" in {
       val radios = page.select("#main-content .govuk-radios")
-      radios.select(".govuk-radios__label").eachText().asScala.toSeq shouldBe Seq("Yes", "No")
+      radios.select(".govuk-radios__label").eachText().asScala.toSeq mustBe Seq("Yes", "No")
     }
 
     "show a hint for the existing case radios" in {
-      page.select("#main-content #hasRelatedCase-hint").text() shouldBe
+      page.select("#main-content #hasRelatedCase-hint").text() mustBe
         "Select 'Yes' if this communication is linked to an existing case"
     }
 
     "show a case reference input inside the Yes conditional" in {
       val conditional = page.select("#main-content .govuk-radios__conditional")
-      conditional.select("input#caseReferenceNumber").size()      shouldBe 1
-      conditional.select("label[for=caseReferenceNumber]").text() shouldBe "Enter a case reference number"
+      conditional.select("input#caseReferenceNumber").size() mustBe 1
+      conditional.select("label[for=caseReferenceNumber]").text() mustBe "Enter a case reference number"
     }
 
     "show a hint for the case reference input" in {
-      page.select("#main-content #caseReferenceNumber-hint").text() shouldBe
+      page.select("#main-content #caseReferenceNumber-hint").text() mustBe
         "Add a reference number linked to the case. This could be a National Insurance number, a customer ID number or the UTR reference"
     }
 
     "show a Continue button" in {
       val button = page.select("#main-content .govuk-button")
-      button.size()               shouldBe 1
-      button.first().text()       shouldBe "Continue"
-      button.first().attr("type") shouldBe "submit"
+      button.size() mustBe 1
+      button.first().text() mustBe "Continue"
+      button.first().attr("type") mustBe "submit"
     }
 
   }

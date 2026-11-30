@@ -18,6 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend.views
 
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -36,12 +37,12 @@ class InsufficientRolesViewSpec extends AnyWordSpec with Matchers with GuiceOneA
 
   "InsufficientRoles Page" should {
     "have the title in the page" in {
-      page.title() shouldBe "Secure Document Exchange - sdec-stride-frontend - GOV.UK"
+      page.title() mustBe "Secure Document Exchange - sdec-stride-frontend - GOV.UK"
     }
 
     "show the insufficient roles" in {
       val mainPage = page.getElementById("main-content")
-      mainPage.getElementsByTag("h1").text() shouldBe "Insufficient Role"
+      mainPage.getElementsByTag("h1").text() mustBe "Insufficient Role"
     }
   }
 

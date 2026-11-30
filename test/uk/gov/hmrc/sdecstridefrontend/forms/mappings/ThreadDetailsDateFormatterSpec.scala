@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms.mappings
 
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.data.FormError
@@ -50,14 +51,14 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result shouldBe Right(LocalDate.of(2099, 12, 1))
+      result mustBe Right(LocalDate.of(2099, 12, 1))
     }
 
     "return allRequiredKey when all fields are missing" in {
       val result =
         formatter.bind("responseDate", Map.empty)
 
-      result shouldBe Left(
+      result mustBe Left(
         List(
           FormError(
             "responseDate",
@@ -76,7 +77,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result shouldBe Left(
+      result mustBe Left(
         List(
           FormError(
             "responseDate",
@@ -96,7 +97,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result shouldBe Left(
+      result mustBe Left(
         List(
           FormError(
             "responseDate.year",
@@ -117,7 +118,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result shouldBe Left(
+      result mustBe Left(
         List(
           FormError(
             "responseDate.year",
@@ -138,7 +139,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result shouldBe Left(
+      result mustBe Left(
         List(
           FormError(
             "responseDate.day",
@@ -159,7 +160,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result shouldBe Left(
+      result mustBe Left(
         List(
           FormError(
             "responseDate.month",
@@ -180,7 +181,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result shouldBe Left(
+      result mustBe Left(
         List(
           FormError(
             "responseDate.day",
@@ -197,7 +198,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
       formatter.unbind(
         "responseDate",
         LocalDate.of(2099, 12, 1)
-      ) shouldBe Map(
+      ) mustBe Map(
         "responseDate.day"   -> "1",
         "responseDate.month" -> "12",
         "responseDate.year"  -> "2099"
@@ -212,7 +213,7 @@ class ThreadDetailsDateFormatterSpec extends AnyWordSpec with Matchers {
       val formatter =
         new ThreadDetailsMonthFormatter("invalid")
 
-      formatter.unbind("month", 12) shouldBe Map(
+      formatter.unbind("month", 12) mustBe Map(
         "month" -> "12"
       )
     }

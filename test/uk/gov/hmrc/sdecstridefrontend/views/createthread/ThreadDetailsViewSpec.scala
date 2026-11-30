@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.views.createthread
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.select.Elements
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -64,22 +65,22 @@ class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
   "ThreadDetailsView" should {
 
     "have the Thread details page title" in {
-      page.title() shouldBe pageTitle
+      page.title() mustBe pageTitle
     }
 
     "have a unique H1 heading" in {
       val h1Elements: Elements = page.getElementsByTag("h1")
-      h1Elements.size() shouldBe 1
-      h1Elements.text() shouldBe pageTitle
+      h1Elements.size() mustBe 1
+      h1Elements.text() mustBe pageTitle
     }
 
     "post the form to the submit route" in {
       val formElement =
         page.select("#main-content form")
 
-      formElement.attr("method") shouldBe "POST"
+      formElement.attr("method") mustBe "POST"
 
-      formElement.attr("action") shouldBe
+      formElement.attr("action") mustBe
         routes.ThreadDetailsController.onSubmit().url
     }
 
@@ -88,30 +89,30 @@ class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
       val paragraphs =
         page.select(".sdec-recipient-banner__details p.govuk-body")
 
-      paragraphs.size() shouldBe 3
+      paragraphs.size() mustBe 3
 
-      paragraphs.get(0).text() shouldBe "Test User"
-      paragraphs.get(1).text() shouldBe "test.user@example.com"
-      paragraphs.get(2).text() shouldBe "07000000000"
+      paragraphs.get(0).text() mustBe "Test User"
+      paragraphs.get(1).text() mustBe "test.user@example.com"
+      paragraphs.get(2).text() mustBe "07000000000"
     }
 
     "display the message field" in {
-      page.select("#message").size() shouldBe 1
+      page.select("#message").size() mustBe 1
     }
 
     "display the response date fields" in {
-      page.select("input[name=responseDate.day]").size()   shouldBe 1
-      page.select("input[name=responseDate.month]").size() shouldBe 1
-      page.select("input[name=responseDate.year]").size()  shouldBe 1
+      page.select("input[name=responseDate.day]").size() mustBe 1
+      page.select("input[name=responseDate.month]").size() mustBe 1
+      page.select("input[name=responseDate.year]").size() mustBe 1
     }
 
     "display the Continue button" in {
       val button =
         page.select(".govuk-button")
 
-      button.size()               shouldBe 1
-      button.first().text()       shouldBe "Continue"
-      button.first().attr("type") shouldBe "submit"
+      button.size() mustBe 1
+      button.first().text() mustBe "Continue"
+      button.first().attr("type") mustBe "submit"
     }
   }
 }

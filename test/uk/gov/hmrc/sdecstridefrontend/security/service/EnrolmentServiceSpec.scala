@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.security.service
 import org.scalatest.OptionValues
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.funsuite.AnyFunSuite
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import play.api.Configuration
 import uk.gov.hmrc.sdecstridefrontend.config.EnrollmentConfig
@@ -38,11 +39,11 @@ class EnrolmentServiceSpec
   val sut = new EnrolmentService(config)
 
   test("verify a staff with sufficient enrollments") {
-    sut.verifyEnrollment(TestStaff.standardStaff) shouldBe true
+    sut.verifyEnrollment(TestStaff.standardStaff) mustBe true
   }
 
   test("fail to verify a staff with no sdec") {
-    sut.verifyEnrollment(TestStaff.insufficientRoleStaff) shouldBe false
+    sut.verifyEnrollment(TestStaff.insufficientRoleStaff) mustBe false
   }
 
   test("should extract staff") {
@@ -53,7 +54,7 @@ class EnrolmentServiceSpec
       Some(TestStaff.standardStaff.name)
     )
 
-    staff.value shouldBe TestStaff.standardStaff
+    staff.value mustBe TestStaff.standardStaff
   }
 
   test("should return none when one of the values does not exist") {
@@ -64,6 +65,6 @@ class EnrolmentServiceSpec
       None
     )
 
-    staff shouldBe None
+    staff mustBe None
   }
 }

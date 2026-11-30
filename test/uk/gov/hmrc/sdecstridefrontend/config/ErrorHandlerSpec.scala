@@ -17,6 +17,7 @@
 package uk.gov.hmrc.sdecstridefrontend.config
 
 import org.scalatest.concurrent.ScalaFutures
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -36,4 +37,4 @@ class ErrorHandlerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuit
   "standardErrorTemplate" should:
     "render HTML" in:
       val html = handler.standardErrorTemplate("title", "heading", "message")(fakeRequest).futureValue
-      html.contentType shouldBe "text/html"
+      html.contentType mustBe "text/html"
