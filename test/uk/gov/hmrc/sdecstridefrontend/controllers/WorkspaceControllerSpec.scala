@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers
 import org.scalatest.matchers.should.Matchers
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.Application
@@ -44,11 +45,11 @@ class WorkspaceControllerSpec extends AnyWordSpec with Matchers with GuiceOneApp
   "GET /" should:
     "return 200" in:
       val result = controller.onPageLoad(fakeRequest)
-      status(result) shouldBe Status.OK
+      status(result) mustBe Status.OK
 
     "return HTML" in:
       val result = controller.onPageLoad(fakeRequest)
-      contentType(result) shouldBe Some("text/html")
-      charset(result)     shouldBe Some("utf-8")
+      contentType(result) mustBe Some("text/html")
+      charset(result)     mustBe Some("utf-8")
 
 }

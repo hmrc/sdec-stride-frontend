@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.views
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.scalatest.matchers.should.Matchers
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.MessagesApi
@@ -41,15 +42,15 @@ class ErrorTemplateViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
 
   "ErrorTemplate" should {
     "populate the title of the page with the pageTitle input" in {
-      page.title() shouldBe title
+      page.title() mustBe title
     }
 
     "populate the heading using the heading input" in {
-      page.getElementsByClass("govuk-heading-xl").html shouldBe heading
+      page.getElementsByClass("govuk-heading-xl").html mustBe heading
     }
 
     "populate the body of the page with the message input" in {
-      page.getElementsByClass("govuk-body").html shouldBe message
+      page.getElementsByClass("govuk-body").html mustBe message
     }
   }
 

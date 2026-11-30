@@ -18,10 +18,11 @@ package uk.gov.hmrc.sdecstridefrontend.forms
 
 import org.scalatest.OptionValues
 import org.scalatest.matchers.must.Matchers
-import org.scalatest.matchers.should.Matchers.shouldBe
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import play.api.data.FormError
+import org.scalatest.matchers.must.Matchers.mustBe
 
 import scala.collection.immutable.Seq
 
@@ -43,8 +44,8 @@ class RecipientDetailsFormProviderSpec
       )
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
-      boundForm.data      shouldBe formData
-      boundForm.hasErrors shouldBe false
+      boundForm.data      mustBe formData
+      boundForm.hasErrors mustBe false
     }
 
     "return a Form with errors if given a firstName that is longer than 20 characters" in {
@@ -59,8 +60,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors          shouldBe true
-      boundForm.error("firstName") shouldBe Some(
+      boundForm.hasErrors          mustBe true
+      boundForm.error("firstName") mustBe Some(
         FormError("firstName", List("label.name_must_be_between_2_and_20_characters"), Seq(20))
       )
     }
@@ -77,8 +78,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors         shouldBe true
-      boundForm.error("lastName") shouldBe Some(
+      boundForm.hasErrors         mustBe true
+      boundForm.error("lastName") mustBe Some(
         FormError("lastName", Seq("label.name_must_be_between_2_and_20_characters"), Seq(20))
       )
     }
@@ -95,8 +96,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors      shouldBe true
-      boundForm.error("email") shouldBe Some(
+      boundForm.hasErrors      mustBe true
+      boundForm.error("email") mustBe Some(
         FormError(
           "email",
           List("label.enter_an_email_address_in_the_correct_format_"),
@@ -119,8 +120,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors            shouldBe true
-      boundForm.error("phoneNumber") shouldBe Some(
+      boundForm.hasErrors            mustBe true
+      boundForm.error("phoneNumber") mustBe Some(
         FormError(
           "phoneNumber",
           List("label.enter_a_mobile_number_in_the_correct_format_"),
@@ -141,8 +142,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors                        shouldBe true
-      boundForm.error("nationalInsuranceNumber") shouldBe Some(
+      boundForm.hasErrors                        mustBe true
+      boundForm.error("nationalInsuranceNumber") mustBe Some(
         FormError(
           "nationalInsuranceNumber",
           List("label.enter_a_national_insurance_number_in_the_correct_format"),
@@ -165,8 +166,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors               shouldBe true
-      boundForm.error("hasRelatedCase") shouldBe Some(FormError("hasRelatedCase", List("error.boolean"), Seq()))
+      boundForm.hasErrors               mustBe true
+      boundForm.error("hasRelatedCase") mustBe Some(FormError("hasRelatedCase", List("error.boolean"), Seq()))
     }
 
     "return a Form with errors if given missing firstName" in {
@@ -180,8 +181,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors          shouldBe true
-      boundForm.error("firstName") shouldBe Some(FormError("firstName", List("label.enter_a_first_name"), Seq()))
+      boundForm.hasErrors          mustBe true
+      boundForm.error("firstName") mustBe Some(FormError("firstName", List("label.enter_a_first_name"), Seq()))
     }
 
     "return a Form with errors if given missing lastName" in {
@@ -195,8 +196,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors         shouldBe true
-      boundForm.error("lastName") shouldBe Some(FormError("lastName", List("label.enter_a_last_name"), Seq()))
+      boundForm.hasErrors         mustBe true
+      boundForm.error("lastName") mustBe Some(FormError("lastName", List("label.enter_a_last_name"), Seq()))
     }
 
     "return a Form with errors if given missing email" in {
@@ -210,8 +211,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors      shouldBe true
-      boundForm.error("email") shouldBe Some(FormError("email", List("label.enter_an_email_address"), Seq()))
+      boundForm.hasErrors      mustBe true
+      boundForm.error("email") mustBe Some(FormError("email", List("label.enter_an_email_address"), Seq()))
     }
 
     "return a Form with errors if given missing phoneNumber" in {
@@ -225,8 +226,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors            shouldBe true
-      boundForm.error("phoneNumber") shouldBe Some(
+      boundForm.hasErrors            mustBe true
+      boundForm.error("phoneNumber") mustBe Some(
         FormError("phoneNumber", List("label.enter_a_mobile_number"), Seq())
       )
     }
@@ -242,8 +243,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors                        shouldBe true
-      boundForm.error("nationalInsuranceNumber") shouldBe Some(
+      boundForm.hasErrors                        mustBe true
+      boundForm.error("nationalInsuranceNumber") mustBe Some(
         FormError("nationalInsuranceNumber", List("label.enter_a_national_insurance_number"), Seq())
       )
     }
@@ -259,8 +260,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors               shouldBe true
-      boundForm.error("hasRelatedCase") shouldBe Some(
+      boundForm.hasErrors               mustBe true
+      boundForm.error("hasRelatedCase") mustBe Some(
         FormError("hasRelatedCase", List("label.select_yes_or_no"), Seq())
       )
     }
@@ -278,8 +279,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.data      shouldBe formData
-      boundForm.hasErrors shouldBe false
+      boundForm.data      mustBe formData
+      boundForm.hasErrors mustBe false
     }
 
     "return a Form with errors if form data with hasRelatedCase=true but no caseReferenceNumber " in {
@@ -294,8 +295,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors                    shouldBe true
-      boundForm.error("caseReferenceNumber") shouldBe Some(
+      boundForm.hasErrors                    mustBe true
+      boundForm.error("caseReferenceNumber") mustBe Some(
         FormError(
           "caseReferenceNumber",
           List("label.enter_a_case_reference_number"),
@@ -317,8 +318,8 @@ class RecipientDetailsFormProviderSpec
       val recipientDetailsFormProvider = RecipientDetailsFormProvider()
       val boundForm                    = recipientDetailsFormProvider().bind(formData)
 
-      boundForm.hasErrors                    shouldBe true
-      boundForm.error("caseReferenceNumber") shouldBe Some(
+      boundForm.hasErrors                    mustBe true
+      boundForm.error("caseReferenceNumber") mustBe Some(
         FormError(
           "caseReferenceNumber",
           List("label.number_must_only_include_letters_a_to_z_and_numbers_0_to_9"),

@@ -17,6 +17,7 @@
 package uk.gov.hmrc.sdecstridefrontend.controllers
 
 import org.scalatest.matchers.should.Matchers
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.http.Status
 import play.api.inject.guice.GuiceApplicationBuilder
@@ -32,7 +33,7 @@ class InsufficientRolesControllerSpec extends AnyWordSpec with Matchers {
   "GET" should {
     "return 200" in {
       val result = controller.get(request)
-      status(result) shouldBe Status.OK
+      status(result) mustBe Status.OK
     }
   }
 

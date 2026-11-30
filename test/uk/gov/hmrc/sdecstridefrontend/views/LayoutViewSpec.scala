@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.views
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.scalatest.matchers.should.Matchers
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.MessagesApi
@@ -42,23 +43,23 @@ class LayoutViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
   "Layout Page" should {
     "have the title in the page" in {
-      page.title() shouldBe title
+      page.title() mustBe title
     }
 
     "populate the main content html element with contentBlock input" in {
-      page.body().getElementsByTag("main").html() shouldBe contentBlock
+      page.body().getElementsByTag("main").html() mustBe contentBlock
     }
 
-    "have the black link when given showBackLink=true (default value)" in {
-      page.body().getElementsByClass("govuk-back-link").hasText shouldBe true
+    "have the back link when given showBackLink=true (default value)" in {
+      page.body().getElementsByClass("govuk-back-link").hasText mustBe true
     }
 
-    "not have the black link when given showBackLink=false" in {
-      val pageWithBlackLinkFalse =
+    "not have the back link when given showBackLink=false" in {
+      val pageWithBackLinkFalse =
         Jsoup.parse(
           view(pageTitle = title, showBackLink = false)(contentBlock = Html(contentBlock))(using request, messages).body
         )
-      pageWithBlackLinkFalse.body().getElementsByClass("govuk-back-link").hasText shouldBe false
+      pageWithBackLinkFalse.body().getElementsByClass("govuk-back-link").hasText mustBe false
     }
   }
 }

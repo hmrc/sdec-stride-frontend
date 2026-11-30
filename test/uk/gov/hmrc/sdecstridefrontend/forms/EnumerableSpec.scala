@@ -18,6 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend.forms
 
 import org.scalatest.OptionValues
 import org.scalatest.matchers.should.Matchers
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import uk.gov.hmrc.sdecstridefrontend.helpers.TestEnum
 import uk.gov.hmrc.sdecstridefrontend.helpers.TestEnum.{TestFailure, TestSuccess}
@@ -28,12 +29,12 @@ class EnumerableSpec extends AnyWordSpec with Matchers with OptionValues {
     val enumerable = Enumerable(TestEnum.values.map(anEnum => anEnum.toString -> anEnum).toSeq*)
     "return the correct value for an existing name" in {
 
-      enumerable.withName("TestSuccess").value shouldBe TestSuccess
-      enumerable.withName("TestFailure").value shouldBe TestFailure
+      enumerable.withName("TestSuccess").value mustBe TestSuccess
+      enumerable.withName("TestFailure").value mustBe TestFailure
     }
 
     "return none when the enum is not an existing name" in {
-      enumerable.withName("Success").isDefined shouldBe false
+      enumerable.withName("Success") mustBe None
     }
   }
 }

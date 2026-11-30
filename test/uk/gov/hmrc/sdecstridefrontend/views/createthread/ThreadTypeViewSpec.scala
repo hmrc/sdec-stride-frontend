@@ -17,6 +17,7 @@
 package uk.gov.hmrc.sdecstridefrontend.views.createthread
 
 import org.jsoup.Jsoup
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.jsoup.nodes.Document
 import org.jsoup.select.Elements
 import org.scalatest.matchers.should.Matchers
@@ -48,29 +49,29 @@ class ThreadTypeViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSu
 
   "ThreadTypeView" should {
     "have a title" in {
-      page.title() shouldBe s"$pageTitle - $serviceName - GOV.UK"
+      page.title() mustBe s"$pageTitle - $serviceName - GOV.UK"
     }
 
     "have a unique H1 heading" in {
       val h1Elements: Elements = page.getElementsByTag("h1")
-      h1Elements.size() shouldBe 1
-      h1Elements.text() shouldBe pageTitle
+      h1Elements.size() mustBe 1
+      h1Elements.text() mustBe pageTitle
     }
 
     "show a Radio Selection for choosing the Thread Type with hints" in {
       val radioButtons = page.select("#main-content .govuk-radios")
 
-      radioButtons.size() shouldBe 1
+      radioButtons.size() mustBe 1
 
       val radioOptions = radioButtons.select(".govuk-radios__item")
 
-      radioOptions.select(".govuk-radios__label").eachText().asScala.toSeq shouldBe Seq(
+      radioOptions.select(".govuk-radios__label").eachText().asScala.toSeq mustBe Seq(
         "Send file(s)",
         "Request file(s)",
         "Send and request file(s)"
       )
 
-      radioOptions.select(".govuk-radios__hint").eachText().asScala.toSeq shouldBe Seq(
+      radioOptions.select(".govuk-radios__hint").eachText().asScala.toSeq mustBe Seq(
         "You must include at least one file and a message. The recipient cannot respond.",
         "You must include a message and the recipient must respond with their file(s) and a message.",
         "You must include a file and a message and the recipient must respond with their file(s) and a message."
@@ -79,9 +80,9 @@ class ThreadTypeViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSu
 
     "show a Continue button" in {
       val button = page.select("#main-content .govuk-button")
-      button.size()               shouldBe 1
-      button.first().text()       shouldBe "Continue"
-      button.first().attr("type") shouldBe "submit"
+      button.size()               mustBe 1
+      button.first().text()       mustBe "Continue"
+      button.first().attr("type") mustBe "submit"
     }
   }
 }

@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.views
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.scalatest.matchers.should.Matchers
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.MessagesApi
@@ -36,17 +37,17 @@ class WorkspaceViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
 
   "WorkspaceView" should:
     "have the Workspace page title" in:
-      page().title() shouldBe "Workspace"
+      page().title() mustBe "Workspace"
 
     "show a Workspace h1" in:
       val main = page().getElementById("main-content")
-      main.getElementsByTag("h1").text() shouldBe "Workspace"
+      main.getElementsByTag("h1").text() mustBe "Workspace"
 
     "show a single Create New Thread button linking to Recipient Details" in:
       val main    = page().getElementById("main-content")
       val buttons = main.getElementsByClass("govuk-button")
-      buttons.size()               shouldBe 1
-      buttons.first().text()       shouldBe "Create new thread"
-      buttons.first().attr("href") shouldBe "/sdec-stride-frontend/create-thread/recipient-details"
+      buttons.size()               mustBe 1
+      buttons.first().text()       mustBe "Create new thread"
+      buttons.first().attr("href") mustBe "/sdec-stride-frontend/create-thread/recipient-details"
 
 }

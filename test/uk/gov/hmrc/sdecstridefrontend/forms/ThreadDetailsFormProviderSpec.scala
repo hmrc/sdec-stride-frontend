@@ -18,6 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend.forms
 
 import org.scalatest.OptionValues.convertOptionToValuable
 import org.scalatest.matchers.should.Matchers
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.i18n.{Lang, MessagesImpl}
 import play.api.test.Helpers.stubMessagesApi
@@ -45,7 +46,7 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe false
+      result.hasErrors mustBe false
     }
 
     "fail when message is missing" in {
@@ -58,9 +59,9 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe true
+      result.hasErrors mustBe true
 
-      result.error("message").value.message shouldBe
+      result.error("message").value.message mustBe
         "label.enter_a_message"
     }
 
@@ -75,9 +76,9 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe true
+      result.hasErrors mustBe true
 
-      result.error("message").value.message shouldBe
+      result.error("message").value.message mustBe
         "label.message_must_be_1000_characters_or_less"
     }
 
@@ -94,7 +95,7 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe true
+      result.hasErrors mustBe true
 
       result.errors.map(_.message) should contain(
         "label.the_response_date_must_be_in_the_future"
@@ -114,7 +115,7 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      result.hasErrors shouldBe false
+      result.hasErrors mustBe false
     }
 
     "unbind a valid ThreadDetails instance" in {
@@ -126,7 +127,7 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
           )
         )
 
-      bound("message").value shouldBe Some("Hello")
+      bound("message").value mustBe Some("Hello")
     }
   }
 }
