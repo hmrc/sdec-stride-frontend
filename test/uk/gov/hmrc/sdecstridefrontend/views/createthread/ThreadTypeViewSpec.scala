@@ -17,9 +17,9 @@
 package uk.gov.hmrc.sdecstridefrontend.views.createthread
 
 import org.jsoup.Jsoup
-import org.scalatest.matchers.must.Matchers.mustBe
 import org.jsoup.nodes.Document
 import org.jsoup.select.Elements
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -80,8 +80,8 @@ class ThreadTypeViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSu
 
     "show a Continue button" in {
       val button = page.select("#main-content .govuk-button")
-      button.size()               mustBe 1
-      button.first().text()       mustBe "Continue"
+      button.size() mustBe 1
+      button.first().text() mustBe "Continue"
       button.first().attr("type") mustBe "submit"
     }
   }

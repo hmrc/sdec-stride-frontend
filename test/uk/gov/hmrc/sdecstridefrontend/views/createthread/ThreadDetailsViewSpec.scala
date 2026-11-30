@@ -19,8 +19,8 @@ package uk.gov.hmrc.sdecstridefrontend.views.createthread
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.select.Elements
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.data.Form
@@ -101,17 +101,17 @@ class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
     }
 
     "display the response date fields" in {
-      page.select("input[name=responseDate.day]").size()   mustBe 1
+      page.select("input[name=responseDate.day]").size() mustBe 1
       page.select("input[name=responseDate.month]").size() mustBe 1
-      page.select("input[name=responseDate.year]").size()  mustBe 1
+      page.select("input[name=responseDate.year]").size() mustBe 1
     }
 
     "display the Continue button" in {
       val button =
         page.select(".govuk-button")
 
-      button.size()               mustBe 1
-      button.first().text()       mustBe "Continue"
+      button.size() mustBe 1
+      button.first().text() mustBe "Continue"
       button.first().attr("type") mustBe "submit"
     }
   }

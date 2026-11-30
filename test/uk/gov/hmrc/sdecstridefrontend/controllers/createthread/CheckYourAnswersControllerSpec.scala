@@ -16,8 +16,8 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.Application
@@ -47,7 +47,7 @@ class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with Guic
       val result = controller.onPageLoad(fakeRequest)
 
       contentType(result) mustBe Some("text/html")
-      charset(result)     mustBe Some("utf-8")
+      charset(result) mustBe Some("utf-8")
     }
   }
 }

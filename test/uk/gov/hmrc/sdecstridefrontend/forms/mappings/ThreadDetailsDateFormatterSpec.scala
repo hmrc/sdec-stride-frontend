@@ -16,8 +16,8 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms.mappings
 
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.data.FormError
 import play.api.i18n.{Lang, MessagesImpl}

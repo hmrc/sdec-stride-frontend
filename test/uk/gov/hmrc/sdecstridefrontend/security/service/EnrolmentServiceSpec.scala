@@ -19,8 +19,8 @@ package uk.gov.hmrc.sdecstridefrontend.security.service
 import org.scalatest.OptionValues
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.funsuite.AnyFunSuite
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import play.api.Configuration
 import uk.gov.hmrc.sdecstridefrontend.config.EnrollmentConfig
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.ApplicationConfigBuilder

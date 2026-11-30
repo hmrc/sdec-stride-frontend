@@ -52,7 +52,7 @@ class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
         )
 
       contentType(result) mustBe Some("text/html")
-      charset(result)     mustBe Some("utf-8")
+      charset(result) mustBe Some("utf-8")
     }
   }
 

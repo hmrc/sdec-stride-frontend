@@ -18,8 +18,8 @@ package uk.gov.hmrc.sdecstridefrontend.views
 
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.MessagesApi
@@ -46,8 +46,8 @@ class WorkspaceViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
     "show a single Create New Thread button linking to Recipient Details" in:
       val main    = page().getElementById("main-content")
       val buttons = main.getElementsByClass("govuk-button")
-      buttons.size()               mustBe 1
-      buttons.first().text()       mustBe "Create new thread"
+      buttons.size() mustBe 1
+      buttons.first().text() mustBe "Create new thread"
       buttons.first().attr("href") mustBe "/sdec-stride-frontend/create-thread/recipient-details"
 
 }

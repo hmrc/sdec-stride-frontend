@@ -18,8 +18,8 @@ package uk.gov.hmrc.sdecstridefrontend.security.action
 
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.funsuite.AnyFunSuite
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import play.api.Environment
 import play.api.inject.bind
 import play.api.mvc.*
@@ -95,7 +95,7 @@ class StrideAuthSpec extends AnyFunSuite with Matchers with ScalaFutures with Ap
 
     val result: Future[Result] = auth.authorisedFromStride(action).apply(request)
     whenReady(result) { r =>
-      r.header.status          mustBe Status.SEE_OTHER
+      r.header.status mustBe Status.SEE_OTHER
       redirectLocation(result) mustBe Some("/sdec-stride-frontend/insufficient-roles")
     }
   }

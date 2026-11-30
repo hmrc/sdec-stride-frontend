@@ -17,8 +17,8 @@
 package uk.gov.hmrc.sdecstridefrontend.forms
 
 import org.scalatest.OptionValues
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import uk.gov.hmrc.sdecstridefrontend.helpers.TestEnum
 import uk.gov.hmrc.sdecstridefrontend.helpers.TestEnum.{TestFailure, TestSuccess}

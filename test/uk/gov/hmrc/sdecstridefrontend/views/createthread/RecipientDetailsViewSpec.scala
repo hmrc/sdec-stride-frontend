@@ -19,8 +19,8 @@ package uk.gov.hmrc.sdecstridefrontend.views.createthread
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.select.Elements
-import org.scalatest.matchers.should.Matchers
 import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.data.Form
@@ -78,7 +78,7 @@ class RecipientDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
       s"show a $labelText text input" in {
         val input = page.select(s"#main-content input#$name")
 
-        input.size()       mustBe 1
+        input.size() mustBe 1
         input.attr("name") mustBe name
         input.attr("type") mustBe "text"
 
@@ -98,7 +98,7 @@ class RecipientDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
 
     "show a case reference input inside the Yes conditional" in {
       val conditional = page.select("#main-content .govuk-radios__conditional")
-      conditional.select("input#caseReferenceNumber").size()      mustBe 1
+      conditional.select("input#caseReferenceNumber").size() mustBe 1
       conditional.select("label[for=caseReferenceNumber]").text() mustBe "Enter a case reference number"
     }
 
@@ -109,8 +109,8 @@ class RecipientDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
 
     "show a Continue button" in {
       val button = page.select("#main-content .govuk-button")
-      button.size()               mustBe 1
-      button.first().text()       mustBe "Continue"
+      button.size() mustBe 1
+      button.first().text() mustBe "Continue"
       button.first().attr("type") mustBe "submit"
     }
 

@@ -39,7 +39,7 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
   private val fakeRequest = FakeRequest("GET", "/sdec-stride-frontend")
     .withFormUrlEncodedBody(
       "firstName" -> "John",
-      "lastName" -> "Doe"
+      "lastName"  -> "Doe"
     )
   private val controller = app.injector.instanceOf[RecipientDetailsController]
 
@@ -59,12 +59,12 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
     "return 303 See Other when sent a POST with valid form" in {
       val fakeRequestWithFormData = fakeRequest
         .withFormUrlEncodedBody(
-          "firstName" -> "John",
-          "lastName" -> "Doe",
-          "email" -> "john.doe@hmrc.com",
-          "phoneNumber" -> "07777777777",
+          "firstName"               -> "John",
+          "lastName"                -> "Doe",
+          "email"                   -> "john.doe@hmrc.com",
+          "phoneNumber"             -> "07777777777",
           "nationalInsuranceNumber" -> "AB123456C",
-          "hasRelatedCase" -> "false"
+          "hasRelatedCase"          -> "false"
         )
       val result = controller.onSubmit()(fakeRequestWithFormData)
       status(result) mustBe Status.SEE_OTHER
@@ -75,13 +75,13 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
       val failingRecipientDetailsFormProvider = new RecipientDetailsFormProvider {
         override def apply(): Form[RecipientDetails] = Form(
           mapping(
-            "firstName" -> mappingText,
-            "lastName" -> mappingText,
-            "email" -> mappingText,
-            "phoneNumber" -> mappingText,
+            "firstName"               -> mappingText,
+            "lastName"                -> mappingText,
+            "email"                   -> mappingText,
+            "phoneNumber"             -> mappingText,
             "nationalInsuranceNumber" -> mappingText,
-            "hasRelatedCase" -> Forms.boolean,
-            "caseReferenceNumber" -> optional(mappingText)
+            "hasRelatedCase"          -> Forms.boolean,
+            "caseReferenceNumber"     -> optional(mappingText)
           )(RecipientDetails.apply)(rd =>
             Some(
               (
@@ -94,7 +94,8 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
                 rd.caseReferenceNumber
               )
             )
-          ).verifying("error.always_fails", _ => false))
+          ).verifying("error.always_fails", _ => false)
+        )
       }
 
       val alwaysFailingApp = new GuiceApplicationBuilder()
@@ -105,10 +106,10 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
 
       val fakeRequestWithFormData = fakeRequest
         .withFormUrlEncodedBody(
-          "firstName" -> "John",
-          "lastName" -> "Doe",
-          "email" -> "john.doe@hmrc.com",
-          "phoneNumber" -> "07777777777",
+          "firstName"               -> "John",
+          "lastName"                -> "Doe",
+          "email"                   -> "john.doe@hmrc.com",
+          "phoneNumber"             -> "07777777777",
           "nationalInsuranceNumber" -> "AB123456C"
         )
       val result = alwaysFailingController.onSubmit()(fakeRequestWithFormData)
