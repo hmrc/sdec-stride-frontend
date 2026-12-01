@@ -73,6 +73,7 @@ label.use_this_space_to_request_any_files_or_information = Use this space to req
 
 label.enter_a_message = Enter a message
 label.message_must_be_1000_characters_or_less = Message must be 1,000 characters or less. You have {0} characters too many
+label.message_must_be_500_characters_or_less = The message must be 500 characters or less
 
 label.when_do_you_need_a_reply = When do you need a reply?
 label.enter_a_deadline_for_a_response_from_your_recipient = Enter a deadline for a response from your recipient. Use a realistic deadline which gives them time to respond.
@@ -88,3 +89,5 @@ label.enter_the_year_using_4_digits = Enter the year using 4 digits
 label.the_response_date_must_be_in_the_future = The response date must be in the future
 
 label.check_your_answers = Check your answers
+
+label.send_an_update = Send an update
