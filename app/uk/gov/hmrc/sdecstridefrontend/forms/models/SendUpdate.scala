@@ -16,8 +16,12 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms.models
 
+import play.api.libs.json.{Json, OFormat}
+
 final case class SendUpdate(
   message: String
 )
 
-object SendUpdate {}
+object SendUpdate {
+  given format: OFormat[SendUpdate] = Json.format[SendUpdate]
+}

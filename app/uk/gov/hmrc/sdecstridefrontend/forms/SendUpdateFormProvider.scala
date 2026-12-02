@@ -16,14 +16,11 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms
 
+import play.api.data.Form
 import play.api.data.Forms.*
-import play.api.data.format.Formatter
 import play.api.data.validation.Constraint
-import play.api.data.{Form, FormError, Mapping}
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 import uk.gov.hmrc.sdecstridefrontend.forms.models.SendUpdate
-import uk.gov.hmrc.sdecstridefrontend.forms.validators.Validation
-import uk.gov.hmrc.sdecstridefrontend.models.RecipientDetails
 
 import javax.inject.Inject
 
@@ -32,7 +29,7 @@ class SendUpdateFormProvider @Inject extends Mappings {
   def apply(): Form[SendUpdate] = Form(
     mapping(
       "message" -> text("label.enter_a_message")
-        .verifying(maxLength(500, "label.message_must_be_500_characters_or_less"))
+        .verifying(maxLength(1000, "label.message_must_be_1000_characters_or_less"))
     )(SendUpdate.apply)(su => Some(su.message))
   )
 
