@@ -20,9 +20,9 @@ import play.api.data.Forms.*
 import play.api.data.format.Formatter
 import play.api.data.validation.Constraint
 import play.api.data.{Form, FormError, Mapping}
+import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetails
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 import uk.gov.hmrc.sdecstridefrontend.forms.validators.Validation
-import uk.gov.hmrc.sdecstridefrontend.models.RecipientDetails
 
 import javax.inject.Inject
 
@@ -83,16 +83,16 @@ class RecipientDetailsFormProvider @Inject() extends Mappings {
         .transform[String](formatNino, identity),
       "hasRelatedCase"      -> boolean("label.select_yes_or_no"),
       "caseReferenceNumber" -> caseReferenceMapping
-    )(RecipientDetails.apply)(rd =>
+    )(RecipientDetails.apply)(recipientDetails =>
       Some(
         (
-          rd.firstName,
-          rd.lastName,
-          rd.email,
-          rd.phoneNumber,
-          rd.nationalInsuranceNumber,
-          rd.hasRelatedCase,
-          rd.caseReferenceNumber
+          recipientDetails.firstName,
+          recipientDetails.lastName,
+          recipientDetails.email,
+          recipientDetails.phoneNumber,
+          recipientDetails.nationalInsuranceNumber,
+          recipientDetails.hasRelatedCase,
+          recipientDetails.caseReferenceNumber
         )
       )
     )

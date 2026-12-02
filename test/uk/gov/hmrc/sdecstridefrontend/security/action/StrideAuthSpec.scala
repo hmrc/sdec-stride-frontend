@@ -29,8 +29,9 @@ import play.mvc.Http.Status
 import uk.gov.hmrc.auth.core.retrieve.{Credentials, Name}
 import uk.gov.hmrc.auth.core.{AuthConnector, Enrolments}
 import uk.gov.hmrc.sdecstridefrontend.config.LoginConfig
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.{ApplicationConfigBuilder, TestAuthConnector}
-import uk.gov.hmrc.sdecstridefrontend.models.{StaffAuth, TestStaff}
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
 import uk.gov.hmrc.sdecstridefrontend.security.service.EnrolmentServiceAlgebra
 
 import scala.concurrent.ExecutionContext.Implicits.global

@@ -17,7 +17,6 @@
 package uk.gov.hmrc.sdecstridefrontend.config
 
 import org.scalatest.concurrent.ScalaFutures
-import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -25,7 +24,7 @@ import play.api.Application
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 
-class ErrorHandlerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite with ScalaFutures:
+class ErrorHandlerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite with ScalaFutures {
 
   override def fakeApplication(): Application =
     new GuiceApplicationBuilder()
@@ -34,7 +33,11 @@ class ErrorHandlerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuit
   private val fakeRequest = FakeRequest("GET", "/")
   private val handler     = app.injector.instanceOf[ErrorHandler]
 
-  "standardErrorTemplate" should:
-    "render HTML" in:
-      val html = handler.standardErrorTemplate("title", "heading", "message")(fakeRequest).futureValue
-      html.contentType mustBe "text/html"
+  "standardErrorTemplate" should {
+    "render HTML" in {
+      val html = handler.standardErrorTemplate("title", "heading", "message")(using fakeRequest).futureValue
+      html.contentType shouldBe "text/html"
+    }
+  }
+
+}
