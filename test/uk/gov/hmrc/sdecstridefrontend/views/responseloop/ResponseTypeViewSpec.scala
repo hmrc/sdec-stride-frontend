@@ -92,7 +92,7 @@ class ResponseTypeViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPer
         "You must include at least one file and a message. The recipient cannot respond.",
         "You must include a message and the recipient must respond with their file(s) and a message.",
         "You must include a file and a message and the recipient must respond with their file(s) and a message.",
-        "Add an update to the thread - the recipient doesn't have to reply",
+        "Add an update to the thread - the recipient doesn`t have to reply",
         "You must include a message and the recipient must respond with their own message.",
         "Mark the thread as resolved and tell them no further action is required."
       )
