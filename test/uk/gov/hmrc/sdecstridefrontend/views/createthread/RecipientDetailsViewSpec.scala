@@ -27,8 +27,8 @@ import play.api.data.Form
 import play.api.i18n.MessagesApi
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes
+import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetails
 import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetailsFormProvider
-import uk.gov.hmrc.sdecstridefrontend.models.RecipientDetails
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.RecipientDetailsView
 
 import scala.jdk.CollectionConverters.*
@@ -42,8 +42,7 @@ class RecipientDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
 
   private def form: Form[RecipientDetails] = formProvider()
 
-  private lazy val page: Document =
-    Jsoup.parse(view(form)(using request, messages).body)
+  private lazy val page: Document = Jsoup.parse(view(form)(using request, messages).body)
 
   private val textInputs = Seq(
     ("firstName", "First name"),
@@ -62,7 +61,7 @@ class RecipientDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
       page.title() mustBe s"$pageTitle - $serviceName - GOV.UK"
     }
 
-    "show a Recipient details h1" in {
+    "show a unique Recipient details h1" in {
       val h1Elements: Elements = page.getElementsByTag("h1")
       h1Elements.size() mustBe 1
       h1Elements.text() mustBe pageTitle

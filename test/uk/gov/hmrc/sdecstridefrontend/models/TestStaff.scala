@@ -15,9 +15,11 @@
  */
 
 package uk.gov.hmrc.sdecstridefrontend.models
+
 import uk.gov.hmrc.auth.core.retrieve.{Credentials, Email, Name}
 import uk.gov.hmrc.auth.core.retrieve.~
 import uk.gov.hmrc.auth.core.{Enrolment, Enrolments}
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 
 object TestStaff {
 

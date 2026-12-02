@@ -121,7 +121,7 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
     "unbind a valid ThreadDetails instance" in {
       val bound =
         form.fill(
-          uk.gov.hmrc.sdecstridefrontend.models.ThreadDetails(
+          ThreadDetails(
             message = "Hello",
             responseDate = LocalDate.of(2099, 12, 1)
           )

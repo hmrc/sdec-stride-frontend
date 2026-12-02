@@ -21,6 +21,7 @@ import org.scalatest.matchers.must.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import play.api.data.FormError
+import uk.gov.hmrc.sdecstridefrontend.fixtures.ThreadFixtures.{recipientWithCase, recipientWithoutCase}
 
 import scala.collection.immutable.Seq
 
@@ -35,7 +36,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "false"
@@ -50,7 +51,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "NebuchadnezzarAtaxerxes",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "false"
@@ -68,7 +69,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "SimpsonWellingtonJone",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "false"
@@ -110,7 +111,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777_*&",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "false"
@@ -132,7 +133,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "DD123456C", // The letter D is not allowed as either first or 2nd character
         "hasRelatedCase"          -> "false"
@@ -156,7 +157,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "NotABoolean"
@@ -171,7 +172,7 @@ class RecipientDetailsFormProviderSpec
     "return a Form with errors if given missing firstName" in {
       val formData = Map(
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "false"
@@ -186,7 +187,7 @@ class RecipientDetailsFormProviderSpec
     "return a Form with errors if given missing lastName" in {
       val formData = Map(
         "firstName"               -> "John",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "false"
@@ -217,7 +218,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "false"
       )
@@ -234,7 +235,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"      -> "John",
         "lastName"       -> "Doe",
-        "email"          -> "john.doe@hmrc.com",
+        "email"          -> "john.doe@example.com",
         "phoneNumber"    -> "07777777777",
         "hasRelatedCase" -> "false"
       )
@@ -251,7 +252,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C"
       )
@@ -268,7 +269,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "true",
@@ -285,7 +286,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "true"
@@ -307,7 +308,7 @@ class RecipientDetailsFormProviderSpec
       val formData = Map(
         "firstName"               -> "John",
         "lastName"                -> "Doe",
-        "email"                   -> "john.doe@hmrc.com",
+        "email"                   -> "john.doe@example.com",
         "phoneNumber"             -> "07777777777",
         "nationalInsuranceNumber" -> "AB123456C",
         "hasRelatedCase"          -> "true",
@@ -324,6 +325,29 @@ class RecipientDetailsFormProviderSpec
           Seq()
         )
       )
+    }
+  }
+
+  "fill" should {
+    "populate every field, including the case reference number, when there is a related case" in {
+      val filledForm = RecipientDetailsFormProvider()().fill(recipientWithCase)
+
+      filledForm.data mustBe Map(
+        "firstName"               -> "Jane",
+        "lastName"                -> "Doe",
+        "email"                   -> "jane.doe@example.com",
+        "phoneNumber"             -> "07000000000",
+        "nationalInsuranceNumber" -> "AA123456A",
+        "hasRelatedCase"          -> "true",
+        "caseReferenceNumber"     -> "CS1234567TF890"
+      )
+    }
+
+    "leave out the case reference number when there is no related case" in {
+      val filledForm = RecipientDetailsFormProvider()().fill(recipientWithoutCase)
+
+      filledForm.data.get("hasRelatedCase") mustBe Some("false")
+      filledForm.data.keySet must not contain "caseReferenceNumber"
     }
   }
 
