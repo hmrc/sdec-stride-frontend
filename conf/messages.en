@@ -88,3 +88,14 @@ label.enter_the_year_using_4_digits = Enter the year using 4 digits
 label.the_response_date_must_be_in_the_future = The response date must be in the future
 
 label.check_your_answers = Check your answers
+
+label.reply_to = Reply to {0}
+label.what_do_you_need_to_do = What do you need to do?
+label.send_files_only = Send file(s) only
+label.request_files_only = Request file(s) only
+label.send_and_update = Send an update
+label.add_an_update_in_the_thread_ = Add an update to the thread - the recipient doesn''t have to reply
+label.send_and_request_a_message = Send and request a message
+label.you_must_include_a_message_and_the_recipient_ = You must include a message and the recipient must respond with their own message.
+label.resolve_thread = Resolve thread
+label.mark_the_thread_as_resolved_and_tell_them_no_further_action_ = Mark the thread as resolved and tell them no further action is required.
