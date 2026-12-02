@@ -53,4 +53,5 @@ class SessionRepositorySpec
       repository.get("id2").futureValue mustBe None
     }
   }
+
 }

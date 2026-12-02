@@ -18,7 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend.security.service
 
 import uk.gov.hmrc.auth.core.Enrolments
 import uk.gov.hmrc.auth.core.retrieve.{Credentials, Name}
-import uk.gov.hmrc.sdecstridefrontend.models.StaffAuth
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 
 trait EnrolmentServiceAlgebra {
 

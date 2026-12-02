@@ -28,13 +28,12 @@ import play.api.i18n.MessagesApi
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.validators.ThreadDetailsFormProvider
-import uk.gov.hmrc.sdecstridefrontend.models.{RecipientDetails, ThreadDetails}
+import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.ThreadDetailsView
 
 class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
 
-  private val view =
-    app.injector.instanceOf[ThreadDetailsView]
+  private val view = app.injector.instanceOf[ThreadDetailsView]
 
   private val request = FakeRequest("GET", "/sdec-stride-frontend/create-thread/thread-details")
 
