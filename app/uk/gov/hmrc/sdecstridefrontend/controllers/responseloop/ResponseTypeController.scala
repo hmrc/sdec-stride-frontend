@@ -21,6 +21,7 @@ import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
+import uk.gov.hmrc.sdecstridefrontend.controllers.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.models.ResponseType
 import uk.gov.hmrc.sdecstridefrontend.forms.{ResponseTypeFormProvider, ResponseTypeOptions}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
@@ -67,26 +68,26 @@ class ResponseTypeController @Inject() (
               BadRequest(responseTypeView(formWithErrors, threadRef, recipientName(threadRef)))
             ),
           responseType =>
-            // TODO: redirect to the relevant page for each option once those pages exist
+            // TODO: replace each redirect with the real next page for that option once it exists
             Future.successful(
               responseType.options match {
                 case ResponseTypeOptions.Request =>
-                  Redirect(routes.ResponseTypeController.onPageLoad(threadRef))
+                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
 
                 case ResponseTypeOptions.Send =>
-                  Redirect(routes.ResponseTypeController.onPageLoad(threadRef))
+                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
 
                 case ResponseTypeOptions.SendAndRequest =>
-                  Redirect(routes.ResponseTypeController.onPageLoad(threadRef))
+                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
 
                 case ResponseTypeOptions.Update =>
-                  Redirect(routes.ResponseTypeController.onPageLoad(threadRef))
+                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
 
                 case ResponseTypeOptions.SendAndRequestAMessage =>
-                  Redirect(routes.ResponseTypeController.onPageLoad(threadRef))
+                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
 
                 case ResponseTypeOptions.Resolve =>
-                  Redirect(routes.ResponseTypeController.onPageLoad(threadRef))
+                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
               }
             )
         )

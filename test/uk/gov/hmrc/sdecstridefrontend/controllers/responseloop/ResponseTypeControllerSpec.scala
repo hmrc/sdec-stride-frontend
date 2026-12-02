@@ -26,8 +26,10 @@ import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
-import uk.gov.hmrc.sdecstridefrontend.models.{StaffAuth, TestStaff}
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
 class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
@@ -44,6 +46,8 @@ class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOne
 
   private val threadRef = "KL897865432211"
   private val path      = s"/threads/$threadRef/response-type"
+
+  private val devInProgress = appRoutes.DevelopmentInProgressController.onPageLoad().url
 
   "onPageLoad" should {
 
@@ -69,102 +73,25 @@ class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOne
       status(result) mustBe Status.BAD_REQUEST
     }
 
-    // TODO: All of the below redirect assertions must be changed when surrounding pages have been developed
+    // TODO: point each option at its real page as those pages are built
+    Seq(
+      "Send"                   -> devInProgress,
+      "Request"                -> devInProgress,
+      "SendAndRequest"         -> devInProgress,
+      "Update"                 -> devInProgress,
+      "SendAndRequestAMessage" -> devInProgress,
+      "Resolve"                -> devInProgress
+    ).foreach { (option, expectedRedirect) =>
+      s"redirect to the correct page when $option is selected" in {
+        val result =
+          controller.onSubmit(threadRef)(
+            FakeRequest("POST", path)
+              .withFormUrlEncodedBody("responseType" -> option)
+          )
 
-    "redirect back to ResponseType when Send is selected" in {
-      val result =
-        controller.onSubmit(threadRef)(
-          FakeRequest("POST", path)
-            .withFormUrlEncodedBody(
-              "responseType" -> "Send"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ResponseTypeController.onPageLoad(threadRef).url
-      )
-    }
-
-    "redirect back to responseType when SendAndRequest is selected" in {
-      val result =
-        controller.onSubmit(threadRef)(
-          FakeRequest("POST", path)
-            .withFormUrlEncodedBody(
-              "responseType" -> "SendAndRequest"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ResponseTypeController.onPageLoad(threadRef).url
-      )
-    }
-
-    "redirect back to responseType when Update is selected" in {
-      val result =
-        controller.onSubmit(threadRef)(
-          FakeRequest("POST", path)
-            .withFormUrlEncodedBody(
-              "responseType" -> "Update"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ResponseTypeController.onPageLoad(threadRef).url
-      )
-    }
-
-    "redirect back to responseType when SendAndRequestAMessage is selected" in {
-      val result =
-        controller.onSubmit(threadRef)(
-          FakeRequest("POST", path)
-            .withFormUrlEncodedBody(
-              "responseType" -> "SendAndRequestAMessage"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ResponseTypeController.onPageLoad(threadRef).url
-      )
-    }
-
-    "redirect back to responseType when Resolve is selected" in {
-      val result =
-        controller.onSubmit(threadRef)(
-          FakeRequest("POST", path)
-            .withFormUrlEncodedBody(
-              "responseType" -> "Resolve"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ResponseTypeController.onPageLoad(threadRef).url
-      )
-    }
-
-    "redirect back to responseType when Request is selected" in {
-      val result =
-        controller.onSubmit(threadRef)(
-          FakeRequest("POST", path)
-            .withFormUrlEncodedBody(
-              "responseType" -> "Request"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ResponseTypeController.onPageLoad(threadRef).url
-      )
+        status(result) mustBe Status.SEE_OTHER
+        redirectLocation(result) mustBe Some(expectedRedirect)
+      }
     }
 
   }
