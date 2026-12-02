@@ -27,19 +27,16 @@ import play.api.data.Form
 import play.api.i18n.MessagesApi
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes
-import uk.gov.hmrc.sdecstridefrontend.forms.validators.ThreadDetailsFormProvider
+import uk.gov.hmrc.sdecstridefrontend.forms.validators.MessageRequestFormProvider
 import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.ThreadDetailsView
 
 class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
 
-  private val view = app.injector.instanceOf[ThreadDetailsView]
-
-  private val request = FakeRequest("GET", "/sdec-stride-frontend/create-thread/thread-details")
-
-  private val messages = app.injector.instanceOf[MessagesApi].preferred(request)
-
-  private val formProvider = app.injector.instanceOf[ThreadDetailsFormProvider]
+  private val view         = app.injector.instanceOf[ThreadDetailsView]
+  private val request      = FakeRequest("GET", "/sdec-stride-frontend/create-thread/thread-details")
+  private val messages     = app.injector.instanceOf[MessagesApi].preferred(request)
+  private val formProvider = app.injector.instanceOf[MessageRequestFormProvider]
 
   private def form: Form[ThreadDetails] = formProvider()
 
@@ -54,10 +51,7 @@ class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
       caseReferenceNumber = None
     )
 
-  private lazy val page: Document =
-    Jsoup.parse(
-      view(form, recipient)(using request, messages).body
-    )
+  private lazy val page: Document = Jsoup.parse(view(form, recipient)(using request, messages).body)
 
   private val pageTitle = "Thread details"
 
@@ -74,8 +68,7 @@ class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
     }
 
     "post the form to the submit route" in {
-      val formElement =
-        page.select("#main-content form")
+      val formElement = page.select("#main-content form")
 
       formElement.attr("method") mustBe "POST"
 
@@ -106,8 +99,7 @@ class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
     }
 
     "display the Continue button" in {
-      val button =
-        page.select(".govuk-button")
+      val button = page.select(".govuk-button")
 
       button.size() mustBe 1
       button.first().text() mustBe "Continue"

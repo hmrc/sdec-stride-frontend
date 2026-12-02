@@ -22,18 +22,18 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import play.api.i18n.{Lang, MessagesImpl}
 import play.api.test.Helpers.stubMessagesApi
-import uk.gov.hmrc.sdecstridefrontend.forms.validators.ThreadDetailsFormProvider
+import uk.gov.hmrc.sdecstridefrontend.forms.validators.MessageRequestFormProvider
 
 import java.time.LocalDate
 
-class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
+class MessageRequestFormProviderSpec extends AnyWordSpec with Matchers {
 
   given messages: play.api.i18n.Messages =
     MessagesImpl(Lang("en"), stubMessagesApi())
 
-  private val form = new ThreadDetailsFormProvider()()
+  private val form = new MessageRequestFormProvider()()
 
-  "ThreadDetailsFormProvider" should {
+  "MessageRequestFormProvider" should {
 
     "bind valid data" in {
       val result =

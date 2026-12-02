@@ -21,7 +21,7 @@ import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
-import uk.gov.hmrc.sdecstridefrontend.forms.validators.ThreadDetailsFormProvider
+import uk.gov.hmrc.sdecstridefrontend.forms.validators.MessageRequestFormProvider
 import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails}
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.ThreadDetailsView
@@ -30,15 +30,15 @@ import javax.inject.{Inject, Singleton}
 
 @Singleton
 class ThreadDetailsController @Inject() (
-  override val messagesApi:  MessagesApi,
-  threadDetailsFormProvider: ThreadDetailsFormProvider,
-  mcc:                       MessagesControllerComponents,
-  threadDetailsView:         ThreadDetailsView
+  override val messagesApi:   MessagesApi,
+  messageRequestFormProvider: MessageRequestFormProvider,
+  mcc:                        MessagesControllerComponents,
+  threadDetailsView:          ThreadDetailsView
 ) extends FrontendController(mcc)
     with I18nSupport
     with Logging {
 
-  private val threadDetailsForm: Form[ThreadDetails] = threadDetailsFormProvider()
+  private val threadDetailsForm: Form[ThreadDetails] = messageRequestFormProvider()
 
   private def recipientFromSession(using request: Request[AnyContent]): RecipientDetails =
     RecipientDetails(

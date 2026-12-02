@@ -1,0 +1,77 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
+@import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
+@import uk.gov.hmrc.sdecstridefrontend.views.html.components.ResponseDate
+
+@this(
+  layout: Layout,
+  formHelper: FormWithCSRF,
+  govukErrorSummary: GovukErrorSummary,
+  govukCharacterCount: GovukCharacterCount,
+  govukButton: GovukButton,
+  govukDateInput: GovukDateInput,
+  govukWarningText: GovukWarningText,
+  responseDate: ResponseDate
+)
+
+@(form: Form[ThreadDetails])(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = messages("label.send_and_request_a_message")) {
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <span class="govuk-caption-l">@messages("label.reply_to_")</span>
+
+      <h1 class="govuk-heading-l">@messages("label.send_and_request_a_message")</h1>
+
+      @formHelper(action = uk.gov.hmrc.sdecstridefrontend.controllers.routes.SendAndRequestMessageController.onSubmit()) {
+
+        @if(form.errors.nonEmpty) {
+          @govukErrorSummary(
+            ErrorSummaryViewModel(form)
+          )
+        }
+
+        @govukCharacterCount(
+          CharacterCountViewModel(
+            field = form("message"),
+            label = LabelViewModel(messages("label.write_your_message")).withCssClass("govuk-label--s"),
+            maxLength = 1000
+          ).withHint(HintViewModel(messages("label.use_this_space_if_you_need_to_write_a_message_to_the_recipient")))
+        )
+
+        @govukWarningText(
+          WarningText(
+            iconFallbackText = Some("Warning"),
+            content = Text(
+              "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
+            )
+          )
+        )
+
+        @responseDate(form)
+
+        @govukButton(
+          ButtonViewModel("Continue")
+        )
+      }
+
+    </div>
+  </div>
+}

@@ -1,0 +1,105 @@
+/*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package uk.gov.hmrc.sdecstridefrontend.views
+
+import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
+import org.jsoup.select.Elements
+import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.matchers.should.Matchers
+import org.scalatest.wordspec.AnyWordSpec
+import org.scalatestplus.play.guice.GuiceOneAppPerSuite
+import play.api.data.Form
+import play.api.i18n.MessagesApi
+import play.api.test.FakeRequest
+import uk.gov.hmrc.sdecstridefrontend.controllers.routes
+import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
+import uk.gov.hmrc.sdecstridefrontend.forms.validators.MessageRequestFormProvider
+import uk.gov.hmrc.sdecstridefrontend.views.html.SendAndRequestMessageView
+
+class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
+
+  private val view         = app.injector.instanceOf[SendAndRequestMessageView]
+  private val request      = FakeRequest("GET", "/reply/send-and-request-message")
+  private val messages     = app.injector.instanceOf[MessagesApi].preferred(request)
+  private val formProvider = app.injector.instanceOf[MessageRequestFormProvider]
+
+  private def form: Form[ThreadDetails] = formProvider()
+
+  private lazy val page: Document = Jsoup.parse(view(form)(using request, messages).body)
+
+  private val pageTitle = "Send and request a message"
+
+  "SendAndRequestMessageView" should {
+
+    "have the Send and request a message page title" in {
+      page.title() mustBe pageTitle
+    }
+
+    "have a unique H1 heading" in {
+      val h1Elements: Elements = page.getElementsByTag("h1")
+      h1Elements.size() mustBe 1
+      h1Elements.text() mustBe pageTitle
+    }
+
+    "post the form to the submit route" in {
+
+      val formElement = page.select("#main-content form")
+
+      formElement.attr("method") mustBe "POST"
+
+      formElement.attr("action") mustBe
+        routes.SendAndRequestMessageController.onSubmit().url
+    }
+
+    "display the reply to caption" in {
+      page.select(".govuk-caption-l").text() mustBe
+        "Reply to Bobby Glass"
+    }
+
+    "display the message field" in {
+      page.select("#message").size() mustBe 1
+    }
+
+    "display the response date fields" in {
+      page.select("input[name=responseDate.day]").size() mustBe 1
+      page.select("input[name=responseDate.month]").size() mustBe 1
+      page.select("input[name=responseDate.year]").size() mustBe 1
+    }
+
+    "display the warning text" in {
+
+      val warning = page.select(".govuk-warning-text")
+
+      warning.size() mustBe 1
+
+      warning
+        .text()
+        .contains(
+          "The recipient will get an email telling them they have a new message from HMRC"
+        ) mustBe true
+    }
+
+    "display the Continue button" in {
+      val button = page.select(".govuk-button")
+
+      button.size() mustBe 1
+      button.first().text() mustBe "Continue"
+      button.first().attr("type") mustBe "submit"
+    }
+  }
+}

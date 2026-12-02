@@ -16,6 +16,9 @@ POST        /create-thread/thread-details            uk.gov.hmrc.sdecstridefront
 GET         /create-thread/check-your-answers        uk.gov.hmrc.sdecstridefrontend.controllers.createthread.CheckYourAnswersController.onPageLoad()
 POST        /create-thread/check-your-answers        uk.gov.hmrc.sdecstridefrontend.controllers.createthread.CheckYourAnswersController.onSubmit()
 
+GET         /reply/send-and-request-message          uk.gov.hmrc.sdecstridefrontend.controllers.SendAndRequestMessageController.onPageLoad()
+POST        /reply/send-and-request-message          uk.gov.hmrc.sdecstridefrontend.controllers.SendAndRequestMessageController.onSubmit()
+
 GET         /development-in-progress                 uk.gov.hmrc.sdecstridefrontend.controllers.DevelopmentInProgressController.onPageLoad()
 
 GET         /assets/*file                            controllers.Assets.versioned(path = "/public", file: Asset)

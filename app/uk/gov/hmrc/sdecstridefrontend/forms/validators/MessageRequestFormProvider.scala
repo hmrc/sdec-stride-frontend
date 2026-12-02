@@ -25,7 +25,7 @@ import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 import java.time.LocalDate
 import javax.inject.Inject
 
-class ThreadDetailsFormProvider @Inject() extends Mappings {
+class MessageRequestFormProvider @Inject() extends Mappings {
 
   private val messageMaxLength = 1000
 

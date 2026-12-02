@@ -1,0 +1,79 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import play.api.data.Form
+
+@this(
+  govukDateInput: GovukDateInput
+)
+
+@(form: Form[_])(implicit messages: Messages)
+
+  @govukDateInput(DateInput(
+    id = "responseDate",
+    errorMessage =
+      form("responseDate").error
+        .orElse(form("responseDate.day").error)
+        .orElse(form("responseDate.month").error)
+        .orElse(form("responseDate.year").error)
+        .map { error =>
+          ErrorMessage(
+            content = Text(messages(error.message, error.args*))
+          )
+        },
+    hint = Some(Hint(
+      content = Text(messages("label.enter_a_deadline_for_a_response_from_your_recipient"))
+    )),
+    fieldset = Some(Fieldset(
+      legend = Some(Legend(
+        content = Text(messages("label.when_do_you_need_a_reply")),
+        classes = "govuk-fieldset__legend--s"
+      ))
+    )),
+    items = Seq(
+      InputItem(
+        name = "responseDate.day",
+        classes = s"govuk-input--width-2${if form("responseDate.day").hasErrors then " govuk-input--error" else ""}",
+        value = form("responseDate.day").value,
+        label = Some("Day"),
+        attributes = Map(
+          "maxlength" -> "2",
+          "inputmode" -> "numeric"
+        )
+      ),
+      InputItem(
+        name = "responseDate.month",
+        classes = s"govuk-input--width-2${if form("responseDate.month").hasErrors then " govuk-input--error" else ""}",
+        value = form("responseDate.month").value,
+        label = Some("Month"),
+        attributes = Map(
+          "maxlength" -> "2",
+          "inputmode" -> "numeric"
+        )
+      ),
+      InputItem(
+        name = "responseDate.year",
+        classes = s"govuk-input--width-4${if form("responseDate.year").hasErrors then " govuk-input--error" else ""}",
+        value = form("responseDate.year").value,
+        label = Some("Year"),
+        attributes = Map(
+          "maxlength" -> "4",
+          "inputmode" -> "numeric"
+        )
+      )
+    )
+  ))
