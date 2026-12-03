@@ -2,11 +2,13 @@
 
 ->          /hmrc-frontend                           hmrcfrontend.Routes
 
-GET         /                                        uk.gov.hmrc.sdecstridefrontend.controllers.WorkspaceController.onPageLoad
+GET         /assets/*file                            controllers.Assets.versioned(path = "/public", file: Asset)
 
+GET         /development-in-progress                 uk.gov.hmrc.sdecstridefrontend.controllers.DevelopmentInProgressController.onPageLoad()
+
+GET         /                                        uk.gov.hmrc.sdecstridefrontend.controllers.WorkspaceController.onPageLoad
 GET         /insufficient-roles                      uk.gov.hmrc.sdecstridefrontend.controllers.InsufficientRolesController.get
 
-# Create thread
 GET         /create-thread/recipient-details         uk.gov.hmrc.sdecstridefrontend.controllers.createthread.RecipientDetailsController.onPageLoad()
 POST        /create-thread/recipient-details         uk.gov.hmrc.sdecstridefrontend.controllers.createthread.RecipientDetailsController.onSubmit()
 GET         /create-thread/thread-type               uk.gov.hmrc.sdecstridefrontend.controllers.createthread.ThreadTypeController.onPageLoad()
@@ -16,6 +18,5 @@ POST        /create-thread/thread-details            uk.gov.hmrc.sdecstridefront
 GET         /create-thread/check-your-answers        uk.gov.hmrc.sdecstridefrontend.controllers.createthread.CheckYourAnswersController.onPageLoad()
 POST        /create-thread/check-your-answers        uk.gov.hmrc.sdecstridefrontend.controllers.createthread.CheckYourAnswersController.onSubmit()
 
-GET         /development-in-progress                 uk.gov.hmrc.sdecstridefrontend.controllers.DevelopmentInProgressController.onPageLoad()
-
-GET         /assets/*file                            controllers.Assets.versioned(path = "/public", file: Asset)
+GET         /threads/:threadRef/response-type        uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.ResponseTypeController.onPageLoad(threadRef: String)
+POST        /threads/:threadRef/response-type        uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.ResponseTypeController.onSubmit(threadRef: String)
