@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.security.action
 import jakarta.inject.Inject
 import play.api.mvc.*
 import play.api.mvc.Results.*
+import play.api.mvc.request.{Cell, RequestAttrKey}
 import play.api.{Environment, Logging}
 import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.AuthProvider.PrivilegedApplication
@@ -83,8 +84,14 @@ class StrideAuth @Inject() (
     staff:  StaffAuth,
     action: (StaffAuth, Request[AnyContent]) => Future[Result]
   )(using request: Request[AnyContent]): Future[Result] =
-    if enrolmentService.verifyEnrollment(staff) then action(staff, request)
+    if enrolmentService.verifyEnrollment(staff) then action(staff, withUserName(request, staff))
     else handleInsufficientStaffInformation()
+
+  private def withUserName(request: Request[AnyContent], user: StaffAuth): Request[AnyContent] =
+    request.addAttr(
+      RequestAttrKey.Session,
+      Cell(request.session + ("userName" -> user.name.name.getOrElse("No Name")))
+    )
 
   private def handleInsufficientStaffInformation(): Future[Result] =
     Future.successful(SeeOther(uk.gov.hmrc.sdecstridefrontend.controllers.routes.InsufficientRolesController.get.url))

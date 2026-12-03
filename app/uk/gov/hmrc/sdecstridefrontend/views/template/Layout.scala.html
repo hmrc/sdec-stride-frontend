@@ -37,7 +37,8 @@
   govukLayout: GovukLayout,
   hmrcTimeoutDialog: HmrcTimeoutDialog,
   govukPhaseBanner: GovukPhaseBanner,
-  govukServiceNavigation: GovukServiceNavigation
+  govukServiceNavigation: GovukServiceNavigation,
+  betaBanner: StandardBetaBanner
 )
 
 @(
@@ -82,20 +83,36 @@
 }
 
 @beforeContent = {
-@if(showBackLink) {
+  @govukPhaseBanner(betaBanner(pageConfig.exitSurveyUrl))
+  @if(showBackLink) {
     @govukBackLink(BackLink.mimicsBrowserBackButtonViaJavaScript)
-}
+  }
+  @request.session.get("userName").map { name =>
+    @govukServiceNavigation(ServiceNavigation(
+      navigation = Seq(
+        ServiceNavigationItem(
+          content = Text(messages("navigation.welcome", name))
+        ),
+        ServiceNavigationItem(
+          content = Text(messages("navigation.workspace")),
+          href = WorkspaceController.onPageLoad.url,
+          active = request.path == WorkspaceController.onPageLoad.url
+        )
+      )
+    ))
+  }
+
 }
 
 @content = {
-@contentBlock
-@hmrcReportTechnicalIssueHelper()
+  @contentBlock
+  @hmrcReportTechnicalIssueHelper()
 }
 
 @govukLayout(
-    pageTitle = Some(pageTitle),
-    headBlock = Some(head),
-    headerBlock = Some(header),
-    beforeContentBlock = Some(beforeContent),
-    mainContentLayout = Some((content: Html) => content)
+  pageTitle = Some(pageTitle),
+  headBlock = Some(head),
+  headerBlock = Some(header),
+  beforeContentBlock = Some(beforeContent),
+  mainContentLayout = Some((content: Html) => content)
 )(content)

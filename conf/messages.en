@@ -7,6 +7,9 @@ timeout.message = For security reasons, you will be signed out of this service i
 timeout.keepAlive = Stay signed in
 timeout.signOut = Sign out
 
+navigation.welcome = Welcome back: {0}
+navigation.workspace = Workspace
+
 label.error_colon = Error:
 label.error = Error
 label.there_is_a_problem = There is a problem

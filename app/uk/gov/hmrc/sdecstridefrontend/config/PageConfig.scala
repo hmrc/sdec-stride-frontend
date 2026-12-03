@@ -26,10 +26,9 @@ case class PageConfig @Inject() (config: Configuration, servicesConfig: Services
   val timeoutSeconds: Option[Int] = config.getOptional[Int]("session.timeoutSeconds")
 
   val countdown: Option[Int] = config.getOptional[Int]("session.countdown")
-  
-  val signOutUrl:String = config.get[String]("urls.signOut")
+
+  val signOutUrl: String = config.get[String]("urls.signOut")
 
   private val exitSurveyBaseUrl: String = servicesConfig.baseUrl(serviceName = "feedback-frontend")
-  
-  val exitSurveyUrl: String = s"$exitSurveyBaseUrl/feedback/sdec-stride-frontend"
 
+  val exitSurveyUrl: String = s"$exitSurveyBaseUrl/feedback/sdec-stride-frontend"
