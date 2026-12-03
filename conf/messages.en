@@ -118,3 +118,4 @@ label.your_thread_timeline = Your thread timeline
 label.this_thread_is_currently_locked = This thread is currently locked
 label.reply = Reply
 label.reply_action_currently_unavailable = Reply action currently unavailable
+label.thread_history = Thread history

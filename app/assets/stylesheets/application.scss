@@ -20,3 +20,7 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+#thread-history-accordion .govuk-accordion__controls {
+  display: none;
+}

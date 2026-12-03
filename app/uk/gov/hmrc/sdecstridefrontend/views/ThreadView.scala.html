@@ -17,15 +17,33 @@
 @import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
 
+
 @this(
   layout: Layout,
   formHelper: FormWithCSRF,
   govukSummaryList: GovukSummaryList,
   govukButton: GovukButton,
   govukPanel: GovukPanel,
+  govukAccordion: GovukAccordion
 )
 
 @(threadRef: String, recipientName: String, latestUpdate: Option[String], threadHistory: List[String], justResponded: Option[String], isLocked: Option[String])(implicit request: Request[_], messages: Messages)
+
+@threadHistoryTimeline = {
+  <ol class="hmrc-timeline">
+    <li class="hmrc-timeline__event">
+      <h2 class="hmrc-timeline__event-title">
+        GOT REPLY
+        <span class="govuk-body">from @recipientName</span>
+      </h2>
+      <time class="hmrc-timeline__event-meta" datetime="2026-11-05T15:25:00.000Z">this is the event meta</time>
+      <div class="hmrc-timeline__event-content">
+        <p class="govuk-body">this is the body of the row thing</p>
+      </div>
+    </li>
+  </ol>
+}
+
 
 @layout(pageTitle = titleNoForm(messages("label.your_thread_timeline")), showBackLink = false) {
   <div class="govuk-grid-row">
@@ -60,18 +78,19 @@
 
 
     @* latestUpdate thing here      *@
+    @* TODO - build this in it's own viewmodel(s)*@
+
       <ol class="hmrc-timeline">
         <li class="hmrc-timeline__event">
-          <h2 class="hmrc-timeline__event-title">GOT REPLY</h2>
-          <p class="hmrc-timeline__event-title__user">from @recipientName</p>
-          <time class="hmrc-timeline__event-meta" datetime="timestamp">this is the event meta</time>
+          <h2 class="hmrc-timeline__event-title">
+            GOT REPLY
+            <span class="govuk-body">from @recipientName</span>
+          </h2>
+          <time class="hmrc-timeline__event-meta" datetime="2026-11-05T15:25:00.000Z">this is the event meta</time>
           <div class="hmrc-timeline__event-content">
             <p class="govuk-body">this is the body of the row thing</p>
           </div>
-
         </li>
-
-
       </ol>
 
 
@@ -79,7 +98,6 @@
 
     @isLocked match {
         case Some(_) => {
-
           <p class="govuk-body">@messages("label.reply_action_currently_unavailable")</p>
         }
         case None => {
@@ -90,7 +108,24 @@
     }
 
 
+
+
+
     @* Thread history - ONLY SHOW IF THERE IS THREAD HISTORY!!! *@
+
+    @govukAccordion(
+        Accordion(
+          id = "thread-history-accordion",
+          items = Seq(
+            Section(
+              headingContent = Text(messages("label.thread_history")),
+              content = HtmlContent(threadHistoryTimeline)
+            )
+          )
+
+        )
+
+    )
 
   </div>
 </div>
