@@ -101,3 +101,12 @@ label.enter_the_year_using_4_digits = Enter the year using 4 digits
 label.the_response_date_must_be_in_the_future = The response date must be in the future
 
 label.check_your_answers = Check your answers
+
+label.your_thread_timeline = Your thread timeline
+label.this_thread_is_currently_locked = This thread is currently locked
+label.reply = Reply
+label.reply_action_currently_unavailable = Reply action currently unavailable
+
+
+
+
