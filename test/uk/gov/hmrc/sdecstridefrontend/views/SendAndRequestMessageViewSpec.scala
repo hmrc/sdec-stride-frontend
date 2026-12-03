@@ -27,8 +27,7 @@ import play.api.data.Form
 import play.api.i18n.MessagesApi
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes
-import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
-import uk.gov.hmrc.sdecstridefrontend.forms.validators.MessageRequestFormProvider
+import uk.gov.hmrc.sdecstridefrontend.forms.{MessageRequestFormProvider, ThreadDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.SendAndRequestMessageView
 
 class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {

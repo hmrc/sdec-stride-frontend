@@ -22,8 +22,7 @@ import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes as createThreadRoutes
-import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
-import uk.gov.hmrc.sdecstridefrontend.forms.validators.MessageRequestFormProvider
+import uk.gov.hmrc.sdecstridefrontend.forms.{MessageRequestFormProvider, ThreadDetails}
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.views.html.SendAndRequestMessageView
 

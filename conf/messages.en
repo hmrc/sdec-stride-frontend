@@ -103,7 +103,7 @@ label.the_response_date_must_be_in_the_future = The response date must be in the
 label.check_your_answers = Check your answers
 
 label.send_and_request_a_message = Send and request a message
-label.use_this_space_to_write_a_message = Use this space if you need to write a message to the recipient, and/or are requesting a message from them.
+label.use_this_space_to_write_a_message_ = Use this space if you need to write a message to the recipient, and/or are requesting a message from them.
 label.recipient_notification_warning = The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it.
 label.reply_to_ = Reply to Bobby Glass
-label.use_this_space_if_you_need_to_write_a_message_to_the_recipient = Use this page if you need to write a message to the recipient, and/or are requesting a message from them.
+label.use_this_space_if_you_need_to_write_a_message_to_the_recipient_ = Use this page if you need to write a message to the recipient, and/or are requesting a message from them.
