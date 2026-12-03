@@ -31,10 +31,10 @@ import javax.inject.{Inject, Singleton}
 
 @Singleton
 class SendAndRequestMessageController @Inject() (
-  override val messagesApi: MessagesApi,
-  formProvider:             MessageRequestFormProvider,
-  mcc:                      MessagesControllerComponents,
-  view:                     SendAndRequestMessageView
+  override val messagesApi:  MessagesApi,
+  formProvider:              MessageRequestFormProvider,
+  mcc:                       MessagesControllerComponents,
+  sendAndRequestMessageView: SendAndRequestMessageView
 ) extends FrontendController(mcc)
     with I18nSupport
     with Logging {
@@ -44,7 +44,7 @@ class SendAndRequestMessageController @Inject() (
   def onPageLoad(): Action[AnyContent] = Action { request =>
     given Request[AnyContent] = request
 
-    Ok(view(form))
+    Ok(sendAndRequestMessageView(form))
   }
 
   def onSubmit(): Action[AnyContent] = Action { request =>
@@ -53,7 +53,7 @@ class SendAndRequestMessageController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        formWithErrors => BadRequest(view(formWithErrors)),
+        formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors)),
         messageRequest =>
           Redirect(createThreadRoutes.CheckYourAnswersController.onPageLoad())
             .addingToSession(
