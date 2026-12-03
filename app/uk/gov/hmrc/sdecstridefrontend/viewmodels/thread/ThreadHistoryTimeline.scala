@@ -16,4 +16,16 @@
 
 package uk.gov.hmrc.sdecstridefrontend.viewmodels.thread
 
-object ThreadHistoryTimeline {}
+import play.api.i18n.Messages
+import uk.gov.hmrc.hmrcfrontend.views.viewmodels.timeline.Timeline
+import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
+
+object ThreadHistoryTimeline {
+
+  def apply(events: List[ThreadEvent], headingLevel: Int = 2)(using Messages): Timeline =
+    Timeline(
+      headingLevel = headingLevel,
+      events = events.map(ThreadHistoryTimelineEvent(_))
+    )
+
+}

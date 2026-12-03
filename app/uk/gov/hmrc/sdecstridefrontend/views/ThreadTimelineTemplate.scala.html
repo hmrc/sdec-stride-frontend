@@ -1,4 +1,4 @@
-/*
+@*
  * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,8 +12,20 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- */
+ *@
 
-package uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk
+@import uk.gov.hmrc.hmrcfrontend.views.viewmodels.timeline.Timeline
 
-trait TimelineFluency {}
+@this()
+
+@(timeline: Timeline)
+
+<ol class="hmrc-timeline">
+  @timeline.events.map { event =>
+    <li class="hmrc-timeline__event">
+      <h@{timeline.headingLevel} class="hmrc-timeline__event-title">@Html(event.title)</h@{timeline.headingLevel}>
+      <time class="hmrc-timeline__event-meta" datetime="@event.datetime.getOrElse("")">@event.time</time>
+      <div class="hmrc-timeline__event-content">@Html(event.content)</div>
+    </li>
+  }
+</ol>

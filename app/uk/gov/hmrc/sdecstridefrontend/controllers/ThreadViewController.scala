@@ -17,12 +17,17 @@
 package uk.gov.hmrc.sdecstridefrontend.controllers
 
 import play.api.Logging
-import play.api.i18n.I18nSupport
+import play.api.i18n.{I18nSupport, Messages}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
+import uk.gov.hmrc.sdecstridefrontend.models.thread.EventAuthor.Hmrc
+import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
+import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadHistoryTimeline
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
 
+import java.time.{LocalDate, LocalDateTime}
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -35,19 +40,32 @@ class ThreadViewController @Inject() (
     with I18nSupport
     with Logging {
 
-  // !! things to pass into the view that are needed (maybe not rn but will be)
-  // ! some placeholder stuff for now...
   // TODO - replace with a lookup of the customer name by threadRef once Mongo is in place
   private def recipientName(threadRef: String) = "Hunter Sage"
 
   // TODO - replace this with a lookup of the actual threadHistory... no idea what this will look like
   // TODO - and move it into a service not in the controller
-  private def getThreadHistory(threadRef: String): Future[List[String]] =
+  private def getThreadHistory(threadRef: String): Future[List[ThreadEvent]] =
     Future.successful(
       List(
-        "hello",
-        "hello11",
-        "hello2"
+        ThreadEvent.HmrcResponse(
+          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+          author = Hmrc,
+          responseType = ResponseTypeOptions.SendAndRequest,
+          message = Some("hellooooo"),
+          attachments = Nil,
+          dueDate = Some(LocalDate.of(2027, 1, 1)),
+          requestedItems = List("Proof of ID")
+        ),
+        ThreadEvent.HmrcResponse(
+          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+          author = Hmrc,
+          responseType = ResponseTypeOptions.SendAndRequest,
+          message = Some("hellooooo"),
+          attachments = Nil,
+          dueDate = Some(LocalDate.of(2027, 1, 1)),
+          requestedItems = List("SOMETHING SOMETHING")
+        )
       )
     )
 
@@ -58,7 +76,7 @@ class ThreadViewController @Inject() (
     }
 
   // TODO... this can be passed in from wherever we've routed from... and mapped to ResponseTypeOptions (SDEC-1612)
-  private def justResponded: Option[String] = Some("File(s) requested!")
+  private def justResponded(using messages: Messages): Option[String] = Some(messages("label.files_requested"))
 //  private def justResponded: Option[String] = None
 
   // TODO - this will need it's own builder for if its locked & why (names etc : X is responding to Y)
@@ -73,7 +91,14 @@ class ThreadViewController @Inject() (
         history <- getThreadHistory(threadRef)
         (latestUpdate, threadHistory) = splitLatest(history)
       } yield Ok(
-        threadView(threadRef, recipientName(threadRef), latestUpdate, threadHistory, justResponded, isLocked(threadRef))
+        threadView(
+          threadRef,
+          recipientName(threadRef),
+          ThreadHistoryTimeline(latestUpdate.toList),
+          ThreadHistoryTimeline(threadHistory),
+          justResponded,
+          isLocked(threadRef)
+        )
       )
     }
 

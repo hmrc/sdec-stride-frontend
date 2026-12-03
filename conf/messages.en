@@ -113,6 +113,13 @@ label.you_must_include_a_message_and_the_recipient_ = You must include a message
 label.resolve_thread = Resolve thread
 label.mark_the_thread_as_resolved_and_tell_them_no_further_action_ = Mark the thread as resolved and tell them no further action is required.
 
+label.files_sent = File(s) sent
+label.files_requested = File(s) requested
+label.files_sent_and_reply_requested = File(s) sent and reply requested
+label.update_sent = Update sent
+label.message_sent_and_reply_requested = Message sent and reply requested
+label.thread_resolved = Thread resolved
+label.by_hmrc = by HMRC
 
 label.your_thread_timeline = Your thread timeline
 label.this_thread_is_currently_locked = This thread is currently locked

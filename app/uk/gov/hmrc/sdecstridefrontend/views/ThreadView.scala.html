@@ -24,26 +24,11 @@
   govukSummaryList: GovukSummaryList,
   govukButton: GovukButton,
   govukPanel: GovukPanel,
-  govukAccordion: GovukAccordion
+  govukAccordion: GovukAccordion,
+  threadTimeline: ThreadTimelineTemplate
 )
 
-@(threadRef: String, recipientName: String, latestUpdate: Option[String], threadHistory: List[String], justResponded: Option[String], isLocked: Option[String])(implicit request: Request[_], messages: Messages)
-
-@threadHistoryTimeline = {
-  <ol class="hmrc-timeline">
-    <li class="hmrc-timeline__event">
-      <h2 class="hmrc-timeline__event-title">
-        GOT REPLY
-        <span class="govuk-body">from @recipientName</span>
-      </h2>
-      <time class="hmrc-timeline__event-meta" datetime="2026-11-05T15:25:00.000Z">this is the event meta</time>
-      <div class="hmrc-timeline__event-content">
-        <p class="govuk-body">this is the body of the row thing</p>
-      </div>
-    </li>
-  </ol>
-}
-
+@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, justResponded: Option[String], isLocked: Option[String])(implicit request: Request[_], messages: Messages)
 
 @layout(pageTitle = titleNoForm(messages("label.your_thread_timeline")), showBackLink = false) {
   <div class="govuk-grid-row">
@@ -75,26 +60,7 @@
         </div>
       }
 
-
-
-    @* latestUpdate thing here      *@
-    @* TODO - build this in it's own viewmodel(s)*@
-
-      <ol class="hmrc-timeline">
-        <li class="hmrc-timeline__event">
-          <h2 class="hmrc-timeline__event-title">
-            GOT REPLY
-            <span class="govuk-body">from @recipientName</span>
-          </h2>
-          <time class="hmrc-timeline__event-meta" datetime="2026-11-05T15:25:00.000Z">this is the event meta</time>
-          <div class="hmrc-timeline__event-content">
-            <p class="govuk-body">this is the body of the row thing</p>
-          </div>
-        </li>
-      </ol>
-
-
-    @* Reply button OR "Reply action currently unavailable" if isLocked *@
+    @threadTimeline(latestUpdate)
 
     @isLocked match {
         case Some(_) => {
@@ -108,24 +74,19 @@
     }
 
 
-
-
-
-    @* Thread history - ONLY SHOW IF THERE IS THREAD HISTORY!!! *@
-
-    @govukAccordion(
-        Accordion(
-          id = "thread-history-accordion",
-          items = Seq(
-            Section(
-              headingContent = Text(messages("label.thread_history")),
-              content = HtmlContent(threadHistoryTimeline)
+    @if(threadHistory.events.nonEmpty) {
+      @govukAccordion(
+          Accordion(
+            id = "thread-history-accordion",
+            items = Seq(
+              Section(
+                headingContent = Text(messages("label.thread_history")),
+                content = HtmlContent(threadTimeline(threadHistory))
+              )
             )
           )
-
         )
-
-    )
+    }
 
   </div>
 </div>
