@@ -20,3 +20,5 @@ POST        /create-thread/check-your-answers        uk.gov.hmrc.sdecstridefront
 
 GET         /threads/:threadRef/response-type        uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.ResponseTypeController.onPageLoad(threadRef: String)
 POST        /threads/:threadRef/response-type        uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.ResponseTypeController.onSubmit(threadRef: String)
+GET         /threads/:threadRef/send-update           uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendUpdateController.onPageLoad(threadRef: String)
+POST        /threads/:threadRef/send-update           uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendUpdateController.onSubmit(threadRef: String)

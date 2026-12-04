@@ -26,6 +26,7 @@ import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes as responseRoutes
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
 import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
@@ -78,7 +79,7 @@ class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOne
       "Send"                   -> devInProgress,
       "Request"                -> devInProgress,
       "SendAndRequest"         -> devInProgress,
-      "Update"                 -> devInProgress,
+      "Update"                 -> responseRoutes.SendUpdateController.onPageLoad(threadRef).url,
       "SendAndRequestAMessage" -> devInProgress,
       "Resolve"                -> devInProgress
     ).foreach { (option, expectedRedirect) =>
