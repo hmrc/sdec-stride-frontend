@@ -23,7 +23,6 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
 import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerReplyOptions.All
 import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerResponseType.ReplyReceived
-import uk.gov.hmrc.sdecstridefrontend.models.thread.EventAuthor.{Customer, Hmrc, System}
 import uk.gov.hmrc.sdecstridefrontend.models.thread.SystemResponseType.ResponseDateApproaching
 import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra

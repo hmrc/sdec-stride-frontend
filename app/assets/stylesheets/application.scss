@@ -29,6 +29,11 @@
   > :last-child {
     margin-bottom: 0;
   }
+
+  > p:only-child {
+    margin-bottom: govuk-spacing(4);
+  }
+
 }
 
 .sdec-summary-list--values-only {
