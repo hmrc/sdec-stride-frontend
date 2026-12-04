@@ -20,3 +20,32 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+.sdec-event-panel {
+  background-color: govuk-colour("blue", $variant: "tint-80");
+  padding: govuk-spacing(3);
+  margin-bottom: govuk-spacing(6);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  > p:only-child {
+    margin-bottom: govuk-spacing(4);
+  }
+
+}
+
+.sdec-summary-list--values-only {
+  .govuk-summary-list__key {
+    display: none;
+  }
+
+  .govuk-summary-list__value {
+    width: 100%;
+  }
+}
+
+#thread-history-accordion .govuk-accordion__controls {
+  display: none;
+}

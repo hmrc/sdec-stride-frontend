@@ -117,3 +117,34 @@ label.mark_the_thread_as_resolved_and_tell_them_no_further_action_ = Mark the th
 label.send_an_update = Send an update
 label.the_recipient_will_get_an_email_telling_them_they_have_a_new_message_ = The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it.
 label.use_this_space_if_you_need_to_write_a_message_to_the_recipient_ = Use this space if you need to write a message to the recipient, and/or are requesting a message from them.
+
+
+label.files_sent = File(s) sent
+label.files_requested = File(s) requested
+label.files_sent_and_reply_requested = File(s) sent and reply requested
+label.update_sent = Update sent
+label.message_sent_and_reply_requested = Message sent and reply requested
+label.thread_resolved = Thread resolved
+label.by_hmrc = by HMRC
+
+label.response_date_approaching = Response date approaching
+label.reply_date_missed = Reply date missed
+label.by_system_hmrc = by System (HMRC)
+
+label.files_provided = File(s) provided:
+label.yes_i_can_provide_all_the_information = Yes, I can provide all the information
+label.no_i_can_only_provide_some_of_the_information = No, I can only provide some of the information
+label.no_i_cannot_provide_any_of_the_information = No, I cannot provide any of the information
+label.request_read = Request read
+label.reply_received = Reply received
+label.from_recipient = from {0}
+
+label.attachments = Attachments
+
+label.your_thread_timeline = Your thread timeline
+label.this_thread_is_currently_locked = This thread is currently locked
+label.reply = Reply
+label.reply_action_currently_unavailable = Reply action currently unavailable
+label.thread_history = Thread history
+
+label.the_following_must_be_provided_by_ = The following must be provided by {0}
