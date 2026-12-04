@@ -39,13 +39,18 @@ object ThreadHistoryTimelineEvent {
     val titleAuthor = HtmlFormat.escape(messages(author)).body
     s"""$titleAction <span class="govuk-body">$titleAuthor</span>"""
 
-  private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event =
+
+  private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event = {
+//    val panel = event.requestedItems
+//      .filter(_.nonEmpty)
+//      .fold("")(items => ThreadEventPanel.requestedItems(event.dueDate, items))
     Event(
       title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
       time = event.timestamp.toDateAndTimeFormat,
       content = event.message.fold("")(preservingLineBreaks),
       datetime = Some(event.timestamp.toString)
     )
+  }
 
   private def systemResponse(event: ThreadEvent.SystemResponse)(using messages: Messages): Event =
     Event(

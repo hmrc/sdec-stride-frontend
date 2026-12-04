@@ -38,9 +38,9 @@ object ThreadEvent {
     author:         EventAuthor,
     responseType:   ResponseTypeOptions,
     message:        Option[String],
-    attachments:    List[String],
+    attachments:    Option[List[String]],
     dueDate:        Option[LocalDate],
-    requestedItems: List[String]
+    requestedItems: Option[List[String]]
   ) extends ThreadEvent
 
   final case class SystemResponse(

@@ -55,9 +55,9 @@ class ThreadViewController @Inject() (
           author = Hmrc,
           responseType = ResponseTypeOptions.SendAndRequest,
           message = Some("hellooooo"),
-          attachments = Nil,
+          attachments = Some(List("hello", "hello")),
           dueDate = Some(LocalDate.of(2027, 1, 1)),
-          requestedItems = List("Proof of ID")
+          requestedItems = Some(List("Proof of ID"))
         ),
 
         ThreadEvent.SystemResponse(
@@ -76,9 +76,9 @@ class ThreadViewController @Inject() (
           author = Hmrc,
           responseType = ResponseTypeOptions.SendAndRequest,
           message = Some("hellooooo"),
-          attachments = Nil,
+          attachments = None,
           dueDate = Some(LocalDate.of(2027, 1, 1)),
-          requestedItems = List("SOMETHING SOMETHING")
+          requestedItems = Some(List("Proof of ID"))
         )
       )
     )
