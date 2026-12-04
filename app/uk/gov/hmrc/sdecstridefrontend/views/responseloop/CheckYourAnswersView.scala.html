@@ -1,0 +1,64 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
+
+@this(
+  layout: Layout,
+  formHelper: FormWithCSRF,
+  govukSummaryList: GovukSummaryList,
+  govukButton: GovukButton,
+  govukWarningText: GovukWarningText
+)
+
+@(threadDetailsList: SummaryList)(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = messages("label.check_your_answers")) {
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">@messages("label.send_and_request_a_message")</span>
+
+      <h1 class="govuk-heading-l">@messages("label.check_your_answers")</h1>
+
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-1">@messages("label.thread_details")</h2>
+
+      @govukSummaryList(threadDetailsList)
+
+      @govukWarningText(
+        WarningText(
+          iconFallbackText = Some("Warning"),
+          content = HtmlContent(
+            s"""
+               |<p>${messages("label.the_is_the_last_opportunity_to_change_your_request_")}</p>
+               |<p>${messages("label.the_recipient_will_be_notified_immediately_once_you_confirm_and_send")}</p>
+               |""".stripMargin
+          )
+        )
+      )
+
+      @formHelper(action = uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.CheckYourAnswersController.onSubmit()) {
+        @govukButton(
+          ButtonViewModel(Text(messages("label.confirm_and_send")))
+        )
+      }
+
+    </div>
+  </div>
+
+}

@@ -21,7 +21,7 @@ import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
-import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes as createThreadRoutes
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.{ThreadDetails, ThreadDetailsFormProvider}
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.views.html.SendAndRequestMessageView
@@ -54,7 +54,7 @@ class SendAndRequestMessageController @Inject() (
       .fold(
         formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors)),
         messageRequest =>
-          Redirect(createThreadRoutes.CheckYourAnswersController.onPageLoad())
+          Redirect(routes.CheckYourAnswersController.onPageLoad())
             .addingToSession(
               CreateThreadSession.threadDetailsEntries(messageRequest)*
             )
