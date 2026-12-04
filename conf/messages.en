@@ -121,8 +121,16 @@ label.message_sent_and_reply_requested = Message sent and reply requested
 label.thread_resolved = Thread resolved
 label.by_hmrc = by HMRC
 
+label.reply_date_missed = Reply date missed
+label.response_date_approaching = Response date approaching
+label.by_system_hmrc = by System (HMRC)
+
+label.request_read = Request read
+label.reply_received = Reply received
+
 label.your_thread_timeline = Your thread timeline
 label.this_thread_is_currently_locked = This thread is currently locked
 label.reply = Reply
 label.reply_action_currently_unavailable = Reply action currently unavailable
 label.thread_history = Thread history
+

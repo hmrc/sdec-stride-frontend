@@ -21,7 +21,9 @@ import play.api.i18n.{I18nSupport, Messages}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
-import uk.gov.hmrc.sdecstridefrontend.models.thread.EventAuthor.Hmrc
+import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerResponseType.ReplyReceived
+import uk.gov.hmrc.sdecstridefrontend.models.thread.EventAuthor.{Customer, Hmrc, System}
+import uk.gov.hmrc.sdecstridefrontend.models.thread.SystemResponseType.ResponseDateApproaching
 import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadHistoryTimeline
@@ -57,6 +59,18 @@ class ThreadViewController @Inject() (
           dueDate = Some(LocalDate.of(2027, 1, 1)),
           requestedItems = List("Proof of ID")
         ),
+
+        ThreadEvent.SystemResponse(
+          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+          responseType = ResponseDateApproaching
+        ),
+
+        ThreadEvent.CustomerResponse(
+          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+          author = Customer,
+          responseType = ReplyReceived
+        ),
+
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           author = Hmrc,
@@ -80,7 +94,7 @@ class ThreadViewController @Inject() (
 //  private def justResponded: Option[String] = None
 
   // TODO - this will need it's own builder for if its locked & why (names etc : X is responding to Y)
-  private def isLocked(threadRef: String): Option[String] = Some("locked because it is!!")
+  private def isLocked(threadRef: String): Option[String] = Some("John Test is currently replying to Hunter Sage.")
 //  private def isLocked(threadRef: String): Option[String] = None
 
   def onPageLoad(threadRef: String): Action[AnyContent] =

@@ -43,4 +43,16 @@ object ThreadEvent {
     requestedItems: List[String]
   ) extends ThreadEvent
 
+  final case class SystemResponse(
+    timestamp:    LocalDateTime,
+    author:       EventAuthor = EventAuthor.System,
+    responseType: SystemResponseType
+  ) extends ThreadEvent
+
+  final case class CustomerResponse(
+    timestamp:    LocalDateTime,
+    author:       EventAuthor,
+    responseType: CustomerResponseType
+  ) extends ThreadEvent
+
 }

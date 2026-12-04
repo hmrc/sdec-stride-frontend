@@ -26,7 +26,9 @@ object ThreadHistoryTimelineEvent {
 
   def apply(event: ThreadEvent)(using messages: Messages): Event =
     event match {
-      case e: ThreadEvent.HmrcResponse => hmrcResponse(e)
+      case e: ThreadEvent.HmrcResponse     => hmrcResponse(e)
+      case e: ThreadEvent.SystemResponse   => systemResponse(e)
+      case e: ThreadEvent.CustomerResponse => customerResponse(e)
     }
 
   private def preservingLineBreaks(text: String)(using messages: Messages): String =
@@ -37,11 +39,27 @@ object ThreadHistoryTimelineEvent {
     val titleAuthor = HtmlFormat.escape(messages(author)).body
     s"""$titleAction <span class="govuk-body">$titleAuthor</span>"""
 
-  private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using Messages): Event =
+  private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event =
     Event(
       title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
       time = event.timestamp.toDateAndTimeFormat,
       content = event.message.fold("")(preservingLineBreaks),
+      datetime = Some(event.timestamp.toString)
+    )
+
+  private def systemResponse(event: ThreadEvent.SystemResponse)(using messages: Messages): Event =
+    Event(
+      title = buildTitle(event.responseType.timelineTitleKey, "label.by_system_hmrc"),
+      time = event.timestamp.toDateAndTimeFormat,
+      content = "",
+      datetime = Some(event.timestamp.toString)
+    )
+
+  private def customerResponse(event: ThreadEvent.CustomerResponse)(using messages: Messages): Event =
+    Event(
+      title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
+      time = event.timestamp.toDateAndTimeFormat,
+      content = "",
       datetime = Some(event.timestamp.toString)
     )
 
