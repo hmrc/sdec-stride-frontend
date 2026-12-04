@@ -22,10 +22,10 @@ import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
 
 object ThreadHistoryTimeline {
 
-  def apply(events: List[ThreadEvent], headingLevel: Int = 2)(using Messages): Timeline =
+  def apply(events: List[ThreadEvent], recipientName: String, headingLevel: Int = 2)(using Messages): Timeline =
     Timeline(
       headingLevel = headingLevel,
-      events = events.map(ThreadHistoryTimelineEvent(_))
+      events = events.map(ThreadHistoryTimelineEvent(_, recipientName))
     )
 
 }

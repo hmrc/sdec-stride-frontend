@@ -24,30 +24,29 @@ import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.toDateAndTimeFormat
 
 object ThreadHistoryTimelineEvent {
 
-  def apply(event: ThreadEvent)(using messages: Messages): Event =
+  def apply(event: ThreadEvent, recipientName: String)(using messages: Messages): Event =
     event match {
       case e: ThreadEvent.HmrcResponse     => hmrcResponse(e)
       case e: ThreadEvent.SystemResponse   => systemResponse(e)
-      case e: ThreadEvent.CustomerResponse => customerResponse(e)
+      case e: ThreadEvent.CustomerResponse => customerResponse(e, recipientName)
     }
 
   private def preservingLineBreaks(text: String)(using messages: Messages): String =
     s"""<p class="govuk-body sdec-preserve-line-breaks">${HtmlFormat.escape(text).body}</p>"""
 
-  private def buildTitle(action: String, author: String)(using messages: Messages): String =
+  private def buildTitle(action: String, authorLine: String)(using messages: Messages): String =
     val titleAction = HtmlFormat.escape(messages(action)).body
-    val titleAuthor = HtmlFormat.escape(messages(author)).body
+    val titleAuthor = HtmlFormat.escape(messages(authorLine)).body
     s"""$titleAction <span class="govuk-body">$titleAuthor</span>"""
 
-
   private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event = {
-//    val panel = event.requestedItems
-//      .filter(_.nonEmpty)
-//      .fold("")(items => ThreadEventPanel.requestedItems(event.dueDate, items))
+    val panel = event.requestedItems
+      .filter(_.nonEmpty)
+      .fold("")(items => ThreadEventPanel.requestedItems(event.dueDate, items))
     Event(
       title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
       time = event.timestamp.toDateAndTimeFormat,
-      content = event.message.fold("")(preservingLineBreaks),
+      content = panel + event.message.fold("")(preservingLineBreaks),
       datetime = Some(event.timestamp.toString)
     )
   }
@@ -60,12 +59,16 @@ object ThreadHistoryTimelineEvent {
       datetime = Some(event.timestamp.toString)
     )
 
-  private def customerResponse(event: ThreadEvent.CustomerResponse)(using messages: Messages): Event =
+  private def customerResponse(event: ThreadEvent.CustomerResponse, recipientName: String)(using
+    messages: Messages
+  ): Event = {
+    val panel = ThreadEventPanel.labelledValue("label.files_provided", messages(event.replyOption.messageKey))
     Event(
-      title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
+      title = buildTitle(event.responseType.timelineTitleKey, messages("label.from_recipient", recipientName)),
       time = event.timestamp.toDateAndTimeFormat,
-      content = "",
+      content = panel + event.message.fold("")(preservingLineBreaks),
       datetime = Some(event.timestamp.toString)
     )
+  }
 
 }

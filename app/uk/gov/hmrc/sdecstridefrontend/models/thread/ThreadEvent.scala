@@ -28,14 +28,12 @@ enum EventAuthor {
 
 sealed trait ThreadEvent {
   def timestamp: LocalDateTime
-  def author:    EventAuthor
 }
 
 object ThreadEvent {
 
   final case class HmrcResponse(
     timestamp:      LocalDateTime,
-    author:         EventAuthor,
     responseType:   ResponseTypeOptions,
     message:        Option[String],
     attachments:    Option[List[String]],
@@ -45,14 +43,15 @@ object ThreadEvent {
 
   final case class SystemResponse(
     timestamp:    LocalDateTime,
-    author:       EventAuthor = EventAuthor.System,
     responseType: SystemResponseType
   ) extends ThreadEvent
 
   final case class CustomerResponse(
     timestamp:    LocalDateTime,
-    author:       EventAuthor,
-    responseType: CustomerResponseType
+    responseType: CustomerResponseType,
+    replyOption:  CustomerReplyOptions,
+    message:      Option[String],
+    attachments:  Option[List[String]]
   ) extends ThreadEvent
 
 }

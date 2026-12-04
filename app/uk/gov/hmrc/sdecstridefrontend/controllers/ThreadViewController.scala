@@ -21,6 +21,7 @@ import play.api.i18n.{I18nSupport, Messages}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
+import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerReplyOptions.All
 import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerResponseType.ReplyReceived
 import uk.gov.hmrc.sdecstridefrontend.models.thread.EventAuthor.{Customer, Hmrc, System}
 import uk.gov.hmrc.sdecstridefrontend.models.thread.SystemResponseType.ResponseDateApproaching
@@ -52,12 +53,11 @@ class ThreadViewController @Inject() (
       List(
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          author = Hmrc,
           responseType = ResponseTypeOptions.SendAndRequest,
           message = Some("hellooooo"),
           attachments = Some(List("hello", "hello")),
           dueDate = Some(LocalDate.of(2027, 1, 1)),
-          requestedItems = Some(List("Proof of ID"))
+          requestedItems = Some(List("P45", "P60"))
         ),
 
         ThreadEvent.SystemResponse(
@@ -67,13 +67,14 @@ class ThreadViewController @Inject() (
 
         ThreadEvent.CustomerResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          author = Customer,
-          responseType = ReplyReceived
+          responseType = ReplyReceived,
+          replyOption = All,
+          message = Some("Please find my p45 attached"),
+          attachments = Some(List("p45.pdf"))
         ),
 
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          author = Hmrc,
           responseType = ResponseTypeOptions.SendAndRequest,
           message = Some("hellooooo"),
           attachments = None,
@@ -108,8 +109,8 @@ class ThreadViewController @Inject() (
         threadView(
           threadRef,
           recipientName(threadRef),
-          ThreadHistoryTimeline(latestUpdate.toList),
-          ThreadHistoryTimeline(threadHistory),
+          ThreadHistoryTimeline(latestUpdate.toList, recipientName(threadRef)),
+          ThreadHistoryTimeline(threadHistory, recipientName(threadRef)),
           justResponded,
           isLocked(threadRef)
         )
