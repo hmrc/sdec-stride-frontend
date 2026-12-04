@@ -21,8 +21,8 @@ POST        /create-thread/check-your-answers        uk.gov.hmrc.sdecstridefront
 GET         /reply/send-and-request-message          uk.gov.hmrc.sdecstridefrontend.controllers.SendAndRequestMessageController.onPageLoad()
 POST        /reply/send-and-request-message          uk.gov.hmrc.sdecstridefrontend.controllers.SendAndRequestMessageController.onSubmit()
 
-GET         /development-in-progress                 uk.gov.hmrc.sdecstridefrontend.controllers.DevelopmentInProgressController.onPageLoad()
-
-GET         /assets/*file                            controllers.Assets.versioned(path = "/public", file: Asset)
 GET         /threads/:threadRef/response-type        uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.ResponseTypeController.onPageLoad(threadRef: String)
 POST        /threads/:threadRef/response-type        uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.ResponseTypeController.onSubmit(threadRef: String)
+
+GET         /threads/:threadRef/send-update           uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendUpdateController.onPageLoad(threadRef: String)
+POST        /threads/:threadRef/send-update           uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendUpdateController.onSubmit(threadRef: String)

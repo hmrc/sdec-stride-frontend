@@ -21,6 +21,7 @@ import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes as responseRoutes
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.models.ResponseType
 import uk.gov.hmrc.sdecstridefrontend.forms.{ResponseTypeFormProvider, ResponseTypeOptions}
@@ -81,7 +82,7 @@ class ResponseTypeController @Inject() (
                   Redirect(routes.DevelopmentInProgressController.onPageLoad())
 
                 case ResponseTypeOptions.Update =>
-                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
+                  Redirect(responseRoutes.SendUpdateController.onPageLoad(threadRef))
 
                 case ResponseTypeOptions.SendAndRequestAMessage =>
                   Redirect(routes.SendAndRequestMessageController.onPageLoad())

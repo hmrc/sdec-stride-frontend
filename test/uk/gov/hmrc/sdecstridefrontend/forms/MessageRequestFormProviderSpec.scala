@@ -78,7 +78,7 @@ class MessageRequestFormProviderSpec extends AnyWordSpec with Matchers {
       result.hasErrors mustBe true
 
       result.error("message").value.message mustBe
-        "label.message_must_be_1000_characters_or_less"
+        "label.message_must_be_1000_characters_or_less_you_have_x_characters_too_many"
     }
 
     "fail when response date is in the past" in {
