@@ -15,13 +15,11 @@
  */
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.auth
-
-import controllers.routes
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdecstridefrontend.config.PageConfig
-import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepository
+import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
 import javax.inject.Inject
@@ -30,7 +28,7 @@ import scala.concurrent.ExecutionContext
 class AuthController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   config:                   PageConfig,
-  sessionRepository:        SessionRepository,
+  sessionRepository:        SessionRepositoryAlgebra,
   identify:                 StrideAuthAlgebra
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController

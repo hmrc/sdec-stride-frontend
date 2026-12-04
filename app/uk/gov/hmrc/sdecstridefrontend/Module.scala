@@ -18,6 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend
 
 import play.api.inject.{Binding, Module as AppModule}
 import play.api.{Configuration, Environment}
+import uk.gov.hmrc.sdecstridefrontend.repositories.{SessionRepository, SessionRepositoryAlgebra}
 import uk.gov.hmrc.sdecstridefrontend.security.action.{StrideAuth, StrideAuthAlgebra}
 import uk.gov.hmrc.sdecstridefrontend.security.service.{EnrolmentService, EnrolmentServiceAlgebra}
 
@@ -32,5 +33,6 @@ class Module extends AppModule:
     Seq(
       bind[EnrolmentServiceAlgebra].to[EnrolmentService],
       bind[StrideAuthAlgebra].to[StrideAuth],
+      bind[SessionRepositoryAlgebra].to[SessionRepository],
       bind[Clock].toInstance(Clock.systemDefaultZone) // inject if current time needs to be controlled in unit tests
     )
