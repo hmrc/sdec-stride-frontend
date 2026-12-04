@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.sdecstridefrontend.controllers
+package uk.gov.hmrc.sdecstridefrontend.controllers.responseloop
 
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
@@ -22,16 +22,25 @@ import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.Application
 import play.api.http.Status
+import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
-import uk.gov.hmrc.sdecstridefrontend.controllers.SendAndRequestMessageController
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendAndRequestMessageController
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
+import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
+import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
 class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
 
   override def fakeApplication(): Application =
     new GuiceApplicationBuilder()
+      .overrides(
+        bind[StrideAuthAlgebra].to[TestStrideAuth],
+        bind[StaffAuth].toInstance(TestStaff.standardStaff)
+      )
       .build()
 
   private val controller = app.injector.instanceOf[SendAndRequestMessageController]
