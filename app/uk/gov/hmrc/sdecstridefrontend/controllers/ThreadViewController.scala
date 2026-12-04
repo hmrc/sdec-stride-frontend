@@ -55,7 +55,7 @@ class ThreadViewController @Inject() (
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = ResponseTypeOptions.SendAndRequest,
           message = Some("hellooooo"),
-          attachments = Some(List("hello", "hello")),
+          attachments = Some(List("hello.pdf")),
           dueDate = Some(LocalDate.of(2027, 1, 1)),
           requestedItems = Some(List("P45", "P60"))
         ),
@@ -69,7 +69,7 @@ class ThreadViewController @Inject() (
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = ReplyReceived,
           replyOption = All,
-          message = Some("Please find my p45 attached"),
+          message = Some("Please find my p45 attached\n new line test \n\n some more new lines\n\n and again"),
           attachments = Some(List("p45.pdf"))
         ),
 

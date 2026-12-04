@@ -133,6 +133,8 @@ label.request_read = Request read
 label.reply_received = Reply received
 label.from_recipient = from {0}
 
+label.attachments = Attachments
+
 label.your_thread_timeline = Your thread timeline
 label.this_thread_is_currently_locked = This thread is currently locked
 label.reply = Reply

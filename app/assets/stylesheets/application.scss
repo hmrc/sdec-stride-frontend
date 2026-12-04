@@ -31,6 +31,16 @@
   }
 }
 
+.sdec-summary-list--values-only {
+  .govuk-summary-list__key {
+    display: none;
+  }
+
+  .govuk-summary-list__value {
+    width: 100%;
+  }
+}
+
 #thread-history-accordion .govuk-accordion__controls {
   display: none;
 }

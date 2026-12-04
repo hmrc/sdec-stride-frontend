@@ -18,11 +18,15 @@ package uk.gov.hmrc.sdecstridefrontend.viewmodels.thread
 
 import play.api.i18n.Messages
 import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.govukfrontend.views.html.components.GovukSummaryList
 import uk.gov.hmrc.hmrcfrontend.views.viewmodels.timeline.Event
 import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
 import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.toDateAndTimeFormat
+import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.{SummaryListViewModel, withCssClass}
 
 object ThreadHistoryTimelineEvent {
+
+  private val govukSummaryList = new GovukSummaryList()
 
   def apply(event: ThreadEvent, recipientName: String)(using messages: Messages): Event =
     event match {
@@ -39,14 +43,21 @@ object ThreadHistoryTimelineEvent {
     val titleAuthor = HtmlFormat.escape(messages(authorLine)).body
     s"""$titleAction <span class="govuk-body">$titleAuthor</span>"""
 
+  private def buildAttachments(attachments: List[String])(using messages: Messages): String =
+    val heading = s"""<h3 class="govuk-heading-s">${HtmlFormat.escape(messages("label.attachments")).body}</h3>"""
+    val list    = SummaryListViewModel(ThreadEventAttachmentsSummary.rows(attachments))
+      .withCssClass("sdec-summary-list--values-only")
+    heading + govukSummaryList(list).body
+
   private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event = {
     val panel = event.requestedItems
       .filter(_.nonEmpty)
       .fold("")(items => ThreadEventPanel.requestedItems(event.dueDate, items))
+    val attachments = event.attachments.filter(_.nonEmpty).fold("")(buildAttachments)
     Event(
       title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
       time = event.timestamp.toDateAndTimeFormat,
-      content = panel + event.message.fold("")(preservingLineBreaks),
+      content = panel + event.message.fold("")(preservingLineBreaks) + attachments,
       datetime = Some(event.timestamp.toString)
     )
   }
@@ -62,11 +73,12 @@ object ThreadHistoryTimelineEvent {
   private def customerResponse(event: ThreadEvent.CustomerResponse, recipientName: String)(using
     messages: Messages
   ): Event = {
-    val panel = ThreadEventPanel.labelledValue("label.files_provided", messages(event.replyOption.messageKey))
+    val panel       = ThreadEventPanel.labelledValue("label.files_provided", messages(event.replyOption.messageKey))
+    val attachments = event.attachments.filter(_.nonEmpty).fold("")(buildAttachments)
     Event(
       title = buildTitle(event.responseType.timelineTitleKey, messages("label.from_recipient", recipientName)),
       time = event.timestamp.toDateAndTimeFormat,
-      content = panel + event.message.fold("")(preservingLineBreaks),
+      content = panel + event.message.fold("")(preservingLineBreaks) + attachments,
       datetime = Some(event.timestamp.toString)
     )
   }
