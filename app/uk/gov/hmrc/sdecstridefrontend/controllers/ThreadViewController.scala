@@ -89,8 +89,10 @@ class ThreadViewController @Inject() (
       case Nil            => (None, Nil)
     }
 
-  // TODO... this can be passed in from wherever we've routed from... and mapped to ResponseTypeOptions (SDEC-1612)
-  private def justResponded(using messages: Messages): Option[String] = Some(messages("label.files_requested"))
+  // TODO... this can be passed in from wherever we've routed from
+  private def justResponded(using messages: Messages): Option[String] = Some(
+    messages(ResponseTypeOptions.Request.timelineTitleKey)
+  )
 //  private def justResponded: Option[String] = None
 
   // TODO - this will need it's own builder for if its locked & why (names etc : X is responding to Y)
