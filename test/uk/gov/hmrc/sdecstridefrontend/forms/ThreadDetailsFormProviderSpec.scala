@@ -25,7 +25,7 @@ import play.api.test.Helpers.stubMessagesApi
 
 import java.time.LocalDate
 
-class MessageRequestFormProviderSpec extends AnyWordSpec with Matchers {
+class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
 
   given messages: play.api.i18n.Messages =
     MessagesImpl(Lang("en"), stubMessagesApi())
