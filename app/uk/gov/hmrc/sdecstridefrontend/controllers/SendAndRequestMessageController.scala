@@ -22,7 +22,7 @@ import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes as createThreadRoutes
-import uk.gov.hmrc.sdecstridefrontend.forms.{MessageRequestFormProvider, ThreadDetails}
+import uk.gov.hmrc.sdecstridefrontend.forms.{ThreadDetails, ThreadDetailsFormProvider}
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.views.html.SendAndRequestMessageView
 
@@ -31,14 +31,14 @@ import javax.inject.{Inject, Singleton}
 @Singleton
 class SendAndRequestMessageController @Inject() (
   override val messagesApi:  MessagesApi,
-  formProvider:              MessageRequestFormProvider,
+  threadDetailsFormProvider: ThreadDetailsFormProvider,
   mcc:                       MessagesControllerComponents,
   sendAndRequestMessageView: SendAndRequestMessageView
 ) extends FrontendController(mcc)
     with I18nSupport
     with Logging {
 
-  private val form: Form[ThreadDetails] = formProvider()
+  private val form: Form[ThreadDetails] = threadDetailsFormProvider()
 
   def onPageLoad(): Action[AnyContent] = Action { request =>
     given Request[AnyContent] = request

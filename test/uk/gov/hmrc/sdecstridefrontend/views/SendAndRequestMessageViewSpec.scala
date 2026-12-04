@@ -27,7 +27,7 @@ import play.api.data.Form
 import play.api.i18n.MessagesApi
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes
-import uk.gov.hmrc.sdecstridefrontend.forms.{MessageRequestFormProvider, ThreadDetails}
+import uk.gov.hmrc.sdecstridefrontend.forms.{ThreadDetails, ThreadDetailsFormProvider}
 import uk.gov.hmrc.sdecstridefrontend.views.html.SendAndRequestMessageView
 
 class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
@@ -35,18 +35,21 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
   private val view         = app.injector.instanceOf[SendAndRequestMessageView]
   private val request      = FakeRequest("GET", "/reply/send-and-request-message")
   private val messages     = app.injector.instanceOf[MessagesApi].preferred(request)
-  private val formProvider = app.injector.instanceOf[MessageRequestFormProvider]
+  private val formProvider = app.injector.instanceOf[ThreadDetailsFormProvider]
 
   private def form: Form[ThreadDetails] = formProvider()
 
   private lazy val page: Document = Jsoup.parse(view(form)(using request, messages).body)
 
-  private val pageTitle = "Send and request a message"
+  val pageTitle   = "Send and request a message"
+  val serviceName = "sdec-stride-frontend"
 
   "SendAndRequestMessageView" should {
 
     "have the Send and request a message page title" in {
-      page.title() mustBe pageTitle
+      page.title() mustBe s"$pageTitle - $serviceName - GOV.UK"
+
+      println(page.title())
     }
 
     "have a unique H1 heading" in {

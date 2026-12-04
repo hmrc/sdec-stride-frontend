@@ -27,7 +27,7 @@ import play.api.data.Form
 import play.api.i18n.MessagesApi
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes
-import uk.gov.hmrc.sdecstridefrontend.forms.{MessageRequestFormProvider, RecipientDetails, ThreadDetails}
+import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails, ThreadDetailsFormProvider}
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.ThreadDetailsView
 
 class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
@@ -35,7 +35,7 @@ class ThreadDetailsViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPe
   private val view         = app.injector.instanceOf[ThreadDetailsView]
   private val request      = FakeRequest("GET", "/sdec-stride-frontend/create-thread/thread-details")
   private val messages     = app.injector.instanceOf[MessagesApi].preferred(request)
-  private val formProvider = app.injector.instanceOf[MessageRequestFormProvider]
+  private val formProvider = app.injector.instanceOf[ThreadDetailsFormProvider]
 
   private def form: Form[ThreadDetails] = formProvider()
 

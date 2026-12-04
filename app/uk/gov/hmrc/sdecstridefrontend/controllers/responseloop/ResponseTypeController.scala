@@ -84,7 +84,7 @@ class ResponseTypeController @Inject() (
                   Redirect(routes.DevelopmentInProgressController.onPageLoad())
 
                 case ResponseTypeOptions.SendAndRequestAMessage =>
-                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
+                  Redirect(routes.SendAndRequestMessageController.onPageLoad())
 
                 case ResponseTypeOptions.Resolve =>
                   Redirect(routes.DevelopmentInProgressController.onPageLoad())

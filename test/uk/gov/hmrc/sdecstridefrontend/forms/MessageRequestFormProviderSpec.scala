@@ -30,9 +30,9 @@ class MessageRequestFormProviderSpec extends AnyWordSpec with Matchers {
   given messages: play.api.i18n.Messages =
     MessagesImpl(Lang("en"), stubMessagesApi())
 
-  private val form = new MessageRequestFormProvider()()
+  private val form = new ThreadDetailsFormProvider()()
 
-  "MessageRequestFormProvider" should {
+  "ThreadDetailsFormProvider" should {
 
     "bind valid data" in {
       val result =
