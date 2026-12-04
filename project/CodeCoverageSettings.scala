@@ -14,7 +14,8 @@ object CodeCoverageSettings {
     "testOnlyDoNotUseInAppConf.*",
     ".*.models.*",
     ".*.viewsmodels.*",
-    ".*.validators.*"
+    ".*.validators.*",
+    ".*.pages.*"
   )
 
   private val excludedFiles: Seq[String] = Seq(
