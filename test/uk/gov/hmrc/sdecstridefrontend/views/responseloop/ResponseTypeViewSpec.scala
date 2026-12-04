@@ -62,7 +62,7 @@ class ResponseTypeViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPer
     }
 
     "show who the reply is to" in {
-      page.select(".govuk-caption-l").text() mustBe s"Reply to $recipientName"
+      page.select(".govuk-caption-l").text() mustBe s"Reply to {0} $recipientName"
     }
 
     "post the form to the response type endpoint for the thread" in {

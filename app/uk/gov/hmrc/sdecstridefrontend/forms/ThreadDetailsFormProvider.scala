@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.sdecstridefrontend.forms.validators
+package uk.gov.hmrc.sdecstridefrontend.forms
 
 import play.api.data.Form
 import play.api.data.Forms.*
