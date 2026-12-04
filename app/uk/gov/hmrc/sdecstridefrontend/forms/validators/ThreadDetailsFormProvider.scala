@@ -55,7 +55,7 @@ class ThreadDetailsFormProvider @Inject() extends Mappings {
         .verifying(
           maxLengthWithOverage(
             messageMaxLength,
-            "label.message_must_be_1000_characters_or_less"
+            "label.message_must_be_1000_characters_or_less_you_have_x_characters_too_many"
           )
         ),
       "responseDate" ->
