@@ -17,7 +17,7 @@
 package uk.gov.hmrc.sdecstridefrontend.infrastructure
 
 import play.api.mvc.*
-import uk.gov.hmrc.sdecstridefrontend.models.StaffAuth
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
 import javax.inject.Inject
@@ -30,4 +30,5 @@ class TestStrideAuth @Inject() (staff: StaffAuth, actionBuilder: DefaultActionBu
   ): Action[AnyContent] = actionBuilder.async { request =>
     action(staff, request)
   }
+
 }

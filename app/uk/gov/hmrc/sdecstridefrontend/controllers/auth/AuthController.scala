@@ -51,9 +51,7 @@ class AuthController @Inject() (
         Redirect(
           config.signOutUrl,
           Map(
-            "continue" -> Seq(
-              uk.gov.hmrc.sdecstridefrontend.controllers.auth.routes.SignedOutController.onPageLoad().url
-            )
+            "continue" -> Seq(routes.SignedOutController.onPageLoad().url)
           )
         )
       }

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.sdecstridefrontend.models
+package uk.gov.hmrc.sdecstridefrontend.forms
 
 import play.api.libs.json.{Json, OFormat}
 
@@ -26,5 +26,5 @@ final case class ThreadDetails(
 )
 
 object ThreadDetails {
-  implicit val format: OFormat[ThreadDetails] = Json.format[ThreadDetails]
+  given format: OFormat[ThreadDetails] = Json.format[ThreadDetails]
 }

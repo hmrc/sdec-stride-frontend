@@ -79,7 +79,7 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
       result.hasErrors mustBe true
 
       result.error("message").value.message mustBe
-        "label.message_must_be_1000_characters_or_less"
+        "label.message_must_be_1000_characters_or_less_you_have_x_characters_too_many"
     }
 
     "fail when response date is in the past" in {
@@ -121,7 +121,7 @@ class ThreadDetailsFormProviderSpec extends AnyWordSpec with Matchers {
     "unbind a valid ThreadDetails instance" in {
       val bound =
         form.fill(
-          uk.gov.hmrc.sdecstridefrontend.models.ThreadDetails(
+          ThreadDetails(
             message = "Hello",
             responseDate = LocalDate.of(2099, 12, 1)
           )

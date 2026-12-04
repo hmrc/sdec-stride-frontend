@@ -25,7 +25,11 @@ label.sdec_stride_frontend = sdec-stride-frontend
 label.continue = Continue
 label.yes = Yes
 label.no = No
+label.change = Change
 label.govuk = GOV.UK
+label.confirm_and_send = Confirm and send
+
+label.development_in_progress = Development in progress
 
 label.workspace = Workspace
 
@@ -33,8 +37,17 @@ label.create_new_thread = Create new thread
 
 label.recipient_details = Recipient details
 
+label.related_case = Related case
+label.related_reference_number = Related reference number
+label.response_deadline = Response deadline
+label.message = Message
+label.use_this_page_to_make_any_changes_before_sending_your_request = Use this page to make any changes before sending your request
+label.what_you_want_to_do = What you want to do
+label.requested_items = Requested item(s)
+
 label.first_name = First name
 label.last_name = Last name
+label.their_name = Their name
 label.email_address = Email address
 label.mobile_number = Mobile number
 label.national_insurance_number = National Insurance number
@@ -81,7 +94,8 @@ label.write_your_message = Write your message
 label.use_this_space_to_request_any_files_or_information = Use this space to request any files or information from the recipient, or tell them why you've sent a file and what they need to do.
 
 label.enter_a_message = Enter a message
-label.message_must_be_1000_characters_or_less = Message must be 1,000 characters or less. You have {0} characters too many
+label.message_must_be_1000_characters_or_less_you_have_x_characters_too_many = Message must be 1,000 characters or less. You have {0} characters too many
+label.message_must_be_1000_characters_or_less = Message must be 1,000 characters or less
 
 label.when_do_you_need_a_reply = When do you need a reply?
 label.enter_a_deadline_for_a_response_from_your_recipient = Enter a deadline for a response from your recipient. Use a realistic deadline which gives them time to respond.
@@ -97,3 +111,18 @@ label.enter_the_year_using_4_digits = Enter the year using 4 digits
 label.the_response_date_must_be_in_the_future = The response date must be in the future
 
 label.check_your_answers = Check your answers
+
+label.reply_to = Reply to
+label.what_do_you_need_to_do = What do you need to do?
+label.send_files_only = Send file(s) only
+label.request_files_only = Request file(s) only
+label.send_and_update = Send an update
+label.add_an_update_in_the_thread_ = Add an update to the thread - the recipient doesn`t have to reply
+label.send_and_request_a_message = Send and request a message
+label.you_must_include_a_message_and_the_recipient_ = You must include a message and the recipient must respond with their own message.
+label.resolve_thread = Resolve thread
+label.mark_the_thread_as_resolved_and_tell_them_no_further_action_ = Mark the thread as resolved and tell them no further action is required.
+
+label.send_an_update = Send an update
+label.the_recipient_will_get_an_email_telling_them_they_have_a_new_message_ = The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it.
+label.use_this_space_if_you_need_to_write_a_message_to_the_recipient_ = Use this space if you need to write a message to the recipient, and/or are requesting a message from them.

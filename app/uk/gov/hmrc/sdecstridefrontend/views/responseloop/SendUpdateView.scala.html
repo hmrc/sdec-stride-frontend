@@ -1,0 +1,88 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.govukfrontend.views.html.components.*
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.label.Label
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.charactercount.CharacterCount
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.errormessage.ErrorMessage
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
+@import uk.gov.hmrc.sdecstridefrontend.forms.models.SendUpdate
+
+@this(
+  layout: Layout,
+  formHelper: FormWithCSRF,
+  govukCharacterCount: GovukCharacterCount,
+  govukWarningText: GovukWarningText,
+  govukButton: GovukButton,
+  govukErrorSummary: GovukErrorSummary
+)
+
+@(form: Form[SendUpdate], threadRef: String, recipientName: String)(implicit request: Request[_], messages: Messages)
+
+
+@layout(pageTitle = title(form, "label.send_an_update")){
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+    @if(form.errors.nonEmpty) {
+      @govukErrorSummary(
+        ErrorSummaryViewModel(form))
+    }
+
+    <span class="govuk-caption-l">
+      @messages("label.reply_to")
+      @recipientName
+    </span>
+    <h1 class="govuk-heading-l">@messages("label.send_an_update")</h1>
+
+    @formHelper(action = uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.SendUpdateController.onSubmit(threadRef)) {
+
+      @govukCharacterCount(
+        CharacterCount(
+          id = "message",
+          name = "message",
+          value = form("message").value,
+          maxLength = Some(1000),
+          attributes = Map("maxlength" -> "1000"),
+          label = LabelViewModel("label.write_your_message").withCssClass("govuk-label govuk-label--s"),
+          errorMessage = form("message").error.map { error =>
+            ErrorMessage(
+              content = Text(messages(error.message))
+            )
+          }
+        ).withHint(HintViewModel("label.use_this_space_if_you_need_to_write_a_message_to_the_recipient_"))
+      )
+
+      @govukWarningText(
+        WarningText(
+          iconFallbackText = Some("Warning"),
+          content = Text(
+            messages("label.the_recipient_will_get_an_email_telling_them_they_have_a_new_message_")
+          )
+        )
+      )
+
+      @govukButton(
+        ButtonViewModel("label.continue")
+      )
+
+    }
+
+    </div>
+  </div>
+
+}

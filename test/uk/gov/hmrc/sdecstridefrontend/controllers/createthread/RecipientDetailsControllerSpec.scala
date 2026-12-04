@@ -27,29 +27,87 @@ import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import play.api.{Application, inject}
+import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetails
 import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetailsFormProvider
-import uk.gov.hmrc.sdecstridefrontend.models.RecipientDetails
 
 class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
 
-  override def fakeApplication(): Application =
-    new GuiceApplicationBuilder()
-      .build()
+  override def fakeApplication(): Application = new GuiceApplicationBuilder().build()
 
-  private val fakeRequest = FakeRequest("GET", "/sdec-stride-frontend")
-    .withFormUrlEncodedBody(
-      "firstName" -> "John",
-      "lastName"  -> "Doe"
-    )
+//<<<<<<< HEAD
+//  private val fakeRequest = FakeRequest("GET", "/sdec-stride-frontend")
+//    .withFormUrlEncodedBody(
+//      "firstName" -> "John",
+//      "lastName"  -> "Doe"
+//    )
+//  private val controller = app.injector.instanceOf[RecipientDetailsController]
+//
+//  "onPageLoad" should {
+//
+//    "return 200 with html response when sent GET" in {
+//      val result = controller.onPageLoad(fakeRequest)
+//      status(result) mustBe Status.OK
+//      contentType(result) mustBe Some("text/html")
+//      charset(result) mustBe Some("utf-8")
+//=======
+
   private val controller = app.injector.instanceOf[RecipientDetailsController]
 
-  "onPageLoad" should {
+  "GET /create-thread/recipient-details" should {
+    "return the recipient details page" in {
+      val result = controller.onPageLoad(FakeRequest("GET", "/create-thread/recipient-details"))
 
-    "return 200 with html response when sent GET" in {
-      val result = controller.onPageLoad(fakeRequest)
-      status(result) mustBe Status.OK
-      contentType(result) mustBe Some("text/html")
-      charset(result) mustBe Some("utf-8")
+      status(result)        shouldBe Status.OK
+      contentType(result)   shouldBe Some("text/html")
+      charset(result)       shouldBe Some("utf-8")
+      contentAsString(result) should include("Recipient details")
+    }
+  }
+
+  "POST /create-thread/recipient-details" should {
+    "redirect to thread type when the form is valid" in {
+      val request =
+        FakeRequest("POST", "/create-thread/recipient-details").withFormUrlEncodedBody(
+          "firstName"               -> "Jane",
+          "lastName"                -> "Doe",
+          "email"                   -> "jane.doe@example.com",
+          "phoneNumber"             -> "07000000000",
+          "nationalInsuranceNumber" -> "AA123456A",
+          "hasRelatedCase"          -> "true",
+          "caseReferenceNumber"     -> "CS1234567TF890"
+        )
+
+      val result = controller.onSubmit()(request)
+
+      status(result)           shouldBe Status.SEE_OTHER
+      redirectLocation(result) shouldBe Some(routes.ThreadTypeController.onPageLoad().url)
+    }
+
+    "return 400 when the form is invalid" in {
+      val request = FakeRequest("POST", "/create-thread/recipient-details").withFormUrlEncodedBody()
+      val result  = controller.onSubmit()(request)
+
+      status(result) shouldBe Status.BAD_REQUEST
+    }
+
+    Seq(
+      "the case reference is missing"             -> "",
+      "the case reference has invalid characters" -> "CS-123!"
+    ).foreach { (scenario, reference) =>
+      s"return 400 when $scenario" in {
+        val request =
+          FakeRequest("POST", "/create-thread/recipient-details").withFormUrlEncodedBody(
+            "firstName"               -> "Jane",
+            "lastName"                -> "Doe",
+            "email"                   -> "jane.doe@example.com",
+            "phoneNumber"             -> "07000000000",
+            "nationalInsuranceNumber" -> "AA123456A",
+            "hasRelatedCase"          -> "true",
+            "caseReferenceNumber"     -> reference
+          )
+
+        status(controller.onSubmit()(request)) shouldBe Status.BAD_REQUEST
+      }
     }
   }
 
@@ -61,7 +119,7 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
         .withFormUrlEncodedBody(
           "firstName"               -> "John",
           "lastName"                -> "Doe",
-          "email"                   -> "john.doe@hmrc.com",
+          "email"                   -> "john.doe@example.com",
           "phoneNumber"             -> "07777777777",
           "nationalInsuranceNumber" -> "AB123456C",
           "hasRelatedCase"          -> "false"
@@ -108,7 +166,7 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
         .withFormUrlEncodedBody(
           "firstName"               -> "John",
           "lastName"                -> "Doe",
-          "email"                   -> "john.doe@hmrc.com",
+          "email"                   -> "john.doe@example.com",
           "phoneNumber"             -> "07777777777",
           "nationalInsuranceNumber" -> "AB123456C"
         )
@@ -116,4 +174,5 @@ class RecipientDetailsControllerSpec extends AnyWordSpec with Matchers with Guic
       status(result) mustBe Status.BAD_REQUEST
     }
   }
+
 }

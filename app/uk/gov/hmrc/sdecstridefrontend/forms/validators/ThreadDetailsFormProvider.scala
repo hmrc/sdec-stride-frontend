@@ -19,8 +19,8 @@ package uk.gov.hmrc.sdecstridefrontend.forms.validators
 import play.api.data.Form
 import play.api.data.Forms.*
 import play.api.data.validation.{Constraint, Invalid, Valid}
+import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
-import uk.gov.hmrc.sdecstridefrontend.models.ThreadDetails
 
 import java.time.LocalDate
 import javax.inject.Inject
@@ -55,7 +55,7 @@ class ThreadDetailsFormProvider @Inject() extends Mappings {
         .verifying(
           maxLengthWithOverage(
             messageMaxLength,
-            "label.message_must_be_1000_characters_or_less"
+            "label.message_must_be_1000_characters_or_less_you_have_x_characters_too_many"
           )
         ),
       "responseDate" ->

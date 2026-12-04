@@ -30,4 +30,3 @@ trait SessionRepositoryAlgebra {
 
   def clear(id: String): Future[Boolean]
 }
-

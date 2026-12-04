@@ -28,7 +28,7 @@ import play.api.test.*
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdecstridefrontend.forms.*
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
-import uk.gov.hmrc.sdecstridefrontend.models.{StaffAuth, TestStaff}
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
 import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
