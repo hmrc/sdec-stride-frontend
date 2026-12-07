@@ -44,19 +44,20 @@ class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with
       .build()
 
   private val controller = app.injector.instanceOf[SendAndRequestMessageController]
+  private val threadRef  = "KL897865432211"
 
   "onPageLoad" should {
 
     "return 200" in {
       val request = FakeRequest("GET", "/reply/send-and-request-message")
-      val result  = controller.onPageLoad()(request)
+      val result  = controller.onPageLoad(threadRef)(request)
 
       status(result) mustBe Status.OK
     }
 
     "return HTML" in {
       val request = FakeRequest("GET", "/reply/send-and-request-message")
-      val result  = controller.onPageLoad()(request)
+      val result  = controller.onPageLoad(threadRef)(request)
 
       contentType(result) mustBe Some("text/html")
       charset(result) mustBe Some("utf-8")
@@ -67,7 +68,7 @@ class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with
 
     "return BAD_REQUEST when the form is invalid" in {
       val request = FakeRequest("POST", "/reply/send-and-request-message").withFormUrlEncodedBody()
-      val result  = controller.onSubmit()(request)
+      val result  = controller.onSubmit(threadRef)(request)
 
       status(result) mustBe Status.BAD_REQUEST
     }
@@ -85,7 +86,7 @@ class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with
           "responseDate.year"  -> "2099"
         )
 
-      val result = controller.onSubmit()(request)
+      val result = controller.onSubmit(threadRef)(request)
 
       status(result) mustBe Status.SEE_OTHER
 

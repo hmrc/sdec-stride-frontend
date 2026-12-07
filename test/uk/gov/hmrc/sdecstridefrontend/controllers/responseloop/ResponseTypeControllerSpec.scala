@@ -74,7 +74,7 @@ class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOne
       status(result) mustBe Status.BAD_REQUEST
     }
 
-    val sendAndRequestMessage = responseRoutes.SendAndRequestMessageController.onPageLoad().url
+    val sendAndRequestMessage = responseRoutes.SendAndRequestMessageController.onPageLoad(threadRef).url
 
     // TODO: point each option at its real page as those pages are built
     Seq(

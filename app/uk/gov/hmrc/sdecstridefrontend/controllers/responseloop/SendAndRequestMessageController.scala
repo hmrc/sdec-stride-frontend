@@ -44,14 +44,14 @@ class SendAndRequestMessageController @Inject() (
 
   private val form: Form[ThreadDetails] = threadDetailsFormProvider()
 
-  def onPageLoad(): Action[AnyContent] =
+  def onPageLoad(threadRef: String): Action[AnyContent] =
     strideAuth.authorisedFromStride { (_, request) =>
       given Request[AnyContent] = request
 
-      Future.successful(Ok(sendAndRequestMessageView(form)))
+      Future.successful(Ok(sendAndRequestMessageView(form, threadRef)))
     }
 
-  def onSubmit(): Action[AnyContent] =
+  def onSubmit(threadRef: String): Action[AnyContent] =
     strideAuth.authorisedFromStride { (_, request) =>
       given Request[AnyContent] = request
 
@@ -59,7 +59,7 @@ class SendAndRequestMessageController @Inject() (
         form
           .bindFromRequest()
           .fold(
-            formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors)),
+            formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors, threadRef)),
             messageRequest =>
               Redirect(createThreadRoutes.CheckYourAnswersController.onPageLoad())
                 .addingToSession(

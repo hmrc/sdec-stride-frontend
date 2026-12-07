@@ -39,7 +39,9 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
 
   private def form: Form[ThreadDetails] = formProvider()
 
-  private lazy val page: Document = Jsoup.parse(view(form)(using request, messages).body)
+  private val threadRef = "KL897865432211"
+
+  private lazy val page: Document = Jsoup.parse(view(form, threadRef)(using request, messages).body)
 
   val pageTitle   = "Send and request a message"
   val serviceName = "sdec-stride-frontend"
@@ -64,8 +66,7 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
 
       formElement.attr("method") mustBe "POST"
 
-      formElement.attr("action") mustBe
-        responseRoutes.SendAndRequestMessageController.onSubmit().url
+      formElement.attr("action") mustBe responseRoutes.SendAndRequestMessageController.onSubmit(threadRef).url
     }
 
     "display the reply to caption" in {
