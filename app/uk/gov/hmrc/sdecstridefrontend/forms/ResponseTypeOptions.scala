@@ -22,42 +22,36 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
 import uk.gov.hmrc.govukfrontend.views.viewmodels.radios.RadioItem
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.HintViewModel
 
-enum ResponseTypeOptions(val messageKey: String, val hintKey: String, val timelineTitleKey: String) {
+enum ResponseTypeOptions(val messageKey: String, val hintKey: String) {
   case Send
       extends ResponseTypeOptions(
         "label.send_files_only",
-        "label.you_must_include_at_least_one_file_and_a_message_the_recipient_",
-        "label.files_sent"
+        "label.you_must_include_at_least_one_file_and_a_message_the_recipient_"
       )
   case Request
       extends ResponseTypeOptions(
         "label.request_files_only",
-        "label.you_must_include_a_message_and_the_recipient_must_",
-        "label.files_requested"
+        "label.you_must_include_a_message_and_the_recipient_must_"
       )
   case SendAndRequest
       extends ResponseTypeOptions(
         "label.send_and_request_files",
-        "label.you_must_include_a_file_and_a_message_and_the_recipient_",
-        "label.files_sent_and_reply_requested"
+        "label.you_must_include_a_file_and_a_message_and_the_recipient_"
       )
   case Update
       extends ResponseTypeOptions(
         "label.send_and_update",
-        "label.add_an_update_in_the_thread_",
-        "label.update_sent"
+        "label.add_an_update_in_the_thread_"
       )
   case SendAndRequestAMessage
       extends ResponseTypeOptions(
         "label.send_and_request_a_message",
-        "label.you_must_include_a_message_and_the_recipient_",
-        "label.message_sent_and_reply_requested"
+        "label.you_must_include_a_message_and_the_recipient_"
       )
   case Resolve
       extends ResponseTypeOptions(
         "label.resolve_thread",
-        "label.mark_the_thread_as_resolved_and_tell_them_no_further_action_",
-        "label.thread_resolved"
+        "label.mark_the_thread_as_resolved_and_tell_them_no_further_action_"
       )
 }
 

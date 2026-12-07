@@ -16,15 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.models.thread
 
-import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
-
 import java.time.{LocalDate, LocalDateTime}
-
-enum EventAuthor {
-  case Hmrc
-  case System
-  case Customer
-}
 
 sealed trait ThreadEvent {
   def timestamp: LocalDateTime
@@ -32,15 +24,20 @@ sealed trait ThreadEvent {
 
 object ThreadEvent {
 
+  // TODO - on Response Deadline Changed it gives a reason, with 'Reason:' in bold/strong
+  // will also need to build the Panel for Response Deadline Changed (see prototype)
+  // TODO - in the timeline event builder... check for responseType == that -> add the reason etc
   final case class HmrcResponse(
-    timestamp:      LocalDateTime,
-    responseType:   ResponseTypeOptions,
+    timestamp: LocalDateTime,
+    responseType:   HmrcResponseType,
     message:        Option[String],
     attachments:    Option[List[String]],
     dueDate:        Option[LocalDate],
     requestedItems: Option[List[String]]
   ) extends ThreadEvent
 
+  // TODO - some system responses have messages (overdue shows how many days overdue so needs some logic)
+  // they would then also have old response date + new response date + reason
   final case class SystemResponse(
     timestamp:    LocalDateTime,
     responseType: SystemResponseType

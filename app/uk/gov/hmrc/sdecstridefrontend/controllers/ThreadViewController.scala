@@ -20,11 +20,10 @@ import play.api.Logging
 import play.api.i18n.{I18nSupport, Messages}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
 import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerReplyOptions.All
 import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerResponseType.ReplyReceived
 import uk.gov.hmrc.sdecstridefrontend.models.thread.SystemResponseType.ResponseDateApproaching
-import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
+import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadHistoryTimeline
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
@@ -45,16 +44,15 @@ class ThreadViewController @Inject() (
   // TODO - replace with a lookup of the customer name by threadRef once Mongo is in place
   private def recipientName(threadRef: String) = "Hunter Sage"
 
-  // TODO - replace this with a lookup of the actual threadHistory... no idea what this will look like
-  // TODO - and move it into a service not in the controller
+  // TODO - replace this with a lookup of the actual threadHistory once available
   private def getThreadHistory(threadRef: String): Future[List[ThreadEvent]] =
     Future.successful(
       List(
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          responseType = ResponseTypeOptions.SendAndRequest,
+          responseType = HmrcResponseType.SendAndRequest,
           message = Some("hellooooo"),
-          attachments = Some(List("hello.pdf")),
+          attachments = Some(List("hello.pdf", "information.docx")),
           dueDate = Some(LocalDate.of(2027, 1, 1)),
           requestedItems = Some(List("P45", "P60"))
         ),
@@ -74,7 +72,7 @@ class ThreadViewController @Inject() (
 
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          responseType = ResponseTypeOptions.SendAndRequest,
+          responseType = HmrcResponseType.SendAndRequest,
           message = Some("hellooooo"),
           attachments = None,
           dueDate = Some(LocalDate.of(2027, 1, 1)),
@@ -91,7 +89,7 @@ class ThreadViewController @Inject() (
 
   // TODO... this can be passed in from wherever we've routed from
   private def justResponded(using messages: Messages): Option[String] = Some(
-    messages(ResponseTypeOptions.Request.timelineTitleKey)
+    messages(HmrcResponseType.Request.timelineTitleKey)
   )
 //  private def justResponded: Option[String] = None
 
