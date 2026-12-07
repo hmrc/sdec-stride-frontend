@@ -16,6 +16,8 @@
 
 @import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
 @import uk.gov.hmrc.sdecstridefrontend.views.html.template.ThreadTimeline
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.ThreadSidebar
+@import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadSidebarDetails
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
 
 
@@ -26,10 +28,11 @@
   govukButton: GovukButton,
   govukPanel: GovukPanel,
   govukAccordion: GovukAccordion,
-  threadTimeline: ThreadTimeline
+  threadTimeline: ThreadTimeline,
+  threadSidebar: ThreadSidebar
 )
 
-@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, justResponded: Option[String], isLocked: Option[String])(implicit request: Request[_], messages: Messages)
+@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, justResponded: Option[String], isLocked: Option[String], sidebar: ThreadSidebarDetails)(implicit request: Request[_], messages: Messages)
 
 @layout(pageTitle = titleNoForm(messages("label.your_thread_timeline")), showBackLink = false) {
   <div class="govuk-grid-row">
@@ -48,6 +51,13 @@
         @threadRef
       </span>
       <h1 class="govuk-heading-l">@recipientName</h1>
+
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
 
       @isLocked.map { lockedReason =>
         <div class="govuk-inset-text">
@@ -94,6 +104,13 @@
     }
 
   </div>
+
+  <aside class="govuk-grid-column-one-third">
+    @threadSidebar(sidebar)
+  </aside>
+
+
+
 </div>
 
 

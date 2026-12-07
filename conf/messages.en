@@ -156,6 +156,21 @@ label.reply = Reply
 label.reply_action_currently_unavailable = Reply action currently unavailable
 label.thread_history = Thread history
 
+label.not_applicable = N/A
+label.next_response_due_colon = Next response due:
+label.change_deadline = Change deadline
+label.change_deadline_currently_unavailable = Change deadline currently unavailable
+label.copy_thread_link = Copy thread link
+label.created_colon = Created:
+label.remove_customers_access_colon = Remove customer’s access:
+label.remove_access = Remove access
+label.remove_access_currently_unavailable = Remove access currently unavailable.
+label.this_removes_customernames_access_to_the_whole_thread = This removes {0}’s access to the whole thread.
+
+label.related_reference_colon = Related reference:
+
 label.the_following_must_be_provided_by_ = The following must be provided by {0}
 
 label.response_deadline_changed = Response deadline changed
+label.status_colon = Status:
+label.overdue = Overdue

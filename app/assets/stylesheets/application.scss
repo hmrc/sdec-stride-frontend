@@ -49,3 +49,8 @@
 #thread-history-accordion .govuk-accordion__controls {
   display: none;
 }
+
+.sdec-sidebar {
+  border-top: govuk-spacing(2) solid govuk-colour("blue");
+  padding-top: govuk-spacing(3);
+}

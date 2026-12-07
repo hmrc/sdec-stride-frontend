@@ -24,8 +24,9 @@ import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.test.FakeRequest
+import uk.gov.hmrc.sdecstridefrontend.controllers.routes
 import uk.gov.hmrc.sdecstridefrontend.models.thread.*
-import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadHistoryTimeline
+import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
 
 import java.time.{LocalDate, LocalDateTime}
@@ -98,6 +99,19 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
       case Nil            => (None, Nil)
     }
 
+  private val sidebar: ThreadSidebarDetails =
+    ThreadSidebarDetails(
+      status = "Reply received",
+      overdue = true,
+      nextResponseDue = Some(LocalDate.of(2027, 1, 1)),
+      changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url),
+      relatedReference = None,
+      copyThreadLink = "",
+      created = LocalDate.of(2026, 11, 1),
+      recipientName = recipientName,
+      removeAccessLink = Some(routes.DevelopmentInProgressController.onPageLoad().url)
+    )
+
   private def render(
     events:        List[ThreadEvent],
     justResponded: Option[String] = None,
@@ -111,7 +125,8 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
         ThreadHistoryTimeline(latestUpdate.toList, recipientName),
         ThreadHistoryTimeline(threadHistory, recipientName),
         justResponded,
-        isLocked
+        isLocked,
+        sidebar
       )(using request, messages).body
     )
 

@@ -25,7 +25,7 @@ import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerResponseType.ReplyRe
 import uk.gov.hmrc.sdecstridefrontend.models.thread.SystemResponseType.ResponseDateApproaching
 import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
-import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadHistoryTimeline
+import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
 
 import java.time.{LocalDate, LocalDateTime}
@@ -45,7 +45,7 @@ class ThreadViewController @Inject() (
   private def recipientName(threadRef: String) = "Hunter Sage"
 
   // TODO - replace this with a lookup of the actual threadHistory once available
-  private def getThreadHistory(threadRef: String): Future[List[ThreadEvent]] =
+  private def getThreadHistory: Future[List[ThreadEvent]] =
     Future.successful(
       List(
         ThreadEvent.HmrcResponse(
@@ -81,6 +81,19 @@ class ThreadViewController @Inject() (
       )
     )
 
+  private def sidebar(threadRef: String): ThreadSidebarDetails =
+    ThreadSidebarDetails(
+      status = "Reply received",
+      overdue = true,
+      nextResponseDue = Some(LocalDate.of(2027, 1, 1)),
+      changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url),
+      relatedReference = None,
+      copyThreadLink = "",
+      created = LocalDate.of(2026, 11, 1),
+      recipientName = recipientName(threadRef),
+      removeAccessLink = Some(routes.DevelopmentInProgressController.onPageLoad().url)
+    )
+
   private def splitLatest[A](items: List[A]): (Option[A], List[A]) =
     items match {
       case latest :: rest => (Some(latest), rest)
@@ -90,14 +103,14 @@ class ThreadViewController @Inject() (
   private def justResponded: Option[String] = Some(HmrcResponseType.Request.timelineTitleKey)
 
   // TODO - replace this using thread lookup once available (needs Assignee name, recipient name & reason for being locked)
-  private def isLocked(threadRef: String): Option[String] = Some("John Test is currently replying to Hunter Sage.")
+  private def isLocked: Option[String] = None
 
   def onPageLoad(threadRef: String): Action[AnyContent] =
     strideAuth.authorisedFromStride { (_, request) =>
       given Request[AnyContent] = request
 
       for {
-        history <- getThreadHistory(threadRef)
+        history <- getThreadHistory
         (latestUpdate, threadHistory) = splitLatest(history)
       } yield Ok(
         threadView(
@@ -106,7 +119,8 @@ class ThreadViewController @Inject() (
           ThreadHistoryTimeline(latestUpdate.toList, recipientName(threadRef)),
           ThreadHistoryTimeline(threadHistory, recipientName(threadRef)),
           justResponded,
-          isLocked(threadRef)
+          isLocked,
+          sidebar(threadRef)
         )
       )
     }
