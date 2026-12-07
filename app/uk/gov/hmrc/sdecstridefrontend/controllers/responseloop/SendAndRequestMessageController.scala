@@ -61,7 +61,7 @@ class SendAndRequestMessageController @Inject() (
           .fold(
             formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors, threadRef)),
             messageRequest =>
-              Redirect(routes.CheckYourAnswersController.onPageLoad())
+              Redirect(routes.CheckYourAnswersController.onPageLoad(threadRef))
                 .addingToSession(
                   CreateThreadSession.threadDetailsEntries(messageRequest)*
                 )

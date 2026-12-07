@@ -14,6 +14,7 @@
  * limitations under the License.
  *@
 
+@import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 @import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
 
@@ -25,7 +26,7 @@
   govukWarningText: GovukWarningText
 )
 
-@(threadDetailsList: SummaryList)(implicit request: Request[_], messages: Messages)
+@(threadDetailsList: SummaryList, threadRef: String)(implicit request: Request[_], messages: Messages)
 
 @layout(pageTitle = messages("label.check_your_answers")) {
 
@@ -52,7 +53,7 @@
         )
       )
 
-      @formHelper(action = uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.CheckYourAnswersController.onSubmit()) {
+      @formHelper(action = routes.CheckYourAnswersController.onSubmit()) {
         @govukButton(
           ButtonViewModel(Text(messages("label.confirm_and_send")))
         )

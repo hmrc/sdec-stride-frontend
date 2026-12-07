@@ -40,22 +40,24 @@ class CheckYourAnswersController @Inject() (
     with I18nSupport
     with Logging {
 
-  def onPageLoad(): Action[AnyContent] = strideAuth.authorisedFromStride { (_, request) =>
-    given Request[AnyContent] = request
+  def onPageLoad(threadRef: String): Action[AnyContent] =
+    strideAuth.authorisedFromStride { (_, request) =>
+      given Request[AnyContent] = request
 
-    CreateThreadSession
-      .threadDetails(request.session)
-      .map { threadDetails =>
-        Ok(
-          view(
-            SummaryListViewModel(ResponseLoopSummary.rows(threadDetails))
+      CreateThreadSession
+        .threadDetails(request.session)
+        .map { threadDetails =>
+          Ok(
+            view(SummaryListViewModel(ResponseLoopSummary.rows(threadDetails)), threadRef)
           )
+        }
+        .fold(Future.successful(Redirect(appRoutes.WorkspaceController.onPageLoad)))(result =>
+          Future.successful(result)
         )
-      }
-      .fold(Future.successful(Redirect(appRoutes.WorkspaceController.onPageLoad)))(result => Future.successful(result))
-  }
+    }
 
-  def onSubmit(): Action[AnyContent] = strideAuth.authorisedFromStride { (_, _) =>
-    Future.successful(Redirect(appRoutes.DevelopmentInProgressController.onPageLoad()))
-  }
+  def onSubmit(): Action[AnyContent] =
+    strideAuth.authorisedFromStride { (_, _) =>
+      Future.successful(Redirect(appRoutes.DevelopmentInProgressController.onPageLoad()))
+    }
 }
