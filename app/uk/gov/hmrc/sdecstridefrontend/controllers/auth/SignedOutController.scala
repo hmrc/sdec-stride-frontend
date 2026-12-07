@@ -16,12 +16,11 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.auth
 
+import jakarta.inject.Inject
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdecstridefrontend.views.html.auth.SignedOutView
-
-import javax.inject.Inject
 
 class SignedOutController @Inject() (
   val controllerComponents: MessagesControllerComponents,
