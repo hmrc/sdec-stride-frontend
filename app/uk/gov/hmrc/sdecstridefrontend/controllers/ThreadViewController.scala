@@ -51,7 +51,7 @@ class ThreadViewController @Inject() (
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = HmrcResponseType.SendAndRequest,
-          message = Some("hellooooo"),
+          message = Some("Example message"),
           attachments = Some(List("hello.pdf", "information.docx")),
           dueDate = Some(LocalDate.of(2027, 1, 1)),
           requestedItems = Some(List("P45", "P60"))
@@ -66,14 +66,14 @@ class ThreadViewController @Inject() (
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = ReplyReceived,
           replyOption = All,
-          message = Some("Please find my p45 attached\n new line test \n\n some more new lines\n\n and again"),
+          message = Some("Please find my p45 attached"),
           attachments = Some(List("p45.pdf"))
         ),
 
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = HmrcResponseType.SendAndRequest,
-          message = Some("hellooooo"),
+          message = Some("Example message"),
           attachments = None,
           dueDate = Some(LocalDate.of(2027, 1, 1)),
           requestedItems = Some(List("Proof of ID"))
@@ -88,9 +88,7 @@ class ThreadViewController @Inject() (
     }
 
   // TODO... this can be passed in from wherever we've routed from
-  private def justResponded(using messages: Messages): Option[String] = Some(
-    messages(HmrcResponseType.Request.timelineTitleKey)
-  )
+  private def justResponded: Option[String] = Some(HmrcResponseType.Request.timelineTitleKey)
 //  private def justResponded: Option[String] = None
 
   // TODO - this will need it's own builder for if its locked & why (names etc : X is responding to Y)

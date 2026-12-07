@@ -28,7 +28,7 @@ object ThreadEvent {
   // will also need to build the Panel for Response Deadline Changed (see prototype)
   // TODO - in the timeline event builder... check for responseType == that -> add the reason etc
   final case class HmrcResponse(
-    timestamp: LocalDateTime,
+    timestamp:      LocalDateTime,
     responseType:   HmrcResponseType,
     message:        Option[String],
     attachments:    Option[List[String]],

@@ -35,9 +35,11 @@
     <div class="govuk-grid-column-two-thirds">
 
       @justResponded.map { label =>
-        @govukPanel(Panel(
-          title = Text(messages(label)),
-        ))
+        <div id="just-responded-panel">
+          @govukPanel(Panel(
+            title = Text(messages(label)),
+          ))
+        </div>
       }
 
       <span class="govuk-caption-l">
@@ -60,15 +62,17 @@
         </div>
       }
 
-    @threadTimeline(latestUpdate)
+      <div id="latest-update">
+        @threadTimeline(latestUpdate)
+      </div>
 
     @isLocked match {
         case Some(_) => {
-          <p class="govuk-body">@messages("label.reply_action_currently_unavailable")</p>
+          <p class="govuk-body" id="reply-unavailable">@messages("label.reply_action_currently_unavailable")</p>
         }
         case None => {
           @govukButton(
-            ButtonViewModel("label.reply")
+            ButtonViewModel("label.reply").withId("reply-button")
           )
         }
     }
