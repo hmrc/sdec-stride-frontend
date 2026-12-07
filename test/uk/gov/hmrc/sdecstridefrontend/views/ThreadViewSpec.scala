@@ -99,7 +99,7 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
       case Nil            => (None, Nil)
     }
 
-  private val sidebar: ThreadSidebarDetails =
+  private val defaultSidebar: ThreadSidebarDetails =
     ThreadSidebarDetails(
       status = "Reply received",
       overdue = true,
@@ -115,7 +115,8 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
   private def render(
     events:        List[ThreadEvent],
     justResponded: Option[String] = None,
-    isLocked:      Option[String] = None
+    isLocked:      Option[String] = None,
+    sidebar:       ThreadSidebarDetails = defaultSidebar
   ): Document =
     val (latestUpdate, threadHistory) = splitLatest(events)
     Jsoup.parse(
@@ -149,6 +150,9 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
         h1Elements.text() mustBe recipientName
       }
 
+      "show the sidebar" in {
+        page.select("#thread-sidebar").size() mustBe 1
+      }
     }
 
     "When locked, with multiple history entries, and just updated/responded" should {
@@ -186,7 +190,6 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
       "show the correct amount of thread history events in the accordion" in {
         page.select("#thread-history-accordion .hmrc-timeline__event").size() mustBe (threadHistoryMultiple.size - 1)
       }
-
     }
 
     "When not locked, with one history entry, and not just updated/responded" should {
@@ -213,9 +216,146 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
       "not show the Thread History accordion (no history exists)" in {
         page.select("#thread-history-accordion").size() mustBe 0
       }
-
     }
 
+    "The sidebar" should {
+
+      "Always" should {
+        lazy val page = render(threadHistoryOneEntry, sidebar = defaultSidebar)
+
+        "show the copy thread link" in {
+          val copyThread = page.select("#sidebar-copy-thread-link a")
+          copyThread.size() mustBe 1
+          copyThread.text() mustBe "Copy thread link"
+        }
+
+        "show the created date" in {
+          val created = page.select("#sidebar-thread-created-date strong")
+          created.size() mustBe 1
+          created.text() mustBe "1 November 2026"
+        }
+      }
+
+      "When overdue" should {
+        lazy val page = render(threadHistoryOneEntry, sidebar = defaultSidebar.copy(overdue = true))
+
+        "show the overdue tag" in {
+          val tag = page.select("#sidebar-status .govuk-tag")
+          tag.size() mustBe 1
+          tag.text() mustBe "Overdue"
+        }
+      }
+
+      "When not overdue" should {
+        "not show the overdue tag" in {
+          lazy val page = render(threadHistoryOneEntry, sidebar = defaultSidebar.copy(overdue = false))
+          page.select("#sidebar-status .govuk-tag").size() mustBe 0
+        }
+      }
+
+      "When there is a next response due date and change deadline is available" should {
+        lazy val page = render(
+          threadHistoryOneEntry,
+          sidebar = defaultSidebar.copy(
+            nextResponseDue = Some(LocalDate.of(2027, 1, 1)),
+            changeDeadlineLink = Some("")
+          )
+        )
+
+        "Show the formatted date" in {
+          page.select("#sidebar-deadlines strong").text() mustBe "1 January 2027"
+        }
+
+        "Show the deadline link" in {
+          // TODO - test the href once link is implemented
+          val deadlineLink = page.select("#change-deadline a")
+          deadlineLink.size() mustBe 1
+          deadlineLink.text() mustBe "Change deadline"
+          page.select("#change-deadline-unavailable").size() mustBe 0
+        }
+      }
+
+      "When there is no next response due date and change deadline isn't available" should {
+        lazy val page = render(
+          threadHistoryOneEntry,
+          sidebar = defaultSidebar.copy(
+            nextResponseDue = None,
+            changeDeadlineLink = None
+          )
+        )
+
+        "not show a date" in {
+          page.select("#sidebar-deadlines strong").size() mustBe 0
+        }
+
+        "show change deadline unavailable text with no link" in {
+          page.select("#change-deadline a").size() mustBe 0
+          val changeUnavailable = page.select("#change-deadline-unavailable")
+          changeUnavailable.size() mustBe 1
+          changeUnavailable.text() mustBe "Change deadline currently unavailable"
+        }
+      }
+
+      "Related reference" should {
+
+        "show the reference when there is one" in {
+          render(
+            threadHistoryOneEntry,
+            sidebar = defaultSidebar.copy(
+              relatedReference = Some(threadRef)
+            )
+          ).select("#sidebar-related-reference strong").text() mustBe "KL897865432211"
+        }
+
+        "show N/A when there isn't one" in {
+          render(
+            threadHistoryOneEntry,
+            sidebar = defaultSidebar.copy(
+              relatedReference = None
+            )
+          ).select("#sidebar-related-reference strong").text() mustBe "N/A"
+        }
+      }
+
+      "When remove customer access is available" should {
+        lazy val page = render(
+          threadHistoryOneEntry,
+          sidebar = defaultSidebar.copy(
+            removeAccessLink = Some(routes.DevelopmentInProgressController.onPageLoad().url)
+          )
+        )
+
+        "show the description text including the recipient name" in {
+          val desc = page.select("#sidebar-remove-customer-access")
+          desc.text() must include("This removes Hunter Sage’s access to the whole thread.")
+        }
+
+        // TODO - test href once remove access is implemented
+        "show the Remove access button" in {
+          val button = page.select("#sidebar-remove-customer-access .govuk-button--warning")
+          button.size() mustBe 1
+          button.text() mustBe "Remove access"
+        }
+      }
+
+      "When remove customer access is not available" should {
+        lazy val page = render(
+          threadHistoryOneEntry,
+          sidebar = defaultSidebar.copy(
+            removeAccessLink = None
+          )
+        )
+
+        "show remove access unavailable text" in {
+          val desc = page.select("#sidebar-remove-customer-access")
+          desc.text() must include("Remove access currently unavailable.")
+        }
+
+        "not show the remove access button" in {
+          page.select("#sidebar-remove-customer-access .govuk-button--warning").size() mustBe 0
+        }
+      }
+    }
   }
 
 }
