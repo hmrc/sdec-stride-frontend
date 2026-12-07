@@ -55,7 +55,6 @@ object ThreadHistoryTimelineEvent {
       .fold("")(items => ThreadEventPanel.requestedItems(event.dueDate, items))
     val attachments = event.attachments.filter(_.nonEmpty).fold("")(buildAttachments)
     Event(
-      // TODO: title might need changing - ticket says 'by HMRC', prototype uses 'by Sophie Jenkins (HMRC)'
       title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
       time = event.timestamp.toDateAndTimeFormat,
       content = panel + event.message.fold("")(preservingLineBreaks) + attachments,

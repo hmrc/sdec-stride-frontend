@@ -87,13 +87,10 @@ class ThreadViewController @Inject() (
       case Nil            => (None, Nil)
     }
 
-  // TODO... this can be passed in from wherever we've routed from
   private def justResponded: Option[String] = Some(HmrcResponseType.Request.timelineTitleKey)
-//  private def justResponded: Option[String] = None
 
-  // TODO - this will need it's own builder for if its locked & why (names etc : X is responding to Y)
+  // TODO - replace this using thread lookup once available (needs Assignee name, recipient name & reason for being locked)
   private def isLocked(threadRef: String): Option[String] = Some("John Test is currently replying to Hunter Sage.")
-//  private def isLocked(threadRef: String): Option[String] = None
 
   def onPageLoad(threadRef: String): Action[AnyContent] =
     strideAuth.authorisedFromStride { (_, request) =>
