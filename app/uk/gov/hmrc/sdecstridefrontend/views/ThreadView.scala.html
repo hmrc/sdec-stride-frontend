@@ -14,7 +14,8 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.ThreadTimeline
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
 
 
@@ -25,7 +26,7 @@
   govukButton: GovukButton,
   govukPanel: GovukPanel,
   govukAccordion: GovukAccordion,
-  threadTimeline: ThreadTimelineTemplate
+  threadTimeline: ThreadTimeline
 )
 
 @(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, justResponded: Option[String], isLocked: Option[String])(implicit request: Request[_], messages: Messages)
