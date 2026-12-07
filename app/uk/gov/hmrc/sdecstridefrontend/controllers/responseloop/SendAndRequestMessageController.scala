@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.sdecstridefrontend.controllers
+package uk.gov.hmrc.sdecstridefrontend.controllers.responseloop
 
 import play.api.Logging
 import play.api.data.Form
@@ -23,41 +23,49 @@ import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.{ThreadDetails, ThreadDetailsFormProvider}
+import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
-import uk.gov.hmrc.sdecstridefrontend.views.html.SendAndRequestMessageView
+import uk.gov.hmrc.sdecstridefrontend.views.html.responseloop.SendAndRequestMessageView
 
 import javax.inject.{Inject, Singleton}
+import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class SendAndRequestMessageController @Inject() (
   override val messagesApi:  MessagesApi,
   threadDetailsFormProvider: ThreadDetailsFormProvider,
   mcc:                       MessagesControllerComponents,
+  strideAuth:                StrideAuthAlgebra,
   sendAndRequestMessageView: SendAndRequestMessageView
-) extends FrontendController(mcc)
+)(using ExecutionContext)
+    extends FrontendController(mcc)
     with I18nSupport
     with Logging {
 
   private val form: Form[ThreadDetails] = threadDetailsFormProvider()
 
-  def onPageLoad(): Action[AnyContent] = Action { request =>
-    given Request[AnyContent] = request
+  def onPageLoad(threadRef: String): Action[AnyContent] =
+    strideAuth.authorisedFromStride { (_, request) =>
+      given Request[AnyContent] = request
 
-    Ok(sendAndRequestMessageView(form))
-  }
+      Future.successful(Ok(sendAndRequestMessageView(form, threadRef)))
+    }
 
-  def onSubmit(): Action[AnyContent] = Action { request =>
-    given Request[AnyContent] = request
+  def onSubmit(threadRef: String): Action[AnyContent] =
+    strideAuth.authorisedFromStride { (_, request) =>
+      given Request[AnyContent] = request
 
-    form
-      .bindFromRequest()
-      .fold(
-        formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors)),
-        messageRequest =>
-          Redirect(routes.CheckYourAnswersController.onPageLoad())
-            .addingToSession(
-              CreateThreadSession.threadDetailsEntries(messageRequest)*
-            )
+      Future.successful(
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors, threadRef)),
+            messageRequest =>
+              Redirect(routes.CheckYourAnswersController.onPageLoad())
+                .addingToSession(
+                  CreateThreadSession.threadDetailsEntries(messageRequest)*
+                )
+          )
       )
-  }
+    }
 }

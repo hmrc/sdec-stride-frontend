@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.sdecstridefrontend.controllers
+package uk.gov.hmrc.sdecstridefrontend.controllers.responseloop
 
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
@@ -22,32 +22,42 @@ import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.Application
 import play.api.http.Status
+import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
-import uk.gov.hmrc.sdecstridefrontend.controllers.SendAndRequestMessageController
 import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendAndRequestMessageController
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
+import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
+import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
 class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
 
   override def fakeApplication(): Application =
     new GuiceApplicationBuilder()
+      .overrides(
+        bind[StrideAuthAlgebra].to[TestStrideAuth],
+        bind[StaffAuth].toInstance(TestStaff.standardStaff)
+      )
       .build()
 
   private val controller = app.injector.instanceOf[SendAndRequestMessageController]
+  private val threadRef  = "KL897865432211"
 
   "onPageLoad" should {
 
     "return 200" in {
       val request = FakeRequest("GET", "/reply/send-and-request-message")
-      val result  = controller.onPageLoad()(request)
+      val result  = controller.onPageLoad(threadRef)(request)
 
       status(result) mustBe Status.OK
     }
 
     "return HTML" in {
       val request = FakeRequest("GET", "/reply/send-and-request-message")
-      val result  = controller.onPageLoad()(request)
+      val result  = controller.onPageLoad(threadRef)(request)
 
       contentType(result) mustBe Some("text/html")
       charset(result) mustBe Some("utf-8")
@@ -58,7 +68,7 @@ class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with
 
     "return BAD_REQUEST when the form is invalid" in {
       val request = FakeRequest("POST", "/reply/send-and-request-message").withFormUrlEncodedBody()
-      val result  = controller.onSubmit()(request)
+      val result  = controller.onSubmit(threadRef)(request)
 
       status(result) mustBe Status.BAD_REQUEST
     }
@@ -76,7 +86,7 @@ class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with
           "responseDate.year"  -> "2099"
         )
 
-      val result = controller.onSubmit()(request)
+      val result = controller.onSubmit(threadRef)(request)
 
       status(result) mustBe Status.SEE_OTHER
 

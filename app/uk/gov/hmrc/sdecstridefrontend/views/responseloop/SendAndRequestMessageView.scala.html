@@ -14,8 +14,9 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
+@import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 @import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
+@import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
 @import uk.gov.hmrc.sdecstridefrontend.views.html.components.ResponseDate
 
 @this(
@@ -29,7 +30,7 @@
   responseDate: ResponseDate
 )
 
-@(form: Form[ThreadDetails])(implicit request: Request[_], messages: Messages)
+@(form: Form[ThreadDetails], threadRef: String)(implicit request: Request[_], messages: Messages)
 
 @layout(pageTitle = s"${messages("label.send_and_request_a_message")} - sdec-stride-frontend - GOV.UK") {
 
@@ -40,7 +41,7 @@
 
       <h1 class="govuk-heading-l">@messages("label.send_and_request_a_message")</h1>
 
-      @formHelper(action = uk.gov.hmrc.sdecstridefrontend.controllers.routes.SendAndRequestMessageController.onSubmit()) {
+      @formHelper(action = routes.SendAndRequestMessageController.onSubmit(threadRef)) {
 
         @if(form.errors.nonEmpty) {
           @govukErrorSummary(
