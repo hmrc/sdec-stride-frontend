@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.sdecstridefrontend.views
+package uk.gov.hmrc.sdecstridefrontend.views.template
 
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -26,7 +26,7 @@ import play.api.i18n.MessagesApi
 import play.api.test.FakeRequest
 import play.twirl.api.Html
 import uk.gov.hmrc.sdecstridefrontend.config.AppConfig
-import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
+import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
 
 class LayoutViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
   private val view     = app.injector.instanceOf[Layout]
