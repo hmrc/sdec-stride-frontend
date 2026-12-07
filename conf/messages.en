@@ -1,5 +1,14 @@
 service.name = Secure Document Exchange
 service.text = Secure Document Exchange
+service.name_share_files = Share Files Securely with HMRC
+
+timeout.title = You’re about to be signed out
+timeout.message = For security reasons, you will be signed out of this service in
+timeout.keepAlive = Stay signed in
+timeout.signOut = Sign out
+
+navigation.welcome = Welcome back: {0}
+navigation.workspace = Workspace
 
 label.error_colon = Error:
 label.error = Error
