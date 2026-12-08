@@ -21,7 +21,7 @@ import play.api.data.Form
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes as responseRoutes
 import uk.gov.hmrc.sdecstridefrontend.forms.SendUpdateFormProvider
 import uk.gov.hmrc.sdecstridefrontend.forms.models.SendUpdate
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
@@ -63,9 +63,10 @@ class SendUpdateController @Inject() (
             Future.successful(
               BadRequest(sendUpdateView(formWithErrors, threadRef, recipientName(threadRef)))
             ),
-          _ =>
+          sendUpdate =>
             Future.successful(
-              Redirect(appRoutes.DevelopmentInProgressController.onPageLoad())
+              Redirect(responseRoutes.CheckYourAnswersController.onPageLoad(threadRef))
+                .addingToSession("threadMessage" -> sendUpdate.message)
             )
         )
 

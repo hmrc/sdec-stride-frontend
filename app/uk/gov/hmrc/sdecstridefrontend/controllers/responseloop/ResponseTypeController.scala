@@ -26,6 +26,7 @@ import uk.gov.hmrc.sdecstridefrontend.controllers.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.models.ResponseType
 import uk.gov.hmrc.sdecstridefrontend.forms.{ResponseTypeFormProvider, ResponseTypeOptions}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
+import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.views.html.responseloop.ResponseTypeView
 
 import javax.inject.{Inject, Singleton}
@@ -83,9 +84,11 @@ class ResponseTypeController @Inject() (
 
                 case ResponseTypeOptions.Update =>
                   Redirect(responseRoutes.SendUpdateController.onPageLoad(threadRef))
+                    .addingToSession(CreateThreadSession.responseTypeEntries(responseType.options)*)
 
                 case ResponseTypeOptions.SendAndRequestAMessage =>
                   Redirect(responseRoutes.SendAndRequestMessageController.onPageLoad(threadRef))
+                    .addingToSession(CreateThreadSession.responseTypeEntries(responseType.options)*)
 
                 case ResponseTypeOptions.Resolve =>
                   Redirect(routes.DevelopmentInProgressController.onPageLoad())

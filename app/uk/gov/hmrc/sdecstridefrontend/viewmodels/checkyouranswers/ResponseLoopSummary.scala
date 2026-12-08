@@ -18,17 +18,31 @@ package uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers
 
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
-import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
+import uk.gov.hmrc.sdecstridefrontend.forms.{ResponseTypeOptions, ThreadDetails}
 import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.toDateFormat
 
 object ResponseLoopSummary {
 
   def rows(
+    responseType:  ResponseTypeOptions,
     threadDetails: ThreadDetails
-  )(using Messages): Seq[SummaryListRow] =
-    Seq(
-      SummaryRow("label.what_you_want_to_do", "Send and request a message"),
-      SummaryRow.preservingLineBreaks("label.message_to_the_individual", threadDetails.message),
-      SummaryRow("label.response_deadline", threadDetails.responseDate.toDateFormat)
-    )
+  )(using messages: Messages): Seq[SummaryListRow] =
+    responseType match {
+
+      case ResponseTypeOptions.SendAndRequestAMessage =>
+        Seq(
+          SummaryRow("label.what_you_want_to_do", messages(responseType.messageKey)),
+          SummaryRow.preservingLineBreaks("label.message_to_the_individual", threadDetails.message),
+          SummaryRow("label.response_deadline", threadDetails.responseDate.toDateFormat)
+        )
+
+      case ResponseTypeOptions.Update =>
+        Seq(
+          SummaryRow("label.what_you_want_to_do", messages(responseType.messageKey)),
+          SummaryRow.preservingLineBreaks("label.message_to_the_individual", threadDetails.message)
+        )
+
+      case _ =>
+        Seq.empty
+    }
 }

@@ -44,16 +44,28 @@ class CheckYourAnswersController @Inject() (
     strideAuth.authorisedFromStride { (_, request) =>
       given Request[AnyContent] = request
 
-      CreateThreadSession
-        .threadDetails(request.session)
-        .map { threadDetails =>
-          Ok(
-            view(SummaryListViewModel(ResponseLoopSummary.rows(threadDetails)), threadRef)
+      val page: Option[Result] =
+        for {
+          responseType  <- CreateThreadSession.responseType(request.session)
+          threadDetails <- CreateThreadSession.threadDetails(request.session)
+        } yield Ok(
+          view(
+            SummaryListViewModel(
+              ResponseLoopSummary.rows(
+                responseType,
+                threadDetails
+              )
+            ),
+            threadRef,
+            responseType
           )
-        }
-        .fold(Future.successful(Redirect(appRoutes.WorkspaceController.onPageLoad)))(result =>
-          Future.successful(result)
         )
+
+      Future.successful(
+        page.getOrElse(
+          Redirect(appRoutes.WorkspaceController.onPageLoad)
+        )
+      )
     }
 
   def onSubmit(): Action[AnyContent] =

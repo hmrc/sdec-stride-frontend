@@ -17,6 +17,7 @@
 @import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 @import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
+@import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
 
 @this(
   layout: Layout,
@@ -26,14 +27,14 @@
   govukWarningText: GovukWarningText
 )
 
-@(threadDetailsList: SummaryList, threadRef: String)(implicit request: Request[_], messages: Messages)
+@(threadDetailsList: SummaryList, threadRef: String, responseType: ResponseTypeOptions)(implicit request: Request[_], messages: Messages)
 
-@layout(pageTitle = messages("label.check_your_answers")) {
+@layout(pageTitle = s"${messages("label.check_your_answers")} - sdec-stride-frontend - GOV.UK") {
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-    <span class="govuk-caption-l">@messages("label.send_and_request_a_message")</span>
+    <span class="govuk-caption-l">@messages(responseType.messageKey)</span>
 
       <h1 class="govuk-heading-l">@messages("label.check_your_answers")</h1>
 
