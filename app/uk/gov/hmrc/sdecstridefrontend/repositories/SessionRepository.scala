@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.repositories
 
-import jakarta.inject.{Inject, Singleton}
+import jakarta.inject.Inject
 import org.mongodb.scala.bson.conversions.Bson
 import org.mongodb.scala.model.*
 import play.api.libs.json.Format
