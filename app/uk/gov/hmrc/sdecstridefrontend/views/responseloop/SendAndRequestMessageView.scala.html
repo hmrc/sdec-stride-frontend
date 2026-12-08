@@ -60,9 +60,7 @@
         @govukWarningText(
           WarningText(
             iconFallbackText = Some("Warning"),
-            content = Text(
-              "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
-            )
+            content = Text(messages("label.recipient_notification_warning_"))
           )
         )
 

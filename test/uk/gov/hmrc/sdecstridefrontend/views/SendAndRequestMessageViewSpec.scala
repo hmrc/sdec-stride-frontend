@@ -90,11 +90,8 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
 
       warning.size() mustBe 1
 
-      warning
-        .text()
-        .contains(
-          "The recipient will get an email telling them they have a new message from HMRC"
-        ) mustBe true
+      warning.text() mustBe "! Warning The recipient will get an email telling them they have a new message " +
+        "from HMRC but they need to log in to read it."
     }
 
     "display the Continue button" in {

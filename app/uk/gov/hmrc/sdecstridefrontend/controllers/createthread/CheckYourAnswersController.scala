@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
@@ -26,7 +27,6 @@ import uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers.{RecipientDeta
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.SummaryListViewModel
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.CheckYourAnswersView
 
-import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton

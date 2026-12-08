@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms
 
+import jakarta.inject.Inject
 import play.api.data.Forms.*
 import play.api.data.format.Formatter
 import play.api.data.validation.Constraint
@@ -23,8 +24,6 @@ import play.api.data.{Form, FormError, Mapping}
 import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetails
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 import uk.gov.hmrc.sdecstridefrontend.forms.validators.Validation
-
-import javax.inject.Inject
 
 class RecipientDetailsFormProvider @Inject() extends Mappings {
 
