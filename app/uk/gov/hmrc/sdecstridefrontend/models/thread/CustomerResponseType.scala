@@ -18,7 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend.models.thread
 
 import uk.gov.hmrc.sdecstridefrontend.forms.Enumerable
 
-enum CustomerResponseType(val timelineTitleKey: String) {
+enum CustomerResponseType(val timelineTitleKey: String) extends ThreadResponseType {
   case RequestRead
       extends CustomerResponseType(
         "label.request_read"

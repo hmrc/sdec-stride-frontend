@@ -19,6 +19,7 @@
 @import uk.gov.hmrc.sdecstridefrontend.views.html.template.ThreadSidebar
 @import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadSidebarDetails
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
+@import views.html.helper.script
 
 
 @this(
@@ -58,7 +59,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-
       @isLocked.map { lockedReason =>
         <div class="govuk-inset-text">
           <p class="govuk-body govuk-!-font-weight-bold">
@@ -88,7 +88,6 @@
         }
     }
 
-
     @if(threadHistory.events.nonEmpty) {
       @govukAccordion(
           Accordion(
@@ -102,16 +101,16 @@
           )
         )
     }
-
   </div>
 
   <aside class="govuk-grid-column-one-third">
     @threadSidebar(sidebar)
   </aside>
 
-
+  @script() {
+    document.getElementById('sidebar-copy-thread-link')
+    .classList.remove('govuk-!-display-none');
+  }
 
 </div>
-
-
 }

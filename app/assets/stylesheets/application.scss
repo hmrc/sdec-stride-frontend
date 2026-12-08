@@ -27,23 +27,13 @@
   margin-bottom: govuk-spacing(6);
 
   > :last-child {
-    margin-bottom: 0;
+    margin-bottom: govuk-spacing(0);
   }
 
   > p:only-child {
     margin-bottom: govuk-spacing(4);
   }
 
-}
-
-.sdec-summary-list--values-only {
-  .govuk-summary-list__key {
-    display: none;
-  }
-
-  .govuk-summary-list__value {
-    width: 100%;
-  }
 }
 
 #thread-history-accordion .govuk-accordion__controls {

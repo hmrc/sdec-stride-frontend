@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers
 
+import jakarta.inject.Inject
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
@@ -29,7 +30,6 @@ import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, 
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
 
 import java.time.{LocalDate, LocalDateTime}
-import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ThreadViewController @Inject() (
@@ -41,10 +41,8 @@ class ThreadViewController @Inject() (
     with I18nSupport
     with Logging {
 
-  // TODO - replace with a lookup of the customer name by threadRef once Mongo is in place
   private def recipientName(threadRef: String) = "Hunter Sage"
 
-  // TODO - replace this with a lookup of the actual threadHistory once available
   private def getThreadHistory: Future[List[ThreadEvent]] =
     Future.successful(
       List(
@@ -102,7 +100,6 @@ class ThreadViewController @Inject() (
 
   private def justResponded: Option[String] = Some(HmrcResponseType.Request.timelineTitleKey)
 
-  // TODO - replace this using thread lookup once available (needs Assignee name, recipient name & reason for being locked)
   private def isLocked: Option[String] = None
 
   def onPageLoad(threadRef: String): Action[AnyContent] =

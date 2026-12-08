@@ -19,7 +19,8 @@ package uk.gov.hmrc.sdecstridefrontend.models.thread
 import java.time.{LocalDate, LocalDateTime}
 
 sealed trait ThreadEvent {
-  def timestamp: LocalDateTime
+  def timestamp:    LocalDateTime
+  def responseType: ThreadResponseType
 }
 
 object ThreadEvent {

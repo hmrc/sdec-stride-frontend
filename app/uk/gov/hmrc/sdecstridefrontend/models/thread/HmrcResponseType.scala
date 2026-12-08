@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.models.thread
 
-enum HmrcResponseType(val timelineTitleKey: String) {
+enum HmrcResponseType(val timelineTitleKey: String) extends ThreadResponseType {
   case Send
       extends HmrcResponseType(
         "label.files_sent"

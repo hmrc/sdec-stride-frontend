@@ -25,11 +25,12 @@ import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes
+import uk.gov.hmrc.sdecstridefrontend.fixtures.ThreadFixtures
 import uk.gov.hmrc.sdecstridefrontend.models.thread.*
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
 
-import java.time.{LocalDate, LocalDateTime}
+import java.time.LocalDate
 
 class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
 
@@ -43,61 +44,6 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
   private val threadRef     = "KL897865432211"
   private val recipientName = "Hunter Sage"
-
-  private val lockedMessage    = "John Test is currently replying to Hunter Sage"
-  private val respondedMessage = HmrcResponseType.SendAndRequest.timelineTitleKey
-
-  private val threadHistoryMultiple: List[ThreadEvent] =
-    List(
-      ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-        responseType = HmrcResponseType.SendAndRequest,
-        message = Some("Example message"),
-        attachments = Some(List("test.pdf", "information.docx")),
-        dueDate = Some(LocalDate.of(2027, 1, 1)),
-        requestedItems = Some(List("P45", "P60"))
-      ),
-
-      ThreadEvent.SystemResponse(
-        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-        responseType = SystemResponseType.ResponseDateApproaching
-      ),
-
-      ThreadEvent.CustomerResponse(
-        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-        responseType = CustomerResponseType.ReplyReceived,
-        replyOption = CustomerReplyOptions.All,
-        message = Some("Example message"),
-        attachments = Some(List("p45.pdf"))
-      ),
-
-      ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-        responseType = HmrcResponseType.SendAndRequest,
-        message = Some("Example message"),
-        attachments = None,
-        dueDate = Some(LocalDate.of(2027, 1, 1)),
-        requestedItems = Some(List("Proof of ID"))
-      )
-    )
-
-  private val threadHistoryOneEntry: List[ThreadEvent] =
-    List(
-      ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-        responseType = HmrcResponseType.SendAndRequest,
-        message = Some("Example message"),
-        attachments = Some(List("test.pdf", "information.docx")),
-        dueDate = Some(LocalDate.of(2027, 1, 1)),
-        requestedItems = Some(List("P45", "P60"))
-      )
-    )
-
-  private def splitLatest[A](items: List[A]): (Option[A], List[A]) =
-    items match {
-      case latest :: rest => (Some(latest), rest)
-      case Nil            => (None, Nil)
-    }
 
   private val defaultSidebar: ThreadSidebarDetails =
     ThreadSidebarDetails(
@@ -118,7 +64,7 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
     isLocked:      Option[String] = None,
     sidebar:       ThreadSidebarDetails = defaultSidebar
   ): Document =
-    val (latestUpdate, threadHistory) = splitLatest(events)
+    val (latestUpdate, threadHistory) = ThreadFixtures.splitLatest(events)
     Jsoup.parse(
       view(
         threadRef,
@@ -132,34 +78,31 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
     )
 
   "ThreadView" should {
+    lazy val page = render(ThreadFixtures.threadHistoryOneEntry)
 
-    "Always" should {
-      lazy val page = render(threadHistoryOneEntry)
+    "have the correct page title" in {
+      page.title() mustBe s"$pageTitle - $serviceName - GOV.UK"
+    }
 
-      "have the correct page title" in {
-        page.title() mustBe s"$pageTitle - $serviceName - GOV.UK"
-      }
+    "show the thread reference caption" in {
+      page.select(".govuk-caption-l").text() mustBe s"Thread reference number: $threadRef"
+    }
 
-      "show the thread reference caption" in {
-        page.select(".govuk-caption-l").text() mustBe s"Thread reference number: $threadRef"
-      }
+    "show the recipient name as the h1 heading" in {
+      val h1Elements: Elements = page.getElementsByTag("h1")
+      h1Elements.size() mustBe 1
+      h1Elements.text() mustBe recipientName
+    }
 
-      "show the recipient name as the h1 heading" in {
-        val h1Elements: Elements = page.getElementsByTag("h1")
-        h1Elements.size() mustBe 1
-        h1Elements.text() mustBe recipientName
-      }
-
-      "show the sidebar" in {
-        page.select("#thread-sidebar").size() mustBe 1
-      }
+    "show the sidebar" in {
+      page.select("#thread-sidebar").size() mustBe 1
     }
 
     "When locked, with multiple history entries, and just updated/responded" should {
       lazy val page = render(
-        threadHistoryMultiple,
-        isLocked = Some(lockedMessage),
-        justResponded = Some(respondedMessage)
+        ThreadFixtures.threadHistoryMultiple,
+        isLocked = Some(ThreadFixtures.lockedMessage),
+        justResponded = Some(ThreadFixtures.respondedMessage)
       )
 
       "show the just responded panel" in {
@@ -171,7 +114,7 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
         val paragraphs = inset.select("p")
         paragraphs.size() mustBe 2
         paragraphs.get(0).text() mustBe "This thread is currently locked"
-        paragraphs.get(1).text() mustBe lockedMessage
+        paragraphs.get(1).text() mustBe ThreadFixtures.lockedMessage
       }
 
       "show reply action unavailable instead of reply button" in {
@@ -188,12 +131,14 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
       }
 
       "show the correct amount of thread history events in the accordion" in {
-        page.select("#thread-history-accordion .hmrc-timeline__event").size() mustBe (threadHistoryMultiple.size - 1)
+        page
+          .select("#thread-history-accordion .hmrc-timeline__event")
+          .size() mustBe (ThreadFixtures.threadHistoryMultiple.size - 1)
       }
     }
 
     "When not locked, with one history entry, and not just updated/responded" should {
-      lazy val page = render(threadHistoryOneEntry)
+      lazy val page = render(ThreadFixtures.threadHistoryOneEntry)
 
       "not show the just responded panel" in {
         page.select("#just-responded-panel").size() mustBe 0
@@ -219,25 +164,22 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
     }
 
     "The sidebar" should {
+      lazy val page = render(ThreadFixtures.threadHistoryOneEntry, sidebar = defaultSidebar)
 
-      "Always" should {
-        lazy val page = render(threadHistoryOneEntry, sidebar = defaultSidebar)
+      "show the copy thread link" in {
+        val copyThread = page.select("#sidebar-copy-thread-link a")
+        copyThread.size() mustBe 1
+        copyThread.text() mustBe "Copy thread link"
+      }
 
-        "show the copy thread link" in {
-          val copyThread = page.select("#sidebar-copy-thread-link a")
-          copyThread.size() mustBe 1
-          copyThread.text() mustBe "Copy thread link"
-        }
-
-        "show the created date" in {
-          val created = page.select("#sidebar-thread-created-date strong")
-          created.size() mustBe 1
-          created.text() mustBe "1 November 2026"
-        }
+      "show the created date" in {
+        val created = page.select("#sidebar-thread-created-date strong")
+        created.size() mustBe 1
+        created.text() mustBe "1 November 2026"
       }
 
       "When overdue" should {
-        lazy val page = render(threadHistoryOneEntry, sidebar = defaultSidebar.copy(overdue = true))
+        lazy val page = render(ThreadFixtures.threadHistoryOneEntry, sidebar = defaultSidebar.copy(overdue = true))
 
         "show the overdue tag" in {
           val tag = page.select("#sidebar-status .govuk-tag")
@@ -248,17 +190,17 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
       "When not overdue" should {
         "not show the overdue tag" in {
-          lazy val page = render(threadHistoryOneEntry, sidebar = defaultSidebar.copy(overdue = false))
+          lazy val page = render(ThreadFixtures.threadHistoryOneEntry, sidebar = defaultSidebar.copy(overdue = false))
           page.select("#sidebar-status .govuk-tag").size() mustBe 0
         }
       }
 
       "When there is a next response due date and change deadline is available" should {
         lazy val page = render(
-          threadHistoryOneEntry,
+          ThreadFixtures.threadHistoryOneEntry,
           sidebar = defaultSidebar.copy(
             nextResponseDue = Some(LocalDate.of(2027, 1, 1)),
-            changeDeadlineLink = Some("")
+            changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url)
           )
         )
 
@@ -267,9 +209,9 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
         }
 
         "Show the deadline link" in {
-          // TODO - test the href once link is implemented
           val deadlineLink = page.select("#change-deadline a")
           deadlineLink.size() mustBe 1
+          deadlineLink.attr("href") mustBe routes.DevelopmentInProgressController.onPageLoad().url
           deadlineLink.text() mustBe "Change deadline"
           page.select("#change-deadline-unavailable").size() mustBe 0
         }
@@ -277,7 +219,7 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
       "When there is no next response due date and change deadline isn't available" should {
         lazy val page = render(
-          threadHistoryOneEntry,
+          ThreadFixtures.threadHistoryOneEntry,
           sidebar = defaultSidebar.copy(
             nextResponseDue = None,
             changeDeadlineLink = None
@@ -300,7 +242,7 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
         "show the reference when there is one" in {
           render(
-            threadHistoryOneEntry,
+            ThreadFixtures.threadHistoryOneEntry,
             sidebar = defaultSidebar.copy(
               relatedReference = Some(threadRef)
             )
@@ -309,7 +251,7 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
         "show N/A when there isn't one" in {
           render(
-            threadHistoryOneEntry,
+            ThreadFixtures.threadHistoryOneEntry,
             sidebar = defaultSidebar.copy(
               relatedReference = None
             )
@@ -319,20 +261,22 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
       "When remove customer access is available" should {
         lazy val page = render(
-          threadHistoryOneEntry,
+          ThreadFixtures.threadHistoryOneEntry,
           sidebar = defaultSidebar.copy(
             removeAccessLink = Some(routes.DevelopmentInProgressController.onPageLoad().url)
           )
         )
 
         "show the description text including the recipient name" in {
-          val desc = page.select("#sidebar-remove-customer-access")
-          desc.text() must include("This removes Hunter Sage’s access to the whole thread.")
+          val paragraphs = page.select("#sidebar-remove-customer-access p")
+          paragraphs.size() mustBe 2
+          paragraphs.get(0).text() mustBe "Remove customer’s access:"
+          paragraphs.get(1).text() mustBe "This removes Hunter Sage’s access to the whole thread."
         }
 
-        // TODO - test href once remove access is implemented
         "show the Remove access button" in {
           val button = page.select("#sidebar-remove-customer-access .govuk-button--warning")
+          button.attr("href") mustBe routes.DevelopmentInProgressController.onPageLoad().url
           button.size() mustBe 1
           button.text() mustBe "Remove access"
         }
@@ -340,15 +284,18 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
 
       "When remove customer access is not available" should {
         lazy val page = render(
-          threadHistoryOneEntry,
+          ThreadFixtures.threadHistoryOneEntry,
           sidebar = defaultSidebar.copy(
             removeAccessLink = None
           )
         )
 
         "show remove access unavailable text" in {
-          val desc = page.select("#sidebar-remove-customer-access")
-          desc.text() must include("Remove access currently unavailable.")
+          val paragraphs = page.select("#sidebar-remove-customer-access p")
+          paragraphs.size() mustBe 2
+          paragraphs.get(0).text() mustBe "Remove customer’s access:"
+          paragraphs.get(1).text() mustBe "Remove access currently unavailable."
+
         }
 
         "not show the remove access button" in {

@@ -22,7 +22,7 @@ import uk.gov.hmrc.govukfrontend.views.html.components.GovukSummaryList
 import uk.gov.hmrc.hmrcfrontend.views.viewmodels.timeline.Event
 import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
 import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.toDateAndTimeFormat
-import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.{SummaryListViewModel, withCssClass}
+import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.SummaryListViewModel
 
 object ThreadHistoryTimelineEvent {
 
@@ -46,7 +46,6 @@ object ThreadHistoryTimelineEvent {
   private def buildAttachments(attachments: List[String])(using messages: Messages): String =
     val heading = s"""<h3 class="govuk-heading-s">${HtmlFormat.escape(messages("label.attachments")).body}</h3>"""
     val list    = SummaryListViewModel(ThreadEventAttachmentsSummary.rows(attachments))
-      .withCssClass("sdec-summary-list--values-only")
     heading + govukSummaryList(list).body
 
   private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event = {

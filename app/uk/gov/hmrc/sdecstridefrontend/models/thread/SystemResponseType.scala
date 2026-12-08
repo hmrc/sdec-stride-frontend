@@ -18,7 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend.models.thread
 
 import uk.gov.hmrc.sdecstridefrontend.forms.Enumerable
 
-enum SystemResponseType(val timelineTitleKey: String) {
+enum SystemResponseType(val timelineTitleKey: String) extends ThreadResponseType {
   case ReplyDateMissed
       extends SystemResponseType(
         "label.reply_date_missed"

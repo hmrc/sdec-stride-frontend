@@ -20,7 +20,7 @@ import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.govukfrontend.views.viewmodels.content.{Empty, HtmlContent}
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
-import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.{KeyViewModel, SummaryListRowViewModel, ValueViewModel}
+import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.{KeyViewModel, SummaryListRowViewModel, ValueViewModel, withCssClass}
 
 object ThreadEventAttachmentsSummary {
 
@@ -29,7 +29,7 @@ object ThreadEventAttachmentsSummary {
 
   private def row(filename: String): SummaryListRow =
     SummaryListRowViewModel(
-      key = KeyViewModel(Empty),
+      key = KeyViewModel(Empty).withCssClass("govuk-!-display-none"),
       value = ValueViewModel(
         HtmlContent(
           HtmlFormat.raw(
@@ -38,7 +38,7 @@ object ThreadEventAttachmentsSummary {
                 .body}</a>"""
           )
         )
-      )
+      ).withCssClass("govuk-!-width-full")
     )
 
 }

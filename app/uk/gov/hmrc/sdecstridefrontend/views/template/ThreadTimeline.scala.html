@@ -23,7 +23,7 @@
 <ol class="hmrc-timeline">
   @timeline.events.map { event =>
     <li class="hmrc-timeline__event">
-      <h@{timeline.headingLevel} class="hmrc-timeline__event-title">@Html(event.title)</h@{timeline.headingLevel}>
+      <h2 class="hmrc-timeline__event-title">@Html(event.title)</h2>
       <time class="hmrc-timeline__event-meta" datetime="@event.datetime.getOrElse("")">@event.time</time>
       <div class="hmrc-timeline__event-content">@Html(event.content)</div>
     </li>
