@@ -31,7 +31,6 @@ import java.time.{Clock, Instant}
 import java.util.concurrent.TimeUnit
 import scala.concurrent.{ExecutionContext, Future}
 
-@Singleton
 class SessionRepository @Inject() (
   mongoComponent: MongoComponent,
   appConfig:      AppConfig,
@@ -49,7 +48,8 @@ class SessionRepository @Inject() (
             .expireAfter(appConfig.cacheTtl, TimeUnit.SECONDS)
         )
       )
-    ) {
+    )
+    with SessionRepositoryAlgebra {
 
   given instantFormat: Format[Instant] = MongoJavatimeFormats.instantFormat
 
