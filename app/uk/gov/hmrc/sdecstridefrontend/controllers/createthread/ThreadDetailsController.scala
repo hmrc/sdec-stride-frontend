@@ -16,17 +16,15 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
-import uk.gov.hmrc.sdecstridefrontend.forms.validators.ThreadDetailsFormProvider
-import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails}
+import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails, ThreadDetailsFormProvider}
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.ThreadDetailsView
-
-import javax.inject.{Inject, Singleton}
 
 @Singleton
 class ThreadDetailsController @Inject() (

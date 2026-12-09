@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.repositories
 
+import jakarta.inject.Inject
 import org.mongodb.scala.bson.conversions.Bson
 import org.mongodb.scala.model.*
 import play.api.libs.json.Format
@@ -28,7 +29,6 @@ import uk.gov.hmrc.sdecstridefrontend.forms.UserAnswers
 
 import java.time.{Clock, Instant}
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SessionRepository @Inject() (
