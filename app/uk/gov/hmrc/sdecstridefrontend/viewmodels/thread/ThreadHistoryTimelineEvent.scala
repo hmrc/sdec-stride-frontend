@@ -30,9 +30,10 @@ object ThreadHistoryTimelineEvent {
 
   def apply(event: ThreadEvent, recipientName: String)(using messages: Messages): Event =
     event match {
-      case e: ThreadEvent.HmrcResponse     => hmrcResponse(e)
-      case e: ThreadEvent.SystemResponse   => systemResponse(e)
-      case e: ThreadEvent.CustomerResponse => customerResponse(e, recipientName)
+      case e: ThreadEvent.HmrcResponse         => hmrcResponse(e)
+      case e: ThreadEvent.SystemResponse       => systemResponse(e)
+      case e: ThreadEvent.CustomerResponse     => customerResponse(e, recipientName)
+      case e: ThreadEvent.ThreadReadByCustomer => threadReadByCustomer(e, recipientName)
     }
 
   private def preservingLineBreaks(text: String)(using messages: Messages): String =
@@ -81,5 +82,15 @@ object ThreadHistoryTimelineEvent {
       datetime = Some(event.timestamp.toString)
     )
   }
+
+  private def threadReadByCustomer(event: ThreadEvent.ThreadReadByCustomer, customerName: String)(using
+    messages: Messages
+  ): Event =
+    Event(
+      title = buildTitle(event.responseType.timelineTitleKey, messages("label.by_customer", customerName)),
+      time = event.timestamp.toDateAndTimeFormat,
+      content = "",
+      datetime = Some(event.timestamp.toString)
+    )
 
 }

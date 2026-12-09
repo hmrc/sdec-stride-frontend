@@ -53,7 +53,11 @@ class ThreadViewController @Inject() (
           attachments = None,
           dueDate = Some(dueDate),
           requestedItems = Some(List("P60", "Birth certificate", "Driving licence"))
-        )
+        ),
+        ThreadEvent.ThreadReadByCustomer(
+          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+          responseType = ThreadReadByCustomer
+        ),
       )
     )
 
