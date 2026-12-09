@@ -1,5 +1,14 @@
 service.name = Secure Document Exchange
 service.text = Secure Document Exchange
+service.name_share_files = Share Files Securely with HMRC
+
+timeout.title = You’re about to be signed out
+timeout.message = For security reasons, you will be signed out of this service in
+timeout.keepAlive = Stay signed in
+timeout.signOut = Sign out
+
+navigation.welcome = Welcome back: {0}
+navigation.workspace = Workspace
 
 label.error_colon = Error:
 label.error = Error
@@ -105,7 +114,7 @@ label.check_your_answers = Check your answers
 
 label.send_and_request_a_message = Send and request a message
 label.use_this_space_to_write_a_message_ = Use this space if you need to write a message to the recipient, and/or are requesting a message from them.
-label.recipient_notification_warning = The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it.
+label.recipient_notification_warning_ = The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it.
 label.reply_to_ = Reply to Bobby Glass
 label.use_this_space_if_you_need_to_write_a_message_to_the_recipient_ = Use this page if you need to write a message to the recipient, and/or are requesting a message from them.
 

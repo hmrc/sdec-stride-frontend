@@ -16,12 +16,11 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms
 
+import jakarta.inject.Inject
 import play.api.data.Form
 import play.api.data.Forms.*
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 import uk.gov.hmrc.sdecstridefrontend.forms.models.ThreadType
-
-import javax.inject.Inject
 
 class ThreadTypeFormProvider @Inject() extends Mappings {
 

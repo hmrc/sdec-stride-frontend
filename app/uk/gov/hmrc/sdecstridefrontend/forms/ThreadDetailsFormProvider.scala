@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms
 
+import jakarta.inject.Inject
 import play.api.data.Form
 import play.api.data.Forms.*
 import play.api.data.validation.{Constraint, Invalid, Valid}
@@ -23,7 +24,6 @@ import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 
 import java.time.LocalDate
-import javax.inject.Inject
 
 class ThreadDetailsFormProvider @Inject() extends Mappings {
 

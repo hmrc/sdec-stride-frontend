@@ -16,7 +16,7 @@
 
 @import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 @import uk.gov.hmrc.sdecstridefrontend.forms.ThreadDetails
-@import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
 @import uk.gov.hmrc.sdecstridefrontend.views.html.components.ResponseDate
 
 @this(
@@ -60,9 +60,7 @@
         @govukWarningText(
           WarningText(
             iconFallbackText = Some("Warning"),
-            content = Text(
-              "The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it."
-            )
+            content = Text(messages("label.recipient_notification_warning_"))
           )
         )
 

@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.responseloop
 
+import jakarta.inject.Inject
 import play.api.Logging
 import play.api.data.Form
 import play.api.i18n.I18nSupport
@@ -27,7 +28,6 @@ import uk.gov.hmrc.sdecstridefrontend.forms.models.SendUpdate
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.views.html.responseloop.SendUpdateView
 
-import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SendUpdateController @Inject() (

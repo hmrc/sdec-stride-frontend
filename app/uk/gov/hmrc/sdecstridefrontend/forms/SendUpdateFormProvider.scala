@@ -16,13 +16,12 @@
 
 package uk.gov.hmrc.sdecstridefrontend.forms
 
+import jakarta.inject.Inject
 import play.api.data.Form
 import play.api.data.Forms.*
 import play.api.data.validation.Constraint
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 import uk.gov.hmrc.sdecstridefrontend.forms.models.SendUpdate
-
-import javax.inject.Inject
 
 class SendUpdateFormProvider @Inject extends Mappings {
 

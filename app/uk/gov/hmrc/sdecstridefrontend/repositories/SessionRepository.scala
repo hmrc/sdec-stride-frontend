@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.repositories
 
+import jakarta.inject.Inject
 import org.mongodb.scala.bson.conversions.Bson
 import org.mongodb.scala.model.*
 import play.api.libs.json.Format
@@ -28,10 +29,8 @@ import uk.gov.hmrc.sdecstridefrontend.forms.UserAnswers
 
 import java.time.{Clock, Instant}
 import java.util.concurrent.TimeUnit
-import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
-@Singleton
 class SessionRepository @Inject() (
   mongoComponent: MongoComponent,
   appConfig:      AppConfig,
@@ -49,7 +48,8 @@ class SessionRepository @Inject() (
             .expireAfter(appConfig.cacheTtl, TimeUnit.SECONDS)
         )
       )
-    ) {
+    )
+    with SessionRepositoryAlgebra {
 
   given instantFormat: Format[Instant] = MongoJavatimeFormats.instantFormat
 
