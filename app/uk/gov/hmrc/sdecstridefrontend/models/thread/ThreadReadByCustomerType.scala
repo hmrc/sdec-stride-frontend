@@ -22,11 +22,3 @@ enum ThreadReadByCustomerType(val timelineTitleKey: String) extends ThreadRespon
         "label.thread_read_by_customer"
       )
 }
-
-//object CustomerReadStatusType {
-//
-//  given Enumerable[CustomerReadStatusType] = Enumerable(
-//    CustomerReadStatusType.values.map(status => status.toString -> status).toSeq *
-//  )
-//
-//}
