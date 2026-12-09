@@ -21,9 +21,6 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerReplyOptions.All
-import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerResponseType.ReplyReceived
-import uk.gov.hmrc.sdecstridefrontend.models.thread.SystemResponseType.ResponseDateApproaching
 import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
@@ -49,32 +46,10 @@ class ThreadViewController @Inject() (
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = HmrcResponseType.Request,
-          message = Some("Example message"),
-          attachments = Some(List("hello.pdf", "information.docx")),
-          dueDate = Some(LocalDate.of(2027, 1, 1)),
-          requestedItems = Some(List("P45", "P60"))
-        ),
-
-        ThreadEvent.SystemResponse(
-          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          responseType = ResponseDateApproaching
-        ),
-
-        ThreadEvent.CustomerResponse(
-          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          responseType = ReplyReceived,
-          replyOption = All,
-          message = Some("Please find my p45 attached"),
-          attachments = Some(List("p45.pdf"))
-        ),
-
-        ThreadEvent.HmrcResponse(
-          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          responseType = HmrcResponseType.SendAndRequest,
-          message = Some("Example message"),
+          message = Some("Please provide your P60 for the current tax year."),
           attachments = None,
           dueDate = Some(LocalDate.of(2027, 1, 1)),
-          requestedItems = Some(List("Proof of ID"))
+          requestedItems = Some(List("P60"))
         )
       )
     )
@@ -87,7 +62,7 @@ class ThreadViewController @Inject() (
       changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url),
       relatedReference = None,
       copyThreadLink = "",
-      created = LocalDate.of(2026, 11, 1),
+      created = LocalDate.of(2026, 12, 2),
       recipientName = recipientName(threadRef),
       removeAccessLink = Some(routes.DevelopmentInProgressController.onPageLoad().url)
     )
