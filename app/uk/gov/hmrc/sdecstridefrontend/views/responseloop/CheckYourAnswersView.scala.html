@@ -15,7 +15,7 @@
  *@
 
 @import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
-@import uk.gov.hmrc.sdecstridefrontend.views.html.Layout
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
 @import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
 
@@ -29,7 +29,7 @@
 
 @(threadDetailsList: SummaryList, threadRef: String, responseType: ResponseTypeOptions)(implicit request: Request[_], messages: Messages)
 
-@layout(pageTitle = s"${messages("label.check_your_answers")} - sdec-stride-frontend - GOV.UK") {
+@layout(pageTitle = titleNoForm("label.check_your_answers")) {
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">

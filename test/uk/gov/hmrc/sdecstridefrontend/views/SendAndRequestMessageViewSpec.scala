@@ -39,9 +39,10 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
 
   private def form: Form[ThreadDetails] = formProvider()
 
-  private val threadRef = "KL897865432211"
+  private val threadRef     = "KL897865432211"
+  private val recipientName = "Hunter Sage"
 
-  private lazy val page: Document = Jsoup.parse(view(form, threadRef)(using request, messages).body)
+  private lazy val page: Document = Jsoup.parse(view(form, threadRef, recipientName)(using request, messages).body)
 
   val pageTitle   = "Send and request a message"
   val serviceName = "sdec-stride-frontend"
@@ -70,8 +71,7 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
     }
 
     "display the reply to caption" in {
-      page.select(".govuk-caption-l").text() mustBe
-        "Reply to Bobby Glass"
+      page.select(".govuk-caption-l").text() mustBe s"Reply to $recipientName"
     }
 
     "display the message field" in {

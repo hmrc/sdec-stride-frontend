@@ -19,7 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.controllers.responseloop
 import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n.{I18nSupport, MessagesApi}
+import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
@@ -32,7 +32,6 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class SendAndRequestMessageController @Inject() (
-  override val messagesApi:  MessagesApi,
   threadDetailsFormProvider: ThreadDetailsFormProvider,
   mcc:                       MessagesControllerComponents,
   strideAuth:                StrideAuthAlgebra,
@@ -44,11 +43,14 @@ class SendAndRequestMessageController @Inject() (
 
   private val form: Form[ThreadDetails] = threadDetailsFormProvider()
 
+  // TODO: replace with a lookup of the customer name by threadRef once Mongo is in place
+  private def recipientName(threadRef: String): String = "Hunter Sage"
+
   def onPageLoad(threadRef: String): Action[AnyContent] =
     strideAuth.authorisedFromStride { (_, request) =>
       given Request[AnyContent] = request
 
-      Future.successful(Ok(sendAndRequestMessageView(form, threadRef)))
+      Future.successful(Ok(sendAndRequestMessageView(form, threadRef, recipientName(threadRef))))
     }
 
   def onSubmit(threadRef: String): Action[AnyContent] =
@@ -59,7 +61,8 @@ class SendAndRequestMessageController @Inject() (
         form
           .bindFromRequest()
           .fold(
-            formWithErrors => BadRequest(sendAndRequestMessageView(formWithErrors, threadRef)),
+            formWithErrors =>
+              BadRequest(sendAndRequestMessageView(formWithErrors, threadRef, recipientName(threadRef))),
             messageRequest =>
               Redirect(routes.CheckYourAnswersController.onPageLoad(threadRef))
                 .addingToSession(

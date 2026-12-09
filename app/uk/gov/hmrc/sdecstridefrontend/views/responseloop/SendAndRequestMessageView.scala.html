@@ -30,14 +30,14 @@
   responseDate: ResponseDate
 )
 
-@(form: Form[ThreadDetails], threadRef: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[ThreadDetails], threadRef: String, recipientName: String)(implicit request: Request[_], messages: Messages)
 
-@layout(pageTitle = s"${messages("label.send_and_request_a_message")} - sdec-stride-frontend - GOV.UK") {
+@layout(pageTitle = titleNoForm("label.send_and_request_a_message")) {
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <span class="govuk-caption-l">@messages("label.reply_to_")</span>
+      <span class="govuk-caption-l">@messages("label.reply_to", recipientName)</span>
 
       <h1 class="govuk-heading-l">@messages("label.send_and_request_a_message")</h1>
 
@@ -60,7 +60,7 @@
         @govukWarningText(
           WarningText(
             iconFallbackText = Some("Warning"),
-            content = Text(messages("label.recipient_notification_warning_"))
+            content = Text(messages("label.the_recipient_will_get_an_email_telling_them_they_have_new_message_"))
           )
         )
 
