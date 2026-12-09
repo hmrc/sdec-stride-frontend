@@ -48,7 +48,7 @@ class ThreadViewController @Inject() (
       List(
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          responseType = HmrcResponseType.SendAndRequest,
+          responseType = HmrcResponseType.Request,
           message = Some("Example message"),
           attachments = Some(List("hello.pdf", "information.docx")),
           dueDate = Some(LocalDate.of(2027, 1, 1)),
@@ -81,8 +81,8 @@ class ThreadViewController @Inject() (
 
   private def sidebar(threadRef: String): ThreadSidebarDetails =
     ThreadSidebarDetails(
-      status = "Reply received",
-      overdue = true,
+      status = "Waiting",
+      overdue = false,
       nextResponseDue = Some(LocalDate.of(2027, 1, 1)),
       changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url),
       relatedReference = None,
