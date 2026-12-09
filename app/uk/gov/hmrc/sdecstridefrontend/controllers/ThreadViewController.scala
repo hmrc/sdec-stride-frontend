@@ -38,7 +38,7 @@ class ThreadViewController @Inject() (
     with I18nSupport
     with Logging {
 
-  private def recipientName(threadRef: String) = "Hunter Sage"
+  private def recipientName(threadRef: String) = "RecipientFirstname RecipientLastname"
 
   private def getThreadHistory: Future[List[ThreadEvent]] =
     Future.successful(
@@ -46,10 +46,12 @@ class ThreadViewController @Inject() (
         ThreadEvent.HmrcResponse(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = HmrcResponseType.Request,
-          message = Some("Please provide your P60 for the current tax year."),
+          message = Some(
+            "Please provide the following:\n P60 for the current tax year, along with your birth certificate and driving licence."
+          ),
           attachments = None,
           dueDate = Some(LocalDate.of(2027, 1, 1)),
-          requestedItems = Some(List("P60"))
+          requestedItems = Some(List("P60", "Birth certificate", "Driving licence"))
         )
       )
     )
