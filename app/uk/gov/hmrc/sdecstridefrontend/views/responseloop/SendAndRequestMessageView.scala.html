@@ -32,7 +32,7 @@
 
 @(form: Form[ThreadDetails], threadRef: String, recipientName: String)(implicit request: Request[_], messages: Messages)
 
-@layout(pageTitle = titleNoForm("label.send_and_request_a_message")) {
+@layout(pageTitle = title(form, "label.send_and_request_a_message")) {
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
