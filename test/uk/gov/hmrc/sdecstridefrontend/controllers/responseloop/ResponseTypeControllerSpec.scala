@@ -74,13 +74,15 @@ class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOne
       status(result) mustBe Status.BAD_REQUEST
     }
 
+    val sendAndRequestMessage = responseRoutes.SendAndRequestMessageController.onPageLoad(threadRef).url
+
     // TODO: point each option at its real page as those pages are built
     Seq(
       "Send"                   -> devInProgress,
       "Request"                -> devInProgress,
       "SendAndRequest"         -> devInProgress,
       "Update"                 -> responseRoutes.SendUpdateController.onPageLoad(threadRef).url,
-      "SendAndRequestAMessage" -> devInProgress,
+      "SendAndRequestAMessage" -> sendAndRequestMessage,
       "Resolve"                -> devInProgress
     ).foreach { (option, expectedRedirect) =>
       s"redirect to the correct page when $option is selected" in {

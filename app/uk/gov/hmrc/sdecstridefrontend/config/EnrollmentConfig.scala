@@ -16,10 +16,8 @@
 
 package uk.gov.hmrc.sdecstridefrontend.config
 
-import jakarta.inject.Inject
+import jakarta.inject.{Inject, Singleton}
 import play.api.Configuration
-
-import javax.inject.Singleton
 
 @Singleton
 class EnrollmentConfig @Inject() (config: Configuration) {
