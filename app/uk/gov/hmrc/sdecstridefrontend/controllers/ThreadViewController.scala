@@ -38,19 +38,20 @@ class ThreadViewController @Inject() (
     with I18nSupport
     with Logging {
 
-  private def recipientName(threadRef: String) = "RecipientFirstname RecipientLastname"
+  private def recipientName(threadRef: String) = "CustomerFirstname CustomerLastname"
+  private val dueDate                          = LocalDate.now().plusDays(14)
 
   private def getThreadHistory: Future[List[ThreadEvent]] =
     Future.successful(
       List(
         ThreadEvent.HmrcResponse(
-          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+          timestamp = LocalDateTime.now(),
           responseType = HmrcResponseType.Request,
           message = Some(
             "Please provide the following:\n P60 for the current tax year, along with your birth certificate and driving licence."
           ),
           attachments = None,
-          dueDate = Some(LocalDate.of(2027, 1, 1)),
+          dueDate = Some(dueDate),
           requestedItems = Some(List("P60", "Birth certificate", "Driving licence"))
         )
       )
@@ -60,11 +61,11 @@ class ThreadViewController @Inject() (
     ThreadSidebarDetails(
       status = "Waiting",
       overdue = false,
-      nextResponseDue = Some(LocalDate.of(2027, 1, 1)),
+      nextResponseDue = Some(dueDate),
       changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url),
       relatedReference = None,
       copyThreadLink = "",
-      created = LocalDate.of(2026, 12, 2),
+      created = LocalDate.now(),
       recipientName = recipientName(threadRef),
       removeAccessLink = Some(routes.DevelopmentInProgressController.onPageLoad().url)
     )
