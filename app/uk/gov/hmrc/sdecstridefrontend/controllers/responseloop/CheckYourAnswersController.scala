@@ -21,6 +21,7 @@ import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
+import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers.ResponseLoopSummary
@@ -45,27 +46,43 @@ class CheckYourAnswersController @Inject() (
       given Request[AnyContent] = request
 
       val page: Option[Result] =
-        for {
-          responseType  <- CreateThreadSession.responseType(request.session)
-          threadDetails <- CreateThreadSession.threadDetails(request.session)
-        } yield Ok(
-          view(
-            SummaryListViewModel(
-              ResponseLoopSummary.rows(
-                responseType,
-                threadDetails
-              )
-            ),
-            threadRef,
-            responseType
-          )
-        )
+        CreateThreadSession
+          .responseType(request.session)
+          .flatMap {
 
-      Future.successful(
-        page.getOrElse(
-          Redirect(appRoutes.WorkspaceController.onPageLoad)
-        )
-      )
+            case ResponseTypeOptions.Update =>
+              CreateThreadSession
+                .updateMessage(request.session)
+                .map { message =>
+                  Ok(
+                    view(
+                      SummaryListViewModel(ResponseLoopSummary.updateRows(message)),
+                      threadRef,
+                      ResponseTypeOptions.Update
+                    )
+                  )
+                }
+
+            case ResponseTypeOptions.SendAndRequestAMessage =>
+              CreateThreadSession
+                .threadDetails(request.session)
+                .map { threadDetails =>
+                  Ok(
+                    view(
+                      SummaryListViewModel(
+                        ResponseLoopSummary.rows(ResponseTypeOptions.SendAndRequestAMessage, threadDetails)
+                      ),
+                      threadRef,
+                      ResponseTypeOptions.SendAndRequestAMessage
+                    )
+                  )
+                }
+
+            case _ =>
+              None
+          }
+
+      Future.successful(page.getOrElse(Redirect(appRoutes.WorkspaceController.onPageLoad)))
     }
 
   def onSubmit(): Action[AnyContent] =

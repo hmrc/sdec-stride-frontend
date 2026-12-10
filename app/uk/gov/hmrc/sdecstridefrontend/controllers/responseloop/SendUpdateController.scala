@@ -26,6 +26,7 @@ import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes as respons
 import uk.gov.hmrc.sdecstridefrontend.forms.SendUpdateFormProvider
 import uk.gov.hmrc.sdecstridefrontend.forms.models.SendUpdate
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
+import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.views.html.responseloop.SendUpdateView
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -66,7 +67,7 @@ class SendUpdateController @Inject() (
           sendUpdate =>
             Future.successful(
               Redirect(responseRoutes.CheckYourAnswersController.onPageLoad(threadRef))
-                .addingToSession("threadMessage" -> sendUpdate.message)
+                .addingToSession(CreateThreadSession.updateMessageEntries(sendUpdate.message)*)
             )
         )
 

@@ -45,4 +45,12 @@ object ResponseLoopSummary {
       case _ =>
         Seq.empty
     }
+
+  def updateRows(
+    message: String
+  )(using messages: Messages): Seq[SummaryListRow] =
+    Seq(
+      SummaryRow("label.what_you_want_to_do", messages(ResponseTypeOptions.Update.messageKey)),
+      SummaryRow.preservingLineBreaks("label.message_to_the_individual", message)
+    )
 }

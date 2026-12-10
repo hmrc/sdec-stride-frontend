@@ -35,6 +35,7 @@ object CreateThreadSession {
   private val ThreadMessage           = "threadMessage"
   private val ThreadResponseDate      = "threadResponseDate"
   private val SelectedResponseType    = "responseType"
+  private val UpdateMessage           = "updateMessage"
 
   def recipientEntries(recipient: RecipientDetails): Seq[(String, String)] =
     Seq(
@@ -92,4 +93,10 @@ object CreateThreadSession {
     session
       .get(SelectedResponseType)
       .flatMap(ResponseTypeOptions.parseTypeOption)
+
+  def updateMessageEntries(message: String): Seq[(String, String)] =
+    Seq(UpdateMessage -> message)
+
+  def updateMessage(session: Session): Option[String] =
+    session.get(UpdateMessage)
 }
