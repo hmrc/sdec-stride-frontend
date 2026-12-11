@@ -49,9 +49,8 @@ class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with Guic
 
   private val controller = app.injector.instanceOf[CheckYourAnswersController]
 
-  private val threadRef = "KL897865432211"
-  private val path      = s"/threads/$threadRef/check-your-answers"
-
+  private val threadRef    = "KL897865432211"
+  private val path         = s"/threads/$threadRef/check-your-answers"
   private val validSession =
     CreateThreadSession.responseTypeEntries(
       ResponseTypeOptions.SendAndRequestAMessage
@@ -72,6 +71,40 @@ class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with Guic
       val result = controller.onPageLoad(threadRef)(request)
 
       status(result) mustBe Status.OK
+    }
+
+    "return 200 for Update response type when session data exists" in {
+
+      val request = FakeRequest("GET", path)
+        .withSession(
+          CreateThreadSession.responseTypeEntries(ResponseTypeOptions.Update) ++
+            CreateThreadSession.updateMessageEntries("Update message"): _*
+        )
+
+      val result = controller.onPageLoad(threadRef)(request)
+
+      status(result) mustBe Status.OK
+    }
+
+    "redirect to Workspace when response type is unsupported" in {
+
+      val request =
+        FakeRequest("GET", path).withSession(CreateThreadSession.responseTypeEntries(ResponseTypeOptions.Resolve)*)
+
+      val result = controller.onPageLoad(threadRef)(request)
+
+      status(result) mustBe Status.SEE_OTHER
+
+      redirectLocation(result) mustBe Some(appRoutes.WorkspaceController.onPageLoad.url)
+    }
+
+    "redirect to Workspace when required session data is missing" in {
+
+      val result = controller.onPageLoad(threadRef)(FakeRequest("GET", path))
+
+      status(result) mustBe Status.SEE_OTHER
+
+      redirectLocation(result) mustBe Some(appRoutes.WorkspaceController.onPageLoad.url)
     }
 
     "return HTML" in {
