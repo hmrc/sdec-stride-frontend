@@ -61,13 +61,13 @@ class SendUpdateViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSu
     }
 
     "show who the update is to" in {
-      page.select(".govuk-caption-l").text() mustBe s"Reply to {0} $recipientName"
+      page.select(".govuk-caption-l").text() mustBe s"Reply to $recipientName"
     }
 
     "show the explanatory hint" in {
       page
         .select("#message-hint")
-        .text() mustBe "Use this space if you need to write a message to the recipient, and/or are requesting a message from them."
+        .text() mustBe "Use this page if you need to write a message to the recipient, and/or are requesting a message from them."
     }
 
     "display the message field with 'Write your message' label" in {

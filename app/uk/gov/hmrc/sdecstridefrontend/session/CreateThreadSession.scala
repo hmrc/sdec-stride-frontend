@@ -17,7 +17,7 @@
 package uk.gov.hmrc.sdecstridefrontend.session
 
 import play.api.mvc.Session
-import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails, ThreadTypeOptions}
+import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ResponseTypeOptions, ThreadDetails, ThreadTypeOptions}
 
 import java.time.LocalDate
 import scala.util.Try
@@ -34,6 +34,8 @@ object CreateThreadSession {
   private val SelectedThreadType      = "threadType"
   private val ThreadMessage           = "threadMessage"
   private val ThreadResponseDate      = "threadResponseDate"
+  private val SelectedResponseType    = "responseType"
+  private val UpdateMessage           = "updateMessage"
 
   def recipientEntries(recipient: RecipientDetails): Seq[(String, String)] =
     Seq(
@@ -82,4 +84,19 @@ object CreateThreadSession {
       responseDate <- session.get(ThreadResponseDate).flatMap(date => Try(LocalDate.parse(date)).toOption)
     } yield ThreadDetails(message = message, responseDate = responseDate)
 
+  def responseTypeEntries(responseType: ResponseTypeOptions): Seq[(String, String)] =
+    Seq(
+      SelectedResponseType -> responseType.toString
+    )
+
+  def responseType(session: Session): Option[ResponseTypeOptions] =
+    session
+      .get(SelectedResponseType)
+      .flatMap(ResponseTypeOptions.parseTypeOption)
+
+  def updateMessageEntries(message: String): Seq[(String, String)] =
+    Seq(UpdateMessage -> message)
+
+  def updateMessage(session: Session): Option[String] =
+    session.get(UpdateMessage)
 }

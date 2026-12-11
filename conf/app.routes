@@ -30,3 +30,5 @@ GET         /threads/:threadRef/send-and-request-message        uk.gov.hmrc.sdec
 POST        /threads/:threadRef/send-and-request-message        uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendAndRequestMessageController.onSubmit(threadRef: String)
 GET         /threads/:threadRef/send-update                     uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendUpdateController.onPageLoad(threadRef: String)
 POST        /threads/:threadRef/send-update                     uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendUpdateController.onSubmit(threadRef: String)
+GET         /threads/:threadRef/check-your-answers              uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.CheckYourAnswersController.onPageLoad(threadRef: String)
+POST        /threads/check-your-answers                         uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.CheckYourAnswersController.onSubmit()

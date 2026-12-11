@@ -26,7 +26,7 @@ import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
-import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
 import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
@@ -80,7 +80,7 @@ class SendUpdateControllerSpec extends AnyWordSpec with Matchers with GuiceOneAp
 
       status(result) mustBe Status.SEE_OTHER
       // TODO - redirect to the responseloop/CheckYourAnswersView Page when it is built
-      redirectLocation(result) mustBe Some(appRoutes.DevelopmentInProgressController.onPageLoad().url)
+      redirectLocation(result) mustBe Some(routes.CheckYourAnswersController.onPageLoad(threadRef).url)
     }
   }
 

@@ -26,8 +26,8 @@ import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
-import uk.gov.hmrc.sdecstridefrontend.controllers.createthread.routes
 import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendAndRequestMessageController
+import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
 import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
 import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
 import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
@@ -91,7 +91,7 @@ class SendAndRequestMessageControllerSpec extends AnyWordSpec with Matchers with
       status(result) mustBe Status.SEE_OTHER
 
       redirectLocation(result) mustBe Some(
-        routes.CheckYourAnswersController.onPageLoad().url
+        routes.CheckYourAnswersController.onPageLoad(threadRef).url
       )
     }
   }
