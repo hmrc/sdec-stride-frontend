@@ -153,7 +153,7 @@ label.no_i_cannot_provide_any_of_the_information = No, I cannot provide any of t
 label.request_read = Request read
 label.reply_received = Reply received
 label.from_recipient = from {0}
-label.thread_read_by_customer = Request read
+label.request_read = Request read
 label.by_customer = by {0}
 
 label.attachments = Attachments
