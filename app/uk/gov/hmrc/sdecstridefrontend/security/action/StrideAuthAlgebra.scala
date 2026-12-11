@@ -27,32 +27,43 @@ import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals
 import uk.gov.hmrc.auth.core.retrieve.~
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendHeaderCarrierProvider
 import uk.gov.hmrc.sdecstridefrontend.config.LoginConfig
+import uk.gov.hmrc.sdecstridefrontend.controllers.actions.{DataRequiredAction, DataRetrievalAction}
 import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
+import uk.gov.hmrc.sdecstridefrontend.models.requests.IdentifierRequest.identifierRequest
+import uk.gov.hmrc.sdecstridefrontend.models.requests.{DataRequest, IdentifierRequest}
 import uk.gov.hmrc.sdecstridefrontend.security.service.EnrolmentServiceAlgebra
 
+import scala.annotation.nowarn
 import scala.concurrent.{ExecutionContext, Future}
 
 trait StrideAuthAlgebra {
   def authorisedFromStride(
     action: (StaffAuth, Request[AnyContent]) => Future[Result]
   )(using ec: ExecutionContext): Action[AnyContent]
+
+  def authorisedFromStrideWithData(
+    action: (StaffAuth, DataRequest[AnyContent]) => Future[Result]
+  )(using ec: ExecutionContext): Action[AnyContent]
 }
 
 class StrideAuth @Inject() (
-  val authConnector: AuthConnector,
-  val env:           Environment,
-  val config:        LoginConfig,
-  actionBuilder:     DefaultActionBuilder,
-  enrolmentService:  EnrolmentServiceAlgebra
+  val authConnector:   AuthConnector,
+  val env:             Environment,
+  val config:          LoginConfig,
+  dataRetrievalAction: DataRetrievalAction,
+  dataRequiredAction:  DataRequiredAction,
+  actionBuilder:       DefaultActionBuilder,
+  enrolmentService:    EnrolmentServiceAlgebra
 ) extends StrideAuthAlgebra
     with AuthorisedFunctions
     with FrontendHeaderCarrierProvider
     with Logging {
 
   /*
-   * For using Retrievals.name for SRIDE users, see
+   * For using Retrievals.name for STRIDE users, see
    * https://confluence.tools.tax.service.gov.uk/spaces/SDEC/pages/1381269850/Extracting+External+Internal+User+Name
    */
+  @nowarn("msg=value name in trait Retrievals is deprecated")
   override def authorisedFromStride(action: (StaffAuth, Request[AnyContent]) => Future[Result])(using
     ec: ExecutionContext
   ): Action[AnyContent] =
@@ -80,6 +91,20 @@ class StrideAuth @Inject() (
         }
     }
 
+  final def authorisedFromStrideWithData(action: (StaffAuth, DataRequest[AnyContent]) => Future[Result])(using
+    ec: ExecutionContext
+  ): Action[AnyContent] = authorisedFromStride { (staffAuth, request) =>
+    val idRequest: IdentifierRequest[AnyContent] = identifierRequest(user = staffAuth, request = request)
+    for {
+      optionalDataRequest <- dataRetrievalAction.retrieve(idRequest)
+      refinedRequest      <- dataRequiredAction.requireData(optionalDataRequest)
+      result              <- refinedRequest.fold(
+                  result => Future.successful(result),
+                  dataRequest => action(staffAuth, dataRequest)
+                )
+    } yield result
+  }
+
   private def handleStaffRequest(
     staff:  StaffAuth,
     action: (StaffAuth, Request[AnyContent]) => Future[Result]
@@ -100,4 +125,5 @@ class StrideAuth @Inject() (
     Future.successful {
       Redirect(config.loginUrl, config.sdecRedirect)
     }
+
 }

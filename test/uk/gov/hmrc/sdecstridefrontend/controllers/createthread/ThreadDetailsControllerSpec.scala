@@ -16,69 +16,71 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 
+import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
-import play.api.Application
 import play.api.http.Status
+import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import play.api.{Application, inject}
+import uk.gov.hmrc.sdecstridefrontend.fixtures.ThreadFixtures
+import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
+import uk.gov.hmrc.sdecstridefrontend.infrastructure.{TestSessionRepository, TestStrideAuth}
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
+import uk.gov.hmrc.sdecstridefrontend.pages.ThreadDetailsPage
+import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
+import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
-class ThreadDetailsControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
+class ThreadDetailsControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite with ScalaFutures {
 
-  override def fakeApplication(): Application =
-    new GuiceApplicationBuilder()
-      .build()
+  val sessionRepository: TestSessionRepository =
+    new TestSessionRepository(Some(ThreadFixtures.userAnswersWithRecipient))
 
-  private val controller =
-    app.injector.instanceOf[ThreadDetailsController]
+  val application: Application = new GuiceApplicationBuilder()
+    .overrides(
+      bind[SessionRepositoryAlgebra].toInstance(sessionRepository),
+      bind[StrideAuthAlgebra].to[TestStrideAuth],
+      bind[StaffAuth].toInstance(TestStaff.standardStaff)
+    )
+    .build()
+
+  val controller: ThreadDetailsController = application.injector.instanceOf[ThreadDetailsController]
 
   "onPageLoad" should {
-    "return 200" in {
-      val request = FakeRequest("GET", "/create-thread/thread-details")
-      val result  = controller.onPageLoad(request)
+    "return the thread details page" in {
+      val result = controller.onPageLoad(FakeRequest("GET", "/create-thread/thread-details"))
 
       status(result) mustBe Status.OK
-    }
-
-    "return HTML" in {
-      val request = FakeRequest("GET", "/create-thread/thread-details")
-      val result  = controller.onPageLoad(request)
-
       contentType(result) mustBe Some("text/html")
       charset(result) mustBe Some("utf-8")
     }
   }
 
   "onSubmit" should {
-    "return BAD_REQUEST when the form is invalid" in {
-      val request = FakeRequest("POST", "/create-thread/thread-details").withFormUrlEncodedBody()
-      val result  = controller.onSubmit(request)
-
-      status(result) mustBe Status.BAD_REQUEST
-    }
-
-    "redirect to Check Your Answers when the form is valid" in {
+    "save the answers and redirect to check your answers when the form is valid" in {
       val request =
-        FakeRequest(
-          "POST",
-          "/create-thread/thread-details"
-        ).withFormUrlEncodedBody(
-          "message"            -> "Test message",
-          "responseDate.day"   -> "1",
-          "responseDate.month" -> "12",
-          "responseDate.year"  -> "2099"
-        )
+        FakeRequest("POST", "/create-thread/thread-details")
+          .withFormUrlEncodedBody(ThreadFixtures.threadDetailsFormData()*)
 
       val result = controller.onSubmit(request)
 
       status(result) mustBe Status.SEE_OTHER
+      redirectLocation(result) mustBe Some(routes.CheckYourAnswersController.onPageLoad().url)
 
-      redirectLocation(result) mustBe Some(
-        routes.CheckYourAnswersController.onPageLoad().url
-      )
+      whenReady(sessionRepository.setCalled.future) { userAnswers =>
+        userAnswers.get(ThreadDetailsPage) mustBe Some(ThreadFixtures.threadDetails)
+      }
+    }
+
+    "return 400 when the form is empty" in {
+      val request = FakeRequest("POST", "/create-thread/thread-details").withFormUrlEncodedBody()
+      val result  = controller.onSubmit(request)
+
+      status(result) mustBe Status.BAD_REQUEST
     }
   }
 

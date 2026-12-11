@@ -51,8 +51,6 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
 
     "have the Send and request a message page title" in {
       page.title() mustBe s"$pageTitle - $serviceName - GOV.UK"
-
-      println(page.title())
     }
 
     "have a unique H1 heading" in {
@@ -62,7 +60,6 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
     }
 
     "post the form to the submit route" in {
-
       val formElement = page.select("#main-content form")
 
       formElement.attr("method") mustBe "POST"
@@ -85,7 +82,6 @@ class SendAndRequestMessageViewSpec extends AnyWordSpec with Matchers with Guice
     }
 
     "display the warning text" in {
-
       val warning = page.select(".govuk-warning-text")
 
       warning.size() mustBe 1

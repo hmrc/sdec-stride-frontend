@@ -24,6 +24,7 @@ import play.api.data.{Form, FormError, Mapping}
 import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetails
 import uk.gov.hmrc.sdecstridefrontend.forms.mappings.Mappings
 import uk.gov.hmrc.sdecstridefrontend.forms.validators.Validation
+import uk.gov.hmrc.sdecstridefrontend.utils.NinoFormats.toNinoFormat
 
 class RecipientDetailsFormProvider @Inject() extends Mappings {
 
@@ -79,7 +80,7 @@ class RecipientDetailsFormProvider @Inject() extends Mappings {
         .verifying(
           regexp(Validation.ninoValidRegex, "label.enter_a_national_insurance_number_in_the_correct_format")
         )
-        .transform[String](formatNino, identity),
+        .transform[String](identity, _.toNinoFormat),
       "hasRelatedCase"      -> boolean("label.select_yes_or_no"),
       "caseReferenceNumber" -> caseReferenceMapping
     )(RecipientDetails.apply)(recipientDetails =>
@@ -96,14 +97,5 @@ class RecipientDetailsFormProvider @Inject() extends Mappings {
       )
     )
   )
-
-  private def formatNino(nino: String): String =
-    Seq(
-      nino.substring(0, 2),
-      nino.substring(2, 4),
-      nino.substring(4, 6),
-      nino.substring(6, 8),
-      nino.substring(8, 9)
-    ).mkString(" ")
 
 }
