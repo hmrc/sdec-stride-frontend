@@ -58,7 +58,7 @@ class CheckYourAnswersController @Inject() (
   }
 
   def onSubmit: Action[AnyContent] = strideAuth.authorisedFromStride { (_, _) =>
-    Future.successful(Redirect(appRoutes.DevelopmentInProgressController.onPageLoad()))
+    Future.successful(Redirect(appRoutes.ThreadViewController.onPageLoad("KL897865432211")))
   }
 
 }
