@@ -21,7 +21,7 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadReadByCustomerType.ThreadReadByCustomer
+import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerStatusUpdateType.ThreadReadByCustomer
 import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
@@ -54,7 +54,7 @@ class ThreadViewController @Inject() (
           dueDate = Some(LocalDate.of(2027, 1, 1)),
           requestedItems = Some(List("P60", "Birth certificate", "Driving licence"))
         ),
-        ThreadEvent.ThreadReadByCustomer(
+        ThreadEvent.CustomerStatusUpdate(
           timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
           responseType = ThreadReadByCustomer
         )
