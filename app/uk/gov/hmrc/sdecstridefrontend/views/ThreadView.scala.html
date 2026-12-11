@@ -1,0 +1,116 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.ThreadTimeline
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.ThreadSidebar
+@import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadSidebarDetails
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
+@import views.html.helper.script
+
+
+@this(
+  layout: Layout,
+  formHelper: FormWithCSRF,
+  govukSummaryList: GovukSummaryList,
+  govukButton: GovukButton,
+  govukPanel: GovukPanel,
+  govukAccordion: GovukAccordion,
+  threadTimeline: ThreadTimeline,
+  threadSidebar: ThreadSidebar
+)
+
+@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, justResponded: Option[String], isLocked: Option[String], sidebar: ThreadSidebarDetails)(implicit request: Request[_], messages: Messages)
+
+@layout(pageTitle = titleNoForm(messages("label.your_thread_timeline")), showBackLink = false) {
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      @justResponded.map { label =>
+        <div id="just-responded-panel">
+          @govukPanel(Panel(
+            title = Text(messages(label)),
+          ))
+        </div>
+      }
+
+      <span class="govuk-caption-l">
+        Thread reference number:
+        @threadRef
+      </span>
+      <h1 class="govuk-heading-l">@recipientName</h1>
+
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      @isLocked.map { lockedReason =>
+        <div class="govuk-inset-text">
+          <p class="govuk-body govuk-!-font-weight-bold">
+            <span class="thread-lock-indicator">
+              <svg class="govuk-!-margin-top-0" style="position: relative; top: 8px;" aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 16 16">
+                <path d="M4.5 6V4.5a3.5 3.5 0 017 0V6h1a.5.5 0 01.5.5v6a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5v-6a.5.5 0 01.5-.5h1zm1 0h5V4.5a2.5 2.5 0 00-5 0V6z"></path>
+              </svg>
+            </span>
+            @messages("label.this_thread_is_currently_locked")
+          </p>
+          <p class="govuk-body">@messages(lockedReason)</p>
+        </div>
+      }
+
+      <div id="latest-update">
+        @threadTimeline(latestUpdate)
+      </div>
+
+    @isLocked match {
+        case Some(_) => {
+          <p class="govuk-body" id="reply-unavailable">@messages("label.reply_action_currently_unavailable")</p>
+        }
+        case None => {
+          @govukButton(
+            ButtonViewModel("label.reply").withId("reply-button")
+          )
+        }
+    }
+
+    @if(threadHistory.events.nonEmpty) {
+      @govukAccordion(
+          Accordion(
+            id = "thread-history-accordion",
+            items = Seq(
+              Section(
+                headingContent = Text(messages("label.thread_history")),
+                content = HtmlContent(threadTimeline(threadHistory))
+              )
+            )
+          )
+        )
+    }
+  </div>
+
+  <aside class="govuk-grid-column-one-third">
+    @threadSidebar(sidebar)
+  </aside>
+
+  @script() {
+    document.getElementById('sidebar-copy-thread-link')
+    .classList.remove('govuk-!-display-none');
+  }
+
+</div>
+}

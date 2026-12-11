@@ -17,9 +17,10 @@
 package uk.gov.hmrc.sdecstridefrontend.fixtures
 
 import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails, ThreadTypeOptions}
+import uk.gov.hmrc.sdecstridefrontend.models.thread.{CustomerReplyOptions, CustomerResponseType, HmrcResponseType, SystemResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 
-import java.time.LocalDate
+import java.time.{LocalDate, LocalDateTime}
 
 object ThreadFixtures {
 
@@ -52,5 +53,60 @@ object ThreadFixtures {
     CreateThreadSession.recipientEntries(recipient) ++
       CreateThreadSession.threadTypeEntries(threadType) ++
       CreateThreadSession.threadDetailsEntries(threadDetails)
+
+  val lockedMessage = "John Test is currently replying to Hunter Sage"
+  val respondedMessage: String = HmrcResponseType.SendAndRequest.timelineTitleKey
+
+  def splitLatest[A](items: List[A]): (Option[A], List[A]) =
+    items match {
+      case latest :: rest => (Some(latest), rest)
+      case Nil            => (None, Nil)
+    }
+
+  val threadHistoryMultiple: List[ThreadEvent] =
+    List(
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+        responseType = HmrcResponseType.SendAndRequest,
+        message = Some("Example message"),
+        attachments = Some(List("test.pdf", "information.docx")),
+        dueDate = Some(LocalDate.of(2027, 1, 1)),
+        requestedItems = Some(List("P45", "P60"))
+      ),
+
+      ThreadEvent.SystemResponse(
+        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+        responseType = SystemResponseType.ResponseDateApproaching
+      ),
+
+      ThreadEvent.CustomerResponse(
+        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+        responseType = CustomerResponseType.ReplyReceived,
+        replyOption = CustomerReplyOptions.All,
+        message = Some("Example message"),
+        attachments = Some(List("p45.pdf"))
+      ),
+
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+        responseType = HmrcResponseType.SendAndRequest,
+        message = Some("Example message"),
+        attachments = None,
+        dueDate = Some(LocalDate.of(2027, 1, 1)),
+        requestedItems = Some(List("Proof of ID"))
+      )
+    )
+
+  val threadHistoryOneEntry: List[ThreadEvent] =
+    List(
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
+        responseType = HmrcResponseType.SendAndRequest,
+        message = Some("Example message"),
+        attachments = Some(List("test.pdf", "information.docx")),
+        dueDate = Some(LocalDate.of(2027, 1, 1)),
+        requestedItems = Some(List("P45", "P60"))
+      )
+    )
 
 }

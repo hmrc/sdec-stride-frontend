@@ -1,0 +1,115 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.ThreadSidebarDetails
+@import uk.gov.hmrc.sdecstridefrontend.controllers.routes.DevelopmentInProgressController
+@import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.toDateFormat
+
+@this(govukButton: GovukButton)
+
+@(details: ThreadSidebarDetails)(implicit messages: Messages)
+
+<div id="thread-sidebar" class="sdec-sidebar">
+
+  <div id="sidebar-status">
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      @messages("label.status_colon")
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-2">
+      <strong>@details.status</strong>
+    </p>
+    @if(details.overdue) {
+      <strong class="govuk-tag govuk-tag--red">@messages("label.overdue")</strong>
+    }
+  </div>
+
+  <div id="sidebar-deadlines">
+    <p class="govuk-body govuk-!-margin-top-5 govuk-!-margin-bottom-0">
+      @messages("label.next_response_due_colon")
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-2">
+      @details.nextResponseDue.map { date =>
+        <strong>@date.toDateFormat</strong>
+      }
+    </p>
+    @details.changeDeadlineLink.fold {
+      <p class="govuk-body" id="change-deadline-unavailable">@messages("label.change_deadline_currently_unavailable")</p>
+    } { link =>
+      <p class="govuk-body" id="change-deadline">
+        <a class="govuk-link" href="@link">@messages("label.change_deadline")</a>
+      </p>
+    }
+  </div>
+
+
+  <div id="sidebar-related-reference">
+    <p class="govuk-body govuk-!-margin-top-5 govuk-!-margin-bottom-0">
+      @messages("label.related_reference_colon")
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      @details.relatedReference match {
+        case Some(reference) => {
+          <strong>@reference</strong>
+        }
+        case None => {
+        <strong>@messages("label.not_applicable")</strong>
+        }
+      }
+    </p>
+  </div>
+
+  <div id="sidebar-copy-thread-link" class="govuk-!-display-none">
+    <p class="govuk-body govuk-!-margin-top-5 govuk-!-margin-bottom-2">
+      <a class="govuk-link" href="@details.copyThreadLink">
+        @messages("label.copy_thread_link")
+      </a>
+    </p>
+  </div>
+
+  <div id="sidebar-thread-created-date">
+    <p class="govuk-body govuk-!-margin-top-5 govuk-!-margin-bottom-0">
+      @messages("label.created_colon")
+    </p>
+    <p class="govuk-body">
+      <strong>@details.created.toDateFormat</strong>
+    </p>
+  </div>
+
+  <div id="sidebar-remove-customer-access">
+    <p class="govuk-body govuk-!-margin-top-5 govuk-!-margin-bottom-0">
+      @messages("label.remove_customers_access_colon")
+    </p>
+    @details.removeAccessLink match {
+      case Some(removalLink) => {
+        <p class="govuk-body ">
+        @messages("label.this_removes_customernames_access_to_the_whole_thread", details.recipientName)
+        </p>
+        @govukButton(
+          ButtonViewModel("label.remove_access")
+            .asLink(DevelopmentInProgressController.onPageLoad().url)
+            .withCssClass("govuk-button--warning")
+        )
+      }
+      case None => {
+      <p class="govuk-body ">
+        @messages("label.remove_access_currently_unavailable")
+      </p>
+      }
+    }
+  </div>
+
+  <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-top-7">
+</div>
