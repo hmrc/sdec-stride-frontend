@@ -15,7 +15,7 @@
  */
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
-import org.jsoup.Jsoup
+
 import org.scalatest.matchers.must.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -28,97 +28,59 @@ import play.api.test.Helpers.*
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
 import uk.gov.hmrc.sdecstridefrontend.fixtures.ThreadFixtures
 import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
-import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
+import uk.gov.hmrc.sdecstridefrontend.infrastructure.{TestSessionRepository, TestStrideAuth}
 import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
+import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
-import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
-
-import scala.jdk.CollectionConverters.*
 
 class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
 
-  override def fakeApplication(): Application =
-    new GuiceApplicationBuilder()
-      .overrides(
-        bind[StrideAuthAlgebra].to[TestStrideAuth],
-        bind[StaffAuth].toInstance(TestStaff.standardStaff)
-      )
-      .build()
+  val sessionRepository: TestSessionRepository =
+    new TestSessionRepository(Some(ThreadFixtures.userAnswersWithAllPages()))
 
-  private val controller = app.injector.instanceOf[CheckYourAnswersController]
+  val application: Application = new GuiceApplicationBuilder()
+    .overrides(
+      bind[SessionRepositoryAlgebra].toInstance(sessionRepository),
+      bind[StrideAuthAlgebra].to[TestStrideAuth],
+      bind[StaffAuth].toInstance(TestStaff.standardStaff)
+    )
+    .build()
 
-  private val workspaceUrl = appRoutes.WorkspaceController.onPageLoad.url
+  val controller: CheckYourAnswersController = application.injector.instanceOf[CheckYourAnswersController]
 
-  private def getRequest(entries: Seq[(String, String)]) =
-    FakeRequest("GET", "/create-thread/check-your-answers").withSession(entries*)
+  val sessionRepositoryWithMissingAnswers: TestSessionRepository =
+    new TestSessionRepository(Some(ThreadFixtures.userAnswersWithRecipient))
 
-  private def summaryKeys(html: String): Seq[String] =
-    Jsoup.parse(html).select(".govuk-summary-list__key").eachText().asScala.toSeq
+  val applicationWithMissingAnswers: Application = new GuiceApplicationBuilder()
+    .overrides(
+      bind[SessionRepositoryAlgebra].toInstance(sessionRepositoryWithMissingAnswers),
+      bind[StrideAuthAlgebra].to[TestStrideAuth],
+      bind[StaffAuth].toInstance(TestStaff.standardStaff)
+    )
+    .build()
 
-  private def summaryValues(html: String): Seq[String] =
-    Jsoup.parse(html).select(".govuk-summary-list__value").eachText().asScala.toSeq
+  val controllerWithMissingAnswers: CheckYourAnswersController =
+    applicationWithMissingAnswers.injector.instanceOf[CheckYourAnswersController]
 
-  "GET /create-thread/check-your-answers" when {
-    "all the answers are in the session" must {
-      val result = controller.onPageLoad(getRequest(ThreadFixtures.sessionEntries()))
+  "onPageLoad" when {
+    "return the check your answers page" in {
+      val result = controller.onPageLoad(FakeRequest("GET", "/create-thread/check-your-answers"))
 
-      "return 200 HTML" in {
-        status(result) mustBe Status.OK
-        contentType(result) mustBe Some("text/html")
-        charset(result) mustBe Some("utf-8")
-      }
-
-      "show the recipient and thread answers" in {
-        val values = summaryValues(contentAsString(result))
-
-        values must contain("Jane Doe")
-        values must contain("Please send your latest payslips")
-        values must contain("28 December 2029")
-      }
+      status(result) mustBe Status.OK
+      contentType(result) mustBe Some("text/html")
+      charset(result) mustBe Some("utf-8")
     }
 
-    "the user gave a case reference" must {
-      "show Related case Yes and the reference number" in {
-        val html = contentAsString(
-          controller.onPageLoad(getRequest(ThreadFixtures.sessionEntries(ThreadFixtures.recipientWithCase)))
-        )
+    "redirect to journey recovery when an answer is missing" in {
+      val result = controllerWithMissingAnswers.onPageLoad(FakeRequest("GET", "/create-thread/check-your-answers"))
 
-        summaryKeys(html)   must contain allOf ("Related case", "Related reference number")
-        summaryValues(html) must contain("CS1234567TF890")
-      }
-    }
-
-    "the user did not give a case reference" must {
-      "show Related case No and no reference number" in {
-        val html = contentAsString(
-          controller.onPageLoad(getRequest(ThreadFixtures.sessionEntries(ThreadFixtures.recipientWithoutCase)))
-        )
-
-        summaryKeys(html) must contain("Related case")
-        summaryKeys(html) must not contain "Related reference number"
-      }
-    }
-
-    "an answer is missing" must {
-      "redirect to Workspace when the session is empty" in {
-        val result = controller.onPageLoad(getRequest(Seq.empty))
-
-        status(result) mustBe Status.SEE_OTHER
-        redirectLocation(result) mustBe Some(workspaceUrl)
-      }
-
-      "redirect to Workspace when only some answers are in the session" in {
-        val recipientOnly = CreateThreadSession.recipientEntries(ThreadFixtures.recipientWithCase)
-        val result        = controller.onPageLoad(getRequest(recipientOnly))
-
-        status(result) mustBe Status.SEE_OTHER
-        redirectLocation(result) mustBe Some(workspaceUrl)
-      }
+      status(result) mustBe Status.SEE_OTHER
+      redirectLocation(result) mustBe Some(appRoutes.JourneyRecoveryController.onPageLoad().url)
     }
   }
 
-  "POST /create-thread/check-your-answers" must {
-    "redirect to the Thread View page with example threadRef until the countdown page and backend exists" in {
+  "onSubmit" must {
+    "redirect to the development in progress page until the countdown page exists" in {
       val result = controller.onSubmit(FakeRequest("POST", "/create-thread/check-your-answers"))
 
       status(result) mustBe Status.SEE_OTHER

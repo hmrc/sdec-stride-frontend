@@ -19,50 +19,71 @@ package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n.{I18nSupport, MessagesApi}
+import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
-import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetails
-import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetailsFormProvider
-import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
+import uk.gov.hmrc.sdecstridefrontend.controllers.actions.DataRetrievalAction
+import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, RecipientDetailsFormProvider, UserAnswers}
+import uk.gov.hmrc.sdecstridefrontend.models.requests.IdentifierRequest.identifierRequest
+import uk.gov.hmrc.sdecstridefrontend.pages.RecipientDetailsPage
+import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
+import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.RecipientDetailsView
 
-import scala.concurrent.Future
+import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class RecipientDetailsController @Inject() (
-  override val messagesApi:     MessagesApi,
+  strideAuth:                   StrideAuthAlgebra,
   recipientDetailsFormProvider: RecipientDetailsFormProvider,
   mcc:                          MessagesControllerComponents,
+  dataRetrievalAction:          DataRetrievalAction,
+  sessionRepository:            SessionRepositoryAlgebra,
   recipientDetailsView:         RecipientDetailsView
-) extends FrontendController(mcc)
+)(using ExecutionContext)
+    extends FrontendController(mcc)
     with I18nSupport
     with Logging {
 
   private val recipientDetailsForm: Form[RecipientDetails] = recipientDetailsFormProvider()
 
   def onPageLoad: Action[AnyContent] =
-    Action: request =>
+    strideAuth.authorisedFromStride { (staffAuth, request) =>
       given Request[AnyContent] = request
-      Ok(recipientDetailsView(recipientDetailsForm))
 
-  def onSubmit(): Action[AnyContent] = {
-    logger.info(s"Handling Recipient Details Submission")
-    Action.async: request =>
+      val idRequest = identifierRequest(staffAuth, request)
+
+      dataRetrievalAction.retrieve(idRequest).map { optionalDataRequest =>
+        val userAnswers = optionalDataRequest.userAnswers.getOrElse(UserAnswers(idRequest.userId))
+
+        val preparedForm: Form[RecipientDetails] =
+          userAnswers
+            .get(RecipientDetailsPage)
+            .fold(recipientDetailsForm)(recipientDetailsForm.fill)
+
+        Ok(recipientDetailsView(preparedForm))
+      }
+    }
+
+  def onSubmit(): Action[AnyContent] =
+    strideAuth.authorisedFromStride { (staffAuth, request) =>
       given Request[AnyContent] = request
+
+      logger.info("Handling Recipient Details Submission")
+      val idRequest = identifierRequest(staffAuth, request)
+
       recipientDetailsForm
         .bindFromRequest()
         .fold(
-          formWithErrors =>
-            Future.successful(
-              BadRequest(recipientDetailsView(formWithErrors))
-            ),
+          formWithErrors => Future.successful(BadRequest(recipientDetailsView(formWithErrors))),
           recipient =>
-            Future.successful(
-              Redirect(routes.ThreadTypeController.onPageLoad())
-                .addingToSession(CreateThreadSession.recipientEntries(recipient)*)
-            )
+            for {
+              optionalDataRequest <- dataRetrievalAction.retrieve(idRequest)
+              userAnswers = optionalDataRequest.userAnswers.getOrElse(UserAnswers(idRequest.userId))
+              updatedUserAnswers <- Future.fromTry(userAnswers.set(RecipientDetailsPage, recipient))
+              _                  <- sessionRepository.set(updatedUserAnswers)
+            } yield Redirect(routes.ThreadTypeController.onPageLoad())
         )
-  }
+    }
 
 }

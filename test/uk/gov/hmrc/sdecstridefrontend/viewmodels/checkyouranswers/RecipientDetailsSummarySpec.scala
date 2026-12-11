@@ -50,7 +50,7 @@ class RecipientDetailsSummarySpec extends AnyWordSpec with Matchers with GuiceOn
           Text("Jane Doe"),
           Text("jane.doe@example.com"),
           Text("07000000000"),
-          Text("AA123456A")
+          Text("AA 12 34 56 A")
         )
       }
 

@@ -18,17 +18,41 @@ package uk.gov.hmrc.sdecstridefrontend.infrastructure
 
 import jakarta.inject.Inject
 import play.api.mvc.*
+import uk.gov.hmrc.sdecstridefrontend.controllers.actions.{DataRequiredAction, DataRetrievalAction}
 import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
+import uk.gov.hmrc.sdecstridefrontend.models.requests.DataRequest
+import uk.gov.hmrc.sdecstridefrontend.models.requests.IdentifierRequest.identifierRequest
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class TestStrideAuth @Inject() (staff: StaffAuth, actionBuilder: DefaultActionBuilder) extends StrideAuthAlgebra {
+class TestStrideAuth @Inject() (
+  staff:               StaffAuth,
+  dataRetrievalAction: DataRetrievalAction,
+  dataRequiredAction:  DataRequiredAction,
+  actionBuilder:       DefaultActionBuilder
+) extends StrideAuthAlgebra {
 
   override def authorisedFromStride(action: (StaffAuth, Request[AnyContent]) => Future[Result])(using
     ec: ExecutionContext
   ): Action[AnyContent] = actionBuilder.async { request =>
     action(staff, request)
   }
+
+  override def authorisedFromStrideWithData(action: (StaffAuth, DataRequest[AnyContent]) => Future[Result])(using
+    ec: ExecutionContext
+  ): Action[AnyContent] =
+    authorisedFromStride { (staffAuth, request) =>
+      val idRequest = identifierRequest(user = staffAuth, request = request)
+
+      for {
+        optionalDataRequest <- dataRetrievalAction.retrieve(idRequest)
+        refinedRequest      <- dataRequiredAction.requireData(optionalDataRequest)
+        result              <- refinedRequest match {
+                    case Left(result)       => Future.successful(result)
+                    case Right(dataRequest) => action(staffAuth, dataRequest)
+                  }
+      } yield result
+    }
 
 }

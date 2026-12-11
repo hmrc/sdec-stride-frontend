@@ -19,23 +19,25 @@ package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n.{I18nSupport, MessagesApi}
+import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
-import uk.gov.hmrc.sdecstridefrontend.forms.ThreadTypeFormProvider
-import uk.gov.hmrc.sdecstridefrontend.forms.ThreadTypeOptions
 import uk.gov.hmrc.sdecstridefrontend.forms.models.ThreadType
-import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
+import uk.gov.hmrc.sdecstridefrontend.forms.{ThreadTypeFormProvider, ThreadTypeOptions}
+import uk.gov.hmrc.sdecstridefrontend.pages.ThreadTypePage
+import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
+import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.ThreadTypeView
 
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class ThreadTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  threadTypeFormProvider:   ThreadTypeFormProvider,
-  mcc:                      MessagesControllerComponents,
-  threadTypeView:           ThreadTypeView
+  strideAuth:             StrideAuthAlgebra,
+  threadTypeFormProvider: ThreadTypeFormProvider,
+  mcc:                    MessagesControllerComponents,
+  sessionRepository:      SessionRepositoryAlgebra,
+  threadTypeView:         ThreadTypeView
 )(using ExecutionContext)
     extends FrontendController(mcc)
     with I18nSupport
@@ -44,39 +46,36 @@ class ThreadTypeController @Inject() (
   private val threadTypeForm: Form[ThreadType] = threadTypeFormProvider()
 
   def onPageLoad: Action[AnyContent] =
-    Action: request =>
-      given Request[AnyContent] = request
+    strideAuth.authorisedFromStrideWithData { (_, dataRequest) =>
+      given Request[AnyContent] = dataRequest
 
-      Ok(threadTypeView(threadTypeForm))
+      val preparedForm: Form[ThreadType] = dataRequest.userAnswers
+        .get(ThreadTypePage)
+        .fold(threadTypeForm)(threadTypeOptions => threadTypeForm.fill(ThreadType(threadTypeOptions)))
+
+      Future.successful(Ok(threadTypeView(preparedForm)))
+    }
 
   def onSubmit: Action[AnyContent] =
-    logger.info(s"Handling Thread Type Submission")
-    Action.async: request =>
-      given Request[AnyContent] = request
+    strideAuth.authorisedFromStrideWithData { (_, dataRequest) =>
+      given Request[AnyContent] = dataRequest
+      logger.info("Handling Thread Type Submission")
 
       threadTypeForm
         .bindFromRequest()
         .fold(
-          formWithErrors =>
-            Future.successful(
-              BadRequest(threadTypeView(formWithErrors))
-            ),
-          threadType => {
-            val redirect = threadType.options match {
-              case ThreadTypeOptions.Request =>
-                Redirect(routes.ThreadDetailsController.onPageLoad())
-
-              case ThreadTypeOptions.Send =>
-                Redirect(routes.ThreadTypeController.onPageLoad())
-
-              case ThreadTypeOptions.SendAndRequest =>
-                Redirect(routes.ThreadTypeController.onPageLoad())
+          formWithErrors => Future.successful(BadRequest(threadTypeView(formWithErrors))),
+          threadType =>
+            for {
+              updatedAnswers <-
+                Future.fromTry(dataRequest.userAnswers.set(page = ThreadTypePage, value = threadType.options))
+              _ <- sessionRepository.set(updatedAnswers)
+            } yield threadType.options match {
+              case ThreadTypeOptions.Request        => Redirect(routes.ThreadDetailsController.onPageLoad())
+              case ThreadTypeOptions.Send           => Redirect(routes.ThreadTypeController.onPageLoad())
+              case ThreadTypeOptions.SendAndRequest => Redirect(routes.ThreadTypeController.onPageLoad())
             }
-
-            Future.successful(
-              redirect.addingToSession(CreateThreadSession.threadTypeEntries(threadType.options)*)
-            )
-          }
         )
+    }
 
 }

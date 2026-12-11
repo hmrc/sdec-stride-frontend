@@ -47,11 +47,6 @@ class InsufficientRolesViewSpec extends AnyWordSpec with Matchers with GuiceOneA
       h1Elements.text() shouldBe "Insufficient Role"
       // h1Elements.text() shouldBe pageTitle
     }
-
-    "show the insufficient roles" in {
-      val mainPage = page.getElementById("main-content")
-      mainPage.getElementsByTag("h1").text() mustBe "Insufficient Role"
-    }
   }
 
 }

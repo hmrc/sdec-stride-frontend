@@ -15,6 +15,7 @@
  */
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.auth
+
 import jakarta.inject.Inject
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
@@ -30,7 +31,7 @@ class AuthController @Inject() (
   config:                   PageConfig,
   sessionRepository:        SessionRepositoryAlgebra,
   identify:                 StrideAuthAlgebra
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 

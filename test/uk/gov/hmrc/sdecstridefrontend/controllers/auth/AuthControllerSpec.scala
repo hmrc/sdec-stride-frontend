@@ -27,12 +27,10 @@ import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.*
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdecstridefrontend.forms.*
-import uk.gov.hmrc.sdecstridefrontend.infrastructure.TestStrideAuth
+import uk.gov.hmrc.sdecstridefrontend.infrastructure.{TestSessionRepository, TestStrideAuth}
 import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
 import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
-
-import scala.concurrent.{Future, Promise}
 
 class AuthControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite with ScalaFutures {
   implicit override val patienceConfig: PatienceConfig =
@@ -70,19 +68,4 @@ class AuthControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSu
     }
   }
 
-}
-
-private class TestSessionRepository extends SessionRepositoryAlgebra {
-  val clearCalled: Promise[Unit] = Promise[Unit]()
-
-  override def clear(id: String): scala.concurrent.Future[Boolean] = {
-    clearCalled.trySuccess(())
-    Future.successful(true)
-  }
-
-  override def get(id: String): Future[Option[UserAnswers]] = ???
-
-  override def keepAlive(id: String): scala.concurrent.Future[Boolean] = ???
-
-  override def set(answers: UserAnswers): Future[Boolean] = ???
 }
