@@ -16,9 +16,9 @@
 
 package uk.gov.hmrc.sdecstridefrontend.models.thread
 
-enum ThreadReadByCustomerType(val timelineTitleKey: String) extends ThreadResponseType {
+enum CustomerStatusUpdateType(val timelineTitleKey: String) extends ThreadResponseType {
   case ThreadReadByCustomer
-      extends ThreadReadByCustomerType(
-        "label.thread_read_by_customer"
+      extends CustomerStatusUpdateType(
+        "label.request_read"
       )
 }

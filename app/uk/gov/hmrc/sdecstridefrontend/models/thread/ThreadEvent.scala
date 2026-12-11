@@ -48,9 +48,9 @@ object ThreadEvent {
     attachments:  Option[List[String]]
   ) extends ThreadEvent
 
-  final case class ThreadReadByCustomer(
+  final case class CustomerStatusUpdate(
     timestamp:    LocalDateTime,
-    responseType: ThreadReadByCustomerType
+    responseType: CustomerStatusUpdateType
   ) extends ThreadEvent
 
 }
