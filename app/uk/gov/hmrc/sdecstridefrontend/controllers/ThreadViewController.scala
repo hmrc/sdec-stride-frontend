@@ -21,6 +21,7 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerStatusUpdateType.ThreadReadByCustomer
 import uk.gov.hmrc.sdecstridefrontend.models.thread.{CustomerReplyOptions, CustomerResponseType, HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
@@ -59,9 +60,13 @@ class ThreadViewController @Inject() (
             )
           )
 
-        // Request read TODO fix once 1611 merged
+        // Request read by customer
         case "KL897865432212" =>
           List(
+            ThreadEvent.CustomerStatusUpdate(
+              timestamp = LocalDateTime.now(),
+              responseType = ThreadReadByCustomer
+            ),
             ThreadEvent.HmrcResponse(
               timestamp = LocalDateTime.now(),
               responseType = HmrcResponseType.Request,
@@ -193,7 +198,7 @@ class ThreadViewController @Inject() (
       case "KL897865432211" =>
         Some(HmrcResponseType.Request.timelineTitleKey) // File(s) requested (Creation - no history)
       case "KL897865432212" =>
-        Some(HmrcResponseType.Request.timelineTitleKey) // Request read -TODO change when 1611 merged
+        None // Request read by customer
       case "KL897865432213" =>
         Some(HmrcResponseType.Request.timelineTitleKey) // File(s) requested (Response/additional files req)
       case "KL897865432214" =>
