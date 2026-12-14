@@ -21,13 +21,13 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerStatusUpdateType.ThreadReadByCustomer
-import uk.gov.hmrc.sdecstridefrontend.models.thread.{CustomerReplyOptions, CustomerResponseType, HmrcResponseType, ThreadEvent}
+import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
+import uk.gov.hmrc.sdecstridefrontend.utils.ThreadHistoryProvider.*
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
 
-import java.time.{LocalDate, LocalDateTime}
+import java.time.LocalDate
 import scala.concurrent.{ExecutionContext, Future}
 
 class ThreadViewController @Inject() (
@@ -45,132 +45,18 @@ class ThreadViewController @Inject() (
   private def getThreadHistory(threadRef: String): Future[List[ThreadEvent]] =
     Future.successful(
       threadRef match {
-        // File(s) requested (Creation - no history)
         case "KL897865432211" =>
-          List(
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Request,
-              message = Some(
-                "Please provide proof of your current address"
-              ),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = Some(List("Proof of address"))
-            )
-          )
-
-        // Request read by customer
+          FilesRequestedNoHistory
         case "KL897865432212" =>
-          List(
-            ThreadEvent.CustomerStatusUpdate(
-              timestamp = LocalDateTime.now(),
-              responseType = ThreadReadByCustomer
-            ),
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Request,
-              message = Some(
-                "Please provide proof of your current address"
-              ),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = Some(List("Proof of address"))
-            )
-          )
-
-        // File(s) requested (Response/additional files req)
+          RequestReadByCustomer
         case "KL897865432213" =>
-          List(
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Request,
-              message = Some(
-                "Please provide proof of your current address"
-              ),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = Some(List("Proof of address"))
-            ),
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Request,
-              message = Some(
-                "Please provide proof of your current address"
-              ),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = Some(List("Proof of address"))
-            )
-          )
-
-        // Message sent and reply requested
+          FilesReqestedWithHistory
         case "KL897865432214" =>
-          List(
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.SendAndRequestMessage,
-              message = Some("Please respond with a message"),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = None
-            ),
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Request,
-              message = Some(
-                "Please provide proof of your current address"
-              ),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = Some(List("Proof of address"))
-            )
-          )
-
-        // Update sent
+          MessageSentReplyRequested
         case "KL897865432215" =>
-          List(
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Update,
-              message = Some("Hi, we are currently processing your response"),
-              attachments = None,
-              dueDate = None,
-              requestedItems = None
-            ),
-            ThreadEvent.CustomerResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = CustomerResponseType.ReplyReceived,
-              replyOption = CustomerReplyOptions.Partial,
-              message = Some("Here are the files I can provide"),
-              attachments = Some(List("P45.pdf"))
-            ),
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Request,
-              message = Some(
-                "Please provide proof of your current address"
-              ),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = Some(List("Proof of address"))
-            )
-          )
-
+          UpdateSent
         case _ =>
-          List(
-            ThreadEvent.HmrcResponse(
-              timestamp = LocalDateTime.now(),
-              responseType = HmrcResponseType.Request,
-              message = Some(
-                "Please provide proof of your current address"
-              ),
-              attachments = None,
-              dueDate = Some(dueDate),
-              requestedItems = Some(List("Proof of address"))
-            )
-          )
-
+          FilesRequestedNoHistory
       }
     )
 
@@ -206,7 +92,7 @@ class ThreadViewController @Inject() (
       case "KL897865432215" =>
         Some(HmrcResponseType.Update.timelineTitleKey) // Update sent
       case _ =>
-        Some(HmrcResponseType.Update.timelineTitleKey)
+        None
     }
 
   private def isLocked: Option[String] = None

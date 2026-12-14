@@ -28,7 +28,8 @@ object CodeCoverageSettings {
     ".*Formatters",
     ".*Query",
     ".*Implicits",
-    ".*UserAnswers"
+    ".*UserAnswers",
+    ".*ThreadHistoryProvider"
   )
 
   val settings: Seq[Setting[_]] = Seq(
