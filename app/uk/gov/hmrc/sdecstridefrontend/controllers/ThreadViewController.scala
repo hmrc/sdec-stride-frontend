@@ -39,7 +39,6 @@ class ThreadViewController @Inject() (
     with Logging {
 
   private def recipientName(threadRef: String): String = "CustomerFirstname CustomerLastname"
-
   private val dueDate = LocalDate.now().plusDays(14)
 
   private def getThreadHistory(threadRef: String): Future[List[ThreadEvent]] =
