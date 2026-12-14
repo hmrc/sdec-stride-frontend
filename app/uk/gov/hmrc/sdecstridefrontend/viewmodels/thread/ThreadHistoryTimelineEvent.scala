@@ -84,7 +84,7 @@ object ThreadHistoryTimelineEvent {
   }
 
   private def customerUpdateStatus(event: ThreadEvent.CustomerStatusUpdate, customerName: String)(using
-                                                                                                  messages: Messages
+    messages: Messages
   ): Event =
     Event(
       title = buildTitle(event.responseType.timelineTitleKey, messages("label.by_customer", customerName)),
