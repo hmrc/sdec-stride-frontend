@@ -176,6 +176,7 @@ label.this_removes_customernames_access_to_the_whole_thread = This removes {0}â€
 label.related_reference_colon = Related reference:
 
 label.the_following_must_be_provided_by_ = The following must be provided by {0}
+label.response_required_by = Response required by
 
 label.response_deadline_changed = Response deadline changed
 label.status_colon = Status:

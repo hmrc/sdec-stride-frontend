@@ -20,8 +20,8 @@ import play.api.i18n.Messages
 import play.twirl.api.HtmlFormat
 import uk.gov.hmrc.govukfrontend.views.html.components.GovukSummaryList
 import uk.gov.hmrc.hmrcfrontend.views.viewmodels.timeline.Event
-import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent
-import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.toDateAndTimeFormat
+import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
+import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.{toDateAndTimeFormat, toDateFormat}
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.SummaryListViewModel
 
 object ThreadHistoryTimelineEvent {
@@ -49,9 +49,18 @@ object ThreadHistoryTimelineEvent {
     heading + govukSummaryList(list).body
 
   private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event = {
-    val panel = event.requestedItems
-      .filter(_.nonEmpty)
-      .fold("")(items => ThreadEventPanel.requestedItems(event.dueDate, items))
+    val panel =
+      event.requestedItems
+        .filter(_.nonEmpty)
+        .map(items => ThreadEventPanel.requestedItems(event.dueDate, items))
+        .getOrElse {
+          if event.responseType == HmrcResponseType.SendAndRequestMessage then
+            ThreadEventPanel.labelledValue(
+              "label.response_required_by",
+              event.dueDate.get.toDateFormat
+            )
+          else ""
+        }
     val attachments = event.attachments.filter(_.nonEmpty).fold("")(buildAttachments)
     Event(
       title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
