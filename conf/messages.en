@@ -131,6 +131,7 @@ label.add_an_update_in_the_thread_ = Add an update to the thread - the recipient
 label.you_must_include_a_message_and_the_recipient_ = You must include a message and the recipient must respond with their own message.
 label.resolve_thread = Resolve thread
 label.mark_the_thread_as_resolved_and_tell_them_no_further_action_ = Mark the thread as resolved and tell them no further action is required.
+label.the_request_is_now_complete_and_no_further_action_is_required_ = The request is now complete and no further action is required from you at this time.
 
 label.send_an_update = Send an update
 label.the_recipient_will_get_an_email_telling_them_they_have_a_new_message_ = The recipient will get an email telling them they have a new message from HMRC but they need to log in to read it.
