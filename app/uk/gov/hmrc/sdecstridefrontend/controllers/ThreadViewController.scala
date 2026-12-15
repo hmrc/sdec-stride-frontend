@@ -55,6 +55,8 @@ class ThreadViewController @Inject() (
           MessageSentReplyRequested
         case "KL897865432215" =>
           UpdateSent
+        case "KL897865432216" =>
+          Resolved
         case _ =>
           FilesRequestedNoHistory
       }
