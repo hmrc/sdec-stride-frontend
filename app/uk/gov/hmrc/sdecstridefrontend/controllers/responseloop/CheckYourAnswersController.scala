@@ -23,6 +23,7 @@ import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
 import uk.gov.hmrc.sdecstridefrontend.forms.ResponseTypeOptions
+import uk.gov.hmrc.sdecstridefrontend.models.thread.HmrcResponseType
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers.ResponseLoopSummary
@@ -85,8 +86,13 @@ class CheckYourAnswersController @Inject() (
       Future.successful(page.getOrElse(Redirect(appRoutes.WorkspaceController.onPageLoad)))
     }
 
-  def onSubmit(): Action[AnyContent] =
-    strideAuth.authorisedFromStride { (_, _) =>
-      Future.successful(Redirect(appRoutes.DevelopmentInProgressController.onPageLoad()))
+  def onSubmit(threadRef: String): Action[AnyContent] =
+    strideAuth.authorisedFromStride { (_, request) =>
+      val responseType = CreateThreadSession.responseType(request.session).get.toString
+      val updatedLabel = HmrcResponseType.parseTypeOption(responseType).get.timelineTitleKey
+      Future.successful(
+        Redirect(appRoutes.ThreadViewController.onPageLoad(threadRef))
+          .flashing("updatedMessage" -> updatedLabel)
+      )
     }
 }

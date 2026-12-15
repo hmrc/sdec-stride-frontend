@@ -54,7 +54,7 @@
         )
       )
 
-      @formHelper(action = routes.CheckYourAnswersController.onSubmit()) {
+      @formHelper(action = routes.CheckYourAnswersController.onSubmit(threadRef)) {
         @govukButton(
           ButtonViewModel(Text(messages("label.confirm_and_send")))
         )
