@@ -23,6 +23,7 @@ import org.scalatest.matchers.must.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.i18n.{Messages, MessagesApi}
+import play.api.mvc.Flash
 import play.api.test.FakeRequest
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes
 import uk.gov.hmrc.sdecstridefrontend.fixtures.ThreadFixtures
@@ -59,22 +60,23 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
     )
 
   private def render(
-    events:        List[ThreadEvent],
-    justResponded: Option[String] = None,
-    isLocked:      Option[String] = None,
-    sidebar:       ThreadSidebarDetails = defaultSidebar
+    events:             List[ThreadEvent],
+    isLocked:           Option[String] = None,
+    sidebar:            ThreadSidebarDetails = defaultSidebar,
+    justRespondedFlash: Flash = Flash(Map.empty)
   ): Document =
     val (latestUpdate, threadHistory) = ThreadFixtures.splitLatest(events)
+    val isResolved: Boolean = latestUpdate.exists(event => event.responseType == HmrcResponseType.Resolve)
     Jsoup.parse(
       view(
         threadRef,
         recipientName,
         ThreadHistoryTimeline(latestUpdate.toList, recipientName),
         ThreadHistoryTimeline(threadHistory, recipientName),
-        justResponded,
         isLocked,
+        isResolved,
         sidebar
-      )(using request, messages).body
+      )(using request, messages, justRespondedFlash).body
     )
 
   "ThreadView" should {
@@ -102,7 +104,7 @@ class ThreadViewSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite 
       lazy val page = render(
         ThreadFixtures.threadHistoryMultiple,
         isLocked = Some(ThreadFixtures.lockedMessage),
-        justResponded = Some(ThreadFixtures.respondedMessage)
+        justRespondedFlash = Flash(Map("updatedMessage" -> ThreadFixtures.respondedMessage))
       )
 
       "show the just responded panel" in {

@@ -123,13 +123,13 @@ class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with Guic
 
     "redirect to Development In Progress" in {
 
-      val result = controller.onSubmit()(FakeRequest("POST", path))
+      val result = controller.onSubmit(threadRef)(FakeRequest("POST", path).withSession(validSession*))
 
       status(result) mustBe Status.SEE_OTHER
 
       redirectLocation(result) mustBe Some(
-        appRoutes.DevelopmentInProgressController
-          .onPageLoad()
+        appRoutes.ThreadViewController
+          .onPageLoad(threadRef)
           .url
       )
     }
