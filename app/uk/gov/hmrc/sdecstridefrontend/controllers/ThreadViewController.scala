@@ -81,7 +81,7 @@ class ThreadViewController @Inject() (
       case Nil            => (None, Nil)
     }
 
-  private def isLocked: Option[String] = None
+  private def isLockedWithReason: Option[String] = None
 
   def onPageLoad(threadRef: String): Action[AnyContent] =
     strideAuth.authorisedFromStride { (_, request) =>
@@ -90,13 +90,15 @@ class ThreadViewController @Inject() (
       for {
         history <- getThreadHistory(threadRef)
         (latestUpdate, threadHistory) = splitLatest(history)
+        isResolved: Boolean = latestUpdate.exists(event => event.responseType == HmrcResponseType.Resolve)
       } yield Ok(
         threadView(
           threadRef,
           recipientName(threadRef),
           ThreadHistoryTimeline(latestUpdate.toList, recipientName(threadRef)),
           ThreadHistoryTimeline(threadHistory, recipientName(threadRef)),
-          isLocked,
+          isLockedWithReason,
+          isResolved,
           sidebar(threadRef)
         )
       )

@@ -33,7 +33,7 @@
   threadSidebar: ThreadSidebar
 )
 
-@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, isLocked: Option[String], sidebar: ThreadSidebarDetails)(implicit request: Request[_], messages: Messages, flash: Flash)
+@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, isLocked: Option[String], isResolved: Boolean, sidebar: ThreadSidebarDetails)(implicit request: Request[_], messages: Messages, flash: Flash)
 
 @layout(pageTitle = titleNoForm(messages("label.your_thread_timeline")), showBackLink = false) {
   <div class="govuk-grid-row">
@@ -82,11 +82,13 @@
           <p class="govuk-body" id="reply-unavailable">@messages("label.reply_action_currently_unavailable")</p>
         }
         case None => {
-          @govukButton(
-            ButtonViewModel("label.reply")
-              .withId("reply-button")
-              .asLink(uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.ResponseTypeController.onPageLoad(threadRef).toString)
-          )
+          @if(!isResolved) {
+            @govukButton(
+              ButtonViewModel("label.reply")
+                .withId("reply-button")
+                .asLink(uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.ResponseTypeController.onPageLoad(threadRef).toString)
+            )
+          }
         }
     }
 
