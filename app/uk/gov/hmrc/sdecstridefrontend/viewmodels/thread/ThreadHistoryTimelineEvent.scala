@@ -55,7 +55,7 @@ object ThreadHistoryTimelineEvent {
         .filter(_.nonEmpty)
         .map(items => ThreadEventPanel.requestedItems(event.dueDate, items))
         .getOrElse {
-          if event.responseType == HmrcResponseType.SendAndRequestMessage then
+          if event.responseType == HmrcResponseType.SendAndRequestAMessage then
             ThreadEventPanel.labelledValue(
               "label.response_required_by",
               event.dueDate.get.toDateFormat

@@ -87,7 +87,7 @@ object ThreadHistoryProvider {
     List(
       ThreadEvent.HmrcResponse(
         timestamp = LocalDateTime.now(),
-        responseType = HmrcResponseType.SendAndRequestMessage,
+        responseType = HmrcResponseType.SendAndRequestAMessage,
         message = Some(
           "Please respond with a message."
         ),
