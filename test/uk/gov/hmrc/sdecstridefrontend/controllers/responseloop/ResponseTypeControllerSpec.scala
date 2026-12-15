@@ -83,7 +83,7 @@ class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOne
       "SendAndRequest"         -> devInProgress,
       "Update"                 -> responseRoutes.SendUpdateController.onPageLoad(threadRef).url,
       "SendAndRequestAMessage" -> sendAndRequestMessage,
-      "Resolve"                -> devInProgress
+      "Resolve"                -> appRoutes.ThreadViewController.onPageLoad("KL897865432216").url
     ).foreach { (option, expectedRedirect) =>
       s"redirect to the correct page when $option is selected" in {
         val result =

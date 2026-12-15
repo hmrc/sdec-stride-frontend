@@ -98,7 +98,7 @@ class CheckYourAnswersViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
 
     "post to the submit route" in {
       page.select("#main-content form").attr("action") mustBe
-        routes.CheckYourAnswersController.onSubmit().url
+        routes.CheckYourAnswersController.onSubmit(threadRef).url
     }
 
     "display a Confirm and send button" in {

@@ -52,6 +52,9 @@ class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with Guic
   private def getRequest(entries: Seq[(String, String)]) =
     FakeRequest("GET", "/create-thread/check-your-answers").withSession(entries*)
 
+  private def postRequest(entries: Seq[(String, String)]) =
+    FakeRequest("POST", "/create-thread/check-your-answers").withSession(entries*)
+
   private def summaryKeys(html: String): Seq[String] =
     Jsoup.parse(html).select(".govuk-summary-list__key").eachText().asScala.toSeq
 
@@ -119,8 +122,7 @@ class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with Guic
 
   "POST /create-thread/check-your-answers" must {
     "redirect to the Thread View page with example threadRef until the countdown page and backend exists" in {
-      val result = controller.onSubmit(FakeRequest("POST", "/create-thread/check-your-answers"))
-
+      val result = controller.onSubmit(postRequest(ThreadFixtures.sessionEntries()))
       status(result) mustBe Status.SEE_OTHER
       redirectLocation(result) mustBe Some(appRoutes.ThreadViewController.onPageLoad("KL897865432211").url)
     }
