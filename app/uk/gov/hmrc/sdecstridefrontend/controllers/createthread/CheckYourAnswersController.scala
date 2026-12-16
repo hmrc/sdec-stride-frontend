@@ -21,8 +21,8 @@ import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
-import uk.gov.hmrc.sdecstridefrontend.pages.{RecipientDetailsPage, ThreadDetailsPage, ThreadTypePage}
 import uk.gov.hmrc.sdecstridefrontend.models.thread.HmrcResponseType
+import uk.gov.hmrc.sdecstridefrontend.pages.{RecipientDetailsPage, ThreadDetailsPage, ThreadTypePage}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers.{RecipientDetailsSummary, ThreadDetailsSummary}
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.SummaryListViewModel
@@ -61,8 +61,8 @@ class CheckYourAnswersController @Inject() (
     }
 
   def onSubmit: Action[AnyContent] =
-    strideAuth.authorisedFromStride { (_, request) =>
-      val threadType   = CreateThreadSession.threadType(request.session).get.toString
+    strideAuth.authorisedFromStrideWithData { (_, request) =>
+      val threadType   = request.userAnswers.get(ThreadTypePage).get.toString
       val updatedLabel = HmrcResponseType.parseTypeOption(threadType).get.timelineTitleKey
       Future.successful(
         Redirect(appRoutes.ThreadViewController.onPageLoad("KL897865432211"))
