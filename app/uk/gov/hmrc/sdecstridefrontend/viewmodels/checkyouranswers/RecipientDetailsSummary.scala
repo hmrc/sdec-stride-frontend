@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import uk.gov.hmrc.sdecstridefrontend.forms.RecipientDetails
+import uk.gov.hmrc.sdecstridefrontend.utils.NinoFormats.toNinoFormat
 
 object RecipientDetailsSummary {
 
@@ -27,7 +28,7 @@ object RecipientDetailsSummary {
       SummaryRow("label.their_name", s"${recipient.firstName} ${recipient.lastName}"),
       SummaryRow("label.email_address", recipient.email),
       SummaryRow("label.mobile_number", recipient.phoneNumber),
-      SummaryRow("label.national_insurance_number", recipient.nationalInsuranceNumber),
+      SummaryRow("label.national_insurance_number", recipient.nationalInsuranceNumber.toNinoFormat),
       SummaryRow("label.related_case", relatedCaseAnswer(recipient))
     ) ++ caseReferenceRow(recipient)
 

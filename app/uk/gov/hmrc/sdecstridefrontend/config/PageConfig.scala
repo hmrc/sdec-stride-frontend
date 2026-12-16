@@ -16,13 +16,12 @@
 
 package uk.gov.hmrc.sdecstridefrontend.config
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.Configuration
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
-import javax.inject.{Inject, Singleton}
-
 @Singleton
-case class PageConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig):
+case class PageConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig) {
 
   val timeoutSeconds: Option[Int] = config.getOptional[Int]("session.timeoutSeconds")
 
@@ -33,3 +32,5 @@ case class PageConfig @Inject() (config: Configuration, servicesConfig: Services
   private val exitSurveyBaseUrl: String = servicesConfig.baseUrl(serviceName = "feedback-frontend")
 
   val exitSurveyUrl: String = s"$exitSurveyBaseUrl/feedback/sdec-stride-frontend"
+
+}

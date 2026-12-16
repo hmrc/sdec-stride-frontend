@@ -27,7 +27,7 @@ trait CharacterCountFluency {
 
   object CharacterCountViewModel extends ErrorMessageAwareness {
 
-    def apply(field: Field, label: Label, maxLength: Int)(implicit
+    def apply(field: Field, label: Label, maxLength: Int)(using
       messages: Messages
     ): CharacterCount =
       CharacterCount(
@@ -41,8 +41,8 @@ trait CharacterCountFluency {
   }
 
   extension (characterCount: CharacterCount) {
-
     def withHint(hint: Hint): CharacterCount =
       characterCount.copy(hint = Some(hint))
   }
+
 }

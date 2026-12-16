@@ -22,6 +22,7 @@ import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ResponseTypeOptio
 import java.time.LocalDate
 import scala.util.Try
 
+@deprecated("Use SessionRepository")
 object CreateThreadSession {
 
   private val FirstName               = "firstName"

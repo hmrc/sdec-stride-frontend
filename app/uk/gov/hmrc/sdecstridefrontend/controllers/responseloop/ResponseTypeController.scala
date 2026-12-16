@@ -19,7 +19,7 @@ package uk.gov.hmrc.sdecstridefrontend.controllers.responseloop
 import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n.{I18nSupport, MessagesApi}
+import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes as responseRoutes
@@ -34,7 +34,6 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class ResponseTypeController @Inject() (
-  override val messagesApi: MessagesApi,
   responseTypeFormProvider: ResponseTypeFormProvider,
   mcc:                      MessagesControllerComponents,
   strideAuth:               StrideAuthAlgebra,
