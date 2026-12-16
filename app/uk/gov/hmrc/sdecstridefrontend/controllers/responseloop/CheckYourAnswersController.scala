@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.responseloop
 
+import jakarta.inject.{Inject, Singleton}
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
@@ -28,7 +29,6 @@ import uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers.ResponseLoopSu
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.SummaryListViewModel
 import uk.gov.hmrc.sdecstridefrontend.views.html.responseloop.CheckYourAnswersView
 
-import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton

@@ -53,12 +53,11 @@ class CheckYourAnswersViewSpec extends AnyWordSpec with Matchers with GuiceOneAp
   private lazy val summaryLists: Elements = page.select("#main-content dl.govuk-summary-list")
 
   "CheckYourAnswersView" should {
-
     "have the Check your answers page title" in {
       page.title() mustBe pageTitle
     }
 
-    "have a single H1 heading" in {
+    "have a unique H1 heading" in {
       val h1 = page.getElementsByTag("h1")
       h1.size() mustBe 1
       h1.text() mustBe pageTitle

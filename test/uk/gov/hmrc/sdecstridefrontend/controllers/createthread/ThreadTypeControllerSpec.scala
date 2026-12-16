@@ -16,103 +16,82 @@
 
 package uk.gov.hmrc.sdecstridefrontend.controllers.createthread
 
+import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.Application
 import play.api.http.Status
+import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import uk.gov.hmrc.sdecstridefrontend.fixtures.ThreadFixtures
+import uk.gov.hmrc.sdecstridefrontend.forms.{StaffAuth, ThreadTypeOptions}
+import uk.gov.hmrc.sdecstridefrontend.infrastructure.{TestSessionRepository, TestStrideAuth}
+import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
+import uk.gov.hmrc.sdecstridefrontend.pages.ThreadTypePage
+import uk.gov.hmrc.sdecstridefrontend.repositories.SessionRepositoryAlgebra
+import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 
-class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
+class ThreadTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite with ScalaFutures {
 
-  override def fakeApplication(): Application =
-    new GuiceApplicationBuilder()
-      .build()
+  val sessionRepository: TestSessionRepository = new TestSessionRepository(Some(ThreadFixtures.userAnswers))
 
-  private val controller = app.injector.instanceOf[ThreadTypeController]
+  val application: Application = new GuiceApplicationBuilder()
+    .overrides(
+      bind[SessionRepositoryAlgebra].toInstance(sessionRepository),
+      bind[StrideAuthAlgebra].to[TestStrideAuth],
+      bind[StaffAuth].toInstance(TestStaff.standardStaff)
+    )
+    .build()
+
+  val controller: ThreadTypeController = application.injector.instanceOf[ThreadTypeController]
 
   "onPageLoad" should {
-
-    "return 200" in {
-      val result =
-        controller.onPageLoad(
-          FakeRequest("GET", "/create-thread/thread-type")
-        )
+    "return the thread type page" in {
+      val result = controller.onPageLoad(FakeRequest("GET", "/create-thread/thread-type"))
 
       status(result) mustBe Status.OK
-    }
-
-    "return HTML" in {
-      val result =
-        controller.onPageLoad(
-          FakeRequest("GET", "/create-thread/thread-type")
-        )
-
       contentType(result) mustBe Some("text/html")
       charset(result) mustBe Some("utf-8")
     }
   }
 
   "onSubmit" should {
+    "save the answer and redirect to the thread details when Request is selected" in {
+      val request =
+        FakeRequest("POST", "/create-thread/thread-type").withFormUrlEncodedBody("threadType" -> "Request")
 
-    "return BAD_REQUEST when no thread type is selected" in {
-      val result =
-        controller.onSubmit(
-          FakeRequest("POST", "/create-thread/thread-type")
-        )
+      val result = controller.onSubmit(request)
+
+      status(result) mustBe Status.SEE_OTHER
+      redirectLocation(result) mustBe Some(routes.ThreadDetailsController.onPageLoad().url)
+
+      whenReady(sessionRepository.setCalled.future) { userAnswers =>
+        userAnswers.get(ThreadTypePage) mustBe Some(ThreadTypeOptions.Request)
+      }
+    }
+
+    Seq("Send", "SendAndRequest").foreach { threadType =>
+      s"redirect back to the thread type selection when $threadType is selected" in {
+        val request =
+          FakeRequest("POST", "/create-thread/thread-type").withFormUrlEncodedBody("threadType" -> threadType)
+
+        val result = controller.onSubmit(request)
+
+        status(result) mustBe Status.SEE_OTHER
+        redirectLocation(result) mustBe Some(routes.ThreadTypeController.onPageLoad().url)
+      }
+    }
+
+    "return 400 when no thread type is selected" in {
+      val request = FakeRequest("POST", "/create-thread/thread-type").withFormUrlEncodedBody()
+      val result  = controller.onSubmit(request)
 
       status(result) mustBe Status.BAD_REQUEST
     }
-
-    "redirect to ThreadDetails when Request is selected" in {
-      val result =
-        controller.onSubmit(
-          FakeRequest("POST", "/create-thread/thread-type")
-            .withFormUrlEncodedBody(
-              "threadType" -> "Request"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ThreadDetailsController.onPageLoad().url
-      )
-    }
-
-    "redirect back to ThreadType when Send is selected" in {
-      val result =
-        controller.onSubmit(
-          FakeRequest("POST", "/create-thread/thread-type")
-            .withFormUrlEncodedBody(
-              "threadType" -> "Send"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ThreadTypeController.onPageLoad().url
-      )
-    }
-
-    "redirect back to ThreadType when SendAndRequest is selected" in {
-      val result =
-        controller.onSubmit(
-          FakeRequest("POST", "/create-thread/thread-type")
-            .withFormUrlEncodedBody(
-              "threadType" -> "SendAndRequest"
-            )
-        )
-
-      status(result) mustBe Status.SEE_OTHER
-
-      redirectLocation(result) mustBe Some(
-        routes.ThreadTypeController.onPageLoad().url
-      )
-    }
   }
+
 }

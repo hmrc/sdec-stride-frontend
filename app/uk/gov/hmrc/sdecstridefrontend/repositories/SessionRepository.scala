@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.sdecstridefrontend.repositories
 
-import jakarta.inject.Inject
+import jakarta.inject.{Inject, Singleton}
 import org.mongodb.scala.bson.conversions.Bson
 import org.mongodb.scala.model.*
 import play.api.libs.json.Format
@@ -31,6 +31,7 @@ import java.time.{Clock, Instant}
 import java.util.concurrent.TimeUnit
 import scala.concurrent.{ExecutionContext, Future}
 
+@Singleton
 class SessionRepository @Inject() (
   mongoComponent: MongoComponent,
   appConfig:      AppConfig,
@@ -74,7 +75,6 @@ class SessionRepository @Inject() (
     }
 
   def set(answers: UserAnswers): Future[Boolean] = {
-
     val updatedAnswers = answers copy (lastUpdated = Instant.now(clock))
 
     collection
@@ -92,4 +92,5 @@ class SessionRepository @Inject() (
       .deleteOne(byId(id))
       .toFuture()
       .map(_ => true)
+
 }

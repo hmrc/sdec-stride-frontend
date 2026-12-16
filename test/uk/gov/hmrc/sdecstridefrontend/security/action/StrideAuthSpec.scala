@@ -29,8 +29,9 @@ import play.mvc.Http.Status
 import uk.gov.hmrc.auth.core.retrieve.{Credentials, Name}
 import uk.gov.hmrc.auth.core.{AuthConnector, Enrolments}
 import uk.gov.hmrc.sdecstridefrontend.config.LoginConfig
+import uk.gov.hmrc.sdecstridefrontend.controllers.actions.{DataRequiredActionImpl, DataRetrievalActionImpl}
 import uk.gov.hmrc.sdecstridefrontend.forms.StaffAuth
-import uk.gov.hmrc.sdecstridefrontend.infrastructure.{ApplicationConfigBuilder, TestAuthConnector}
+import uk.gov.hmrc.sdecstridefrontend.infrastructure.{ApplicationConfigBuilder, TestAuthConnector, TestSessionRepository}
 import uk.gov.hmrc.sdecstridefrontend.models.TestStaff
 import uk.gov.hmrc.sdecstridefrontend.security.service.EnrolmentServiceAlgebra
 
@@ -114,6 +115,8 @@ class StrideAuthSpec extends AnyFunSuite with Matchers with ScalaFutures with Ap
       authConnector = authConnector,
       env = application.injector.instanceOf[Environment],
       config = application.injector.instanceOf[LoginConfig],
+      dataRetrievalAction = DataRetrievalActionImpl(TestSessionRepository()),
+      dataRequiredAction = DataRequiredActionImpl(),
       actionBuilder = actionBuilder,
       enrolmentService = enrolmentService
     )

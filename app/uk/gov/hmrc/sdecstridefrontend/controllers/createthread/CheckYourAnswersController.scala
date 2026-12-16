@@ -21,8 +21,8 @@ import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
+import uk.gov.hmrc.sdecstridefrontend.pages.{RecipientDetailsPage, ThreadDetailsPage, ThreadTypePage}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
-import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers.{RecipientDetailsSummary, ThreadDetailsSummary}
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.govuk.all.SummaryListViewModel
 import uk.gov.hmrc.sdecstridefrontend.views.html.createthread.CheckYourAnswersView
@@ -38,24 +38,26 @@ class CheckYourAnswersController @Inject() (
     extends FrontendController(mcc)
     with I18nSupport {
 
-  def onPageLoad: Action[AnyContent] = strideAuth.authorisedFromStride { (_, request) =>
-    given Request[AnyContent] = request
+  def onPageLoad: Action[AnyContent] =
+    strideAuth.authorisedFromStrideWithData { (_, dataRequest) =>
+      given Request[AnyContent] = dataRequest
 
-    val page: Option[Result] =
-      for {
-        recipientDetails <- CreateThreadSession.recipient(request.session)
-        threadType       <- CreateThreadSession.threadType(request.session)
-        threadDetails    <- CreateThreadSession.threadDetails(request.session)
-      } yield Ok(
-        checkYourAnswersView(
-          SummaryListViewModel(RecipientDetailsSummary.rows(recipientDetails)),
-          SummaryListViewModel(ThreadDetailsSummary.rows(threadType, threadDetails))
+      val userAnswers = dataRequest.userAnswers
+
+      val page: Option[Result] =
+        for {
+          recipientDetails <- userAnswers.get(RecipientDetailsPage)
+          threadType       <- userAnswers.get(ThreadTypePage)
+          threadDetails    <- userAnswers.get(ThreadDetailsPage)
+        } yield Ok(
+          checkYourAnswersView(
+            SummaryListViewModel(RecipientDetailsSummary.rows(recipientDetails)),
+            SummaryListViewModel(ThreadDetailsSummary.rows(threadType, threadDetails))
+          )
         )
-      )
 
-    // TODO: replace with a journey recovery page once it exists
-    Future.successful(page.getOrElse(Redirect(appRoutes.WorkspaceController.onPageLoad)))
-  }
+      Future.successful(page.getOrElse(Redirect(appRoutes.JourneyRecoveryController.onPageLoad())))
+    }
 
   def onSubmit: Action[AnyContent] = strideAuth.authorisedFromStride { (_, _) =>
     Future.successful(Redirect(appRoutes.ThreadViewController.onPageLoad("KL897865432211")))

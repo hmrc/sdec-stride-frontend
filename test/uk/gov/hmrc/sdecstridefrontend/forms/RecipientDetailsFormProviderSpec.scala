@@ -337,7 +337,7 @@ class RecipientDetailsFormProviderSpec
         "lastName"                -> "Doe",
         "email"                   -> "jane.doe@example.com",
         "phoneNumber"             -> "07000000000",
-        "nationalInsuranceNumber" -> "AA123456A",
+        "nationalInsuranceNumber" -> "AA 12 34 56 A",
         "hasRelatedCase"          -> "true",
         "caseReferenceNumber"     -> "CS1234567TF890"
       )

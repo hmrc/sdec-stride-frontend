@@ -1,18 +1,17 @@
 # microservice specific routes
 
 ->          /hmrc-frontend                                      hmrcfrontend.Routes
-GET         /assets/*file                                       controllers.Assets.versioned(path = "/public", file: Asset)
-->          /hmrc-frontend                                      hmrcfrontend.Routes
-GET         /assets/*file                                       controllers.Assets.versioned(path = "/public", file: Asset)
+
 GET         /insufficient-roles                                 uk.gov.hmrc.sdecstridefrontend.controllers.InsufficientRolesController.get
+
+GET         /                                                   uk.gov.hmrc.sdecstridefrontend.controllers.WorkspaceController.onPageLoad
+GET         /development-in-progress                            uk.gov.hmrc.sdecstridefrontend.controllers.DevelopmentInProgressController.onPageLoad()
+
+GET         /there-is-a-problem                                 uk.gov.hmrc.sdecstridefrontend.controllers.JourneyRecoveryController.onPageLoad(continueUrl: Option[RedirectUrl] ?= None)
 
 GET         /account/sign-out-survey                            uk.gov.hmrc.sdecstridefrontend.controllers.auth.AuthController.signOut()
 GET         /account/sign-out                                   uk.gov.hmrc.sdecstridefrontend.controllers.auth.AuthController.signOutNoSurvey()
 GET         /account/signed-out                                 uk.gov.hmrc.sdecstridefrontend.controllers.auth.SignedOutController.onPageLoad()
-
-GET         /                                                   uk.gov.hmrc.sdecstridefrontend.controllers.WorkspaceController.onPageLoad
-GET         /development-in-progress                            uk.gov.hmrc.sdecstridefrontend.controllers.DevelopmentInProgressController.onPageLoad()
-GET         /insufficient-roles                                 uk.gov.hmrc.sdecstridefrontend.controllers.InsufficientRolesController.get
 
 GET         /create-thread/recipient-details                    uk.gov.hmrc.sdecstridefrontend.controllers.createthread.RecipientDetailsController.onPageLoad()
 POST        /create-thread/recipient-details                    uk.gov.hmrc.sdecstridefrontend.controllers.createthread.RecipientDetailsController.onSubmit()
@@ -32,3 +31,5 @@ GET         /threads/:threadRef/send-update                     uk.gov.hmrc.sdec
 POST        /threads/:threadRef/send-update                     uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.SendUpdateController.onSubmit(threadRef: String)
 GET         /threads/:threadRef/check-your-answers              uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.CheckYourAnswersController.onPageLoad(threadRef: String)
 POST        /threads/check-your-answers                         uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.CheckYourAnswersController.onSubmit()
+
+GET         /assets/*file                                       controllers.Assets.versioned(path = "/public", file: Asset)

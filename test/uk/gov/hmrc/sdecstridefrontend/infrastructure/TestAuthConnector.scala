@@ -25,7 +25,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 final class TestAuthConnector(result: Future[Any]) extends AuthConnector {
 
-  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(implicit
+  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[A] =
