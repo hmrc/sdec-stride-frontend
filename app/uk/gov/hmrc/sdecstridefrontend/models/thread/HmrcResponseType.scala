@@ -41,10 +41,6 @@ enum HmrcResponseType(val timelineTitleKey: String) extends ThreadResponseType {
       extends HmrcResponseType(
         "label.thread_resolved"
       )
-  case DeadLineChanged
-      extends HmrcResponseType(
-        "label.response_deadline_changed"
-      )
 
 }
 
