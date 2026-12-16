@@ -35,10 +35,8 @@ final case class UserAnswers(
   def set[A](page: Settable[A], value: A)(using Writes[A]): Try[UserAnswers] = {
 
     val updatedData = data.setObject(page.path, Json.toJson(value)) match {
-      case JsSuccess(jsValue, _) =>
-        Success(jsValue)
-      case JsError(errors) =>
-        Failure(JsResultException(errors))
+      case JsSuccess(jsValue, _) => Success(jsValue)
+      case JsError(errors)       => Failure(JsResultException(errors))
     }
 
     updatedData.flatMap { d =>
@@ -48,12 +46,9 @@ final case class UserAnswers(
   }
 
   def remove[A](page: Settable[A]): Try[UserAnswers] = {
-
     val updatedData = data.removeObject(page.path) match {
-      case JsSuccess(jsValue, _) =>
-        Success(jsValue)
-      case JsError(_) =>
-        Success(data)
+      case JsSuccess(jsValue, _) => Success(jsValue)
+      case JsError(_)            => Success(data)
     }
 
     updatedData.flatMap { d =>

@@ -16,11 +16,13 @@
 
 package uk.gov.hmrc.sdecstridefrontend.fixtures
 
-import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails, ThreadTypeOptions}
-import uk.gov.hmrc.sdecstridefrontend.models.thread.{CustomerReplyOptions, CustomerResponseType, HmrcResponseType, SystemResponseType, ThreadEvent}
+import play.api.libs.json.Json
+import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ThreadDetails, ThreadTypeOptions, UserAnswers}
+import uk.gov.hmrc.sdecstridefrontend.models.thread.*
+import uk.gov.hmrc.sdecstridefrontend.pages.{RecipientDetailsPage, ThreadDetailsPage, ThreadTypePage}
 import uk.gov.hmrc.sdecstridefrontend.session.CreateThreadSession
 
-import java.time.{LocalDate, LocalDateTime}
+import java.time.{Instant, LocalDate, LocalDateTime}
 
 object ThreadFixtures {
 
@@ -41,6 +43,28 @@ object ThreadFixtures {
       caseReferenceNumber = Some("CS1234567TF890")
     )
 
+  def recipientWithCaseReference(reference: String): RecipientDetails =
+    recipientWithCase.copy(caseReferenceNumber = Some(reference))
+
+  def recipientDetailsFormData(recipient: RecipientDetails = recipientWithCase): Seq[(String, String)] =
+    Seq(
+      "firstName"               -> recipient.firstName,
+      "lastName"                -> recipient.lastName,
+      "email"                   -> recipient.email,
+      "phoneNumber"             -> recipient.phoneNumber,
+      "nationalInsuranceNumber" -> recipient.nationalInsuranceNumber,
+      "hasRelatedCase"          -> recipient.hasRelatedCase.toString
+    ) ++ recipient.caseReferenceNumber.map("caseReferenceNumber" -> _)
+
+  val userAnswers: UserAnswers = UserAnswers(
+    id = "test-id",
+    data = Json.obj("some-key" -> "some value"),
+    lastUpdated = Instant.ofEpochSecond(1)
+  )
+
+  val userAnswersWithRecipient: UserAnswers =
+    userAnswers.set(RecipientDetailsPage, recipientWithCase).get
+
   val threadType: ThreadTypeOptions = ThreadTypeOptions.Request
 
   val threadDetails: ThreadDetails =
@@ -49,6 +73,22 @@ object ThreadFixtures {
       responseDate = LocalDate.of(2029, 12, 28)
     )
 
+  def threadDetailsFormData(details: ThreadDetails = threadDetails): Seq[(String, String)] =
+    Seq(
+      "message"            -> details.message,
+      "responseDate.day"   -> details.responseDate.getDayOfMonth.toString,
+      "responseDate.month" -> details.responseDate.getMonthValue.toString,
+      "responseDate.year"  -> details.responseDate.getYear.toString
+    )
+
+  def userAnswersWithAllPages(recipient: RecipientDetails = recipientWithCase): UserAnswers =
+    (for {
+      withRecipient     <- userAnswers.set(RecipientDetailsPage, recipient)
+      withThreadType    <- withRecipient.set(ThreadTypePage, threadType)
+      withThreadDetails <- withThreadType.set(ThreadDetailsPage, threadDetails)
+    } yield withThreadDetails).get
+
+  @deprecated
   def sessionEntries(recipient: RecipientDetails = recipientWithCase): Seq[(String, String)] =
     CreateThreadSession.recipientEntries(recipient) ++
       CreateThreadSession.threadTypeEntries(threadType) ++

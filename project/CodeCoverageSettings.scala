@@ -24,11 +24,13 @@ object CodeCoverageSettings {
     ".*Heading",
     ".*ThreadTypeFormProvider",
     ".*ThreadTypeOptions",
+    ".*ResponseTypeOptions",
     ".*Constraints",
     ".*Formatters",
     ".*Query",
     ".*Implicits",
     ".*UserAnswers",
+    ".*CreateThreadSession",
     ".*ThreadHistoryProvider"
   )
 

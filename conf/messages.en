@@ -17,6 +17,9 @@ label.there_is_a_problem = There is a problem
 label.insufficient_roles = Insufficient Role
 label.you_do_not_have_access = You do not have a role defined for access to this service
 
+label.sorry_there_is_a_problem_with_the_service = Sorry, there is a problem with the service
+label.start_again = Start again
+
 workspace.title = Workspace
 workspace.heading = Workspace
 workspace.button.createThread = Create New Thread
@@ -44,6 +47,8 @@ label.message = Message
 label.use_this_page_to_make_any_changes_before_sending_your_request = Use this page to make any changes before sending your request
 label.what_you_want_to_do = What you want to do
 label.requested_items = Requested item(s)
+
+label.start_again = Start again
 
 label.first_name = First name
 label.last_name = Last name

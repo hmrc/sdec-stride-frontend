@@ -29,4 +29,5 @@ trait SessionRepositoryAlgebra {
   def set(answers: UserAnswers): Future[Boolean]
 
   def clear(id: String): Future[Boolean]
+
 }
