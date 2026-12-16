@@ -188,3 +188,13 @@ label.response_required_by = Response required by
 label.response_deadline_changed = Response deadline changed
 label.status_colon = Status:
 label.overdue = Overdue
+
+label.do_you_want_to_add_a_message = Do you want to add a message?
+label.you_can_add_your_own_personal_message_ = You can add your own personal message to the recipient
+label.the_system_will_send_an_automatic_message_ = The system will send an automatic message which says 'The request is now complete and no further action is required from you at this time.'
+label.use_this_space_to_add_a_message_about_the_thread_closure_ = Use this space to add a message about the thread closure and confirm no further action is required by the recipient.
+label.select_whether_to_add_a_message = Select whether to use the system message or include a personalised message
+
+label.include_your_own_message = Include your own message
+label.system_message = System message
+label.resolve_thread_system_message = The request is now complete and no further action is required from you at this time.

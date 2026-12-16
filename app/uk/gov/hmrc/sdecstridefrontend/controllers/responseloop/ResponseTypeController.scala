@@ -92,8 +92,8 @@ class ResponseTypeController @Inject() (
                     .addingToSession(CreateThreadSession.responseTypeEntries(responseType.options)*)
 
                 case ResponseTypeOptions.Resolve =>
-                  Redirect(routes.ThreadViewController.onPageLoad("KL897865432216"))
-                    .flashing("updatedMessage" -> "Thread resolved")
+                  Redirect(responseRoutes.ResolveThreadController.onPageLoad(threadRef))
+                    .addingToSession(CreateThreadSession.responseTypeEntries(responseType.options)*)
               }
             )
         )
