@@ -37,6 +37,8 @@ object CreateThreadSession {
   private val ThreadResponseDate      = "threadResponseDate"
   private val SelectedResponseType    = "responseType"
   private val UpdateMessage           = "updateMessage"
+  private val ResolveAddMessage       = "resolveAddMessage"
+  private val ResolveMessage          = "resolveMessage"
 
   def recipientEntries(recipient: RecipientDetails): Seq[(String, String)] =
     Seq(
@@ -100,4 +102,25 @@ object CreateThreadSession {
 
   def updateMessage(session: Session): Option[String] =
     session.get(UpdateMessage)
+
+  def resolveThreadEntries(
+    addMessage: Boolean,
+    message:    Option[String]
+  ): Seq[(String, String)] =
+    Seq(
+      ResolveAddMessage -> addMessage.toString,
+      ResolveMessage    -> (if addMessage then message.getOrElse("") else "")
+    )
+
+  def resolveThread(session: Session): Option[(Boolean, Option[String])] =
+    session
+      .get(ResolveAddMessage)
+      .flatMap(_.toBooleanOption)
+      .map { addMessage =>
+        val message =
+          if addMessage then session.get(ResolveMessage).filter(_.nonEmpty)
+          else None
+
+        (addMessage, message)
+      }
 }

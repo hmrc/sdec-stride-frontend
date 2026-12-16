@@ -78,6 +78,24 @@ class CheckYourAnswersController @Inject() (
                   )
                 }
 
+            case ResponseTypeOptions.Resolve =>
+              CreateThreadSession
+                .resolveThread(request.session)
+                .map { case (addMessage, message) =>
+                  Ok(
+                    view(
+                      SummaryListViewModel(
+                        ResponseLoopSummary.resolveRows(
+                          addMessage,
+                          message
+                        )
+                      ),
+                      threadRef,
+                      ResponseTypeOptions.Resolve
+                    )
+                  )
+                }
+
             case _ =>
               None
           }
