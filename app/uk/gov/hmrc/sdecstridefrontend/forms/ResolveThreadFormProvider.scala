@@ -50,7 +50,7 @@ class ResolveThreadFormProvider @Inject() extends Mappings {
     Form(
       mapping(
         "addMessage" -> boolean("label.select_whether_to_add_a_message"),
-        "message"    -> optional(text())
+        "message"    -> optional(text("label.enter_a_message"))
       )(ResolveThread.apply)(form => Some((form.addMessage, form.message))).verifying(validMessage)
     )
 }
