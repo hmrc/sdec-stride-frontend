@@ -136,7 +136,7 @@ object ThreadHistoryProvider {
       )
     )
 
-  val Resolved: List[ThreadEvent] =
+  val ResolvedDefaultMessage: List[ThreadEvent] =
     List(
       ThreadEvent.HmrcResponse(
         timestamp = LocalDateTime.now(),
@@ -164,4 +164,34 @@ object ThreadHistoryProvider {
         requestedItems = Some(List("Proof of address"))
       )
     )
+
+  val ResolvedCustomMessage: List[ThreadEvent] =
+    List(
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.now(),
+        responseType = HmrcResponseType.Resolve,
+        message = Some("Thank you for your response, the request is complete and nothing further is needed from you."),
+        attachments = None,
+        dueDate = None,
+        requestedItems = None
+      ),
+      ThreadEvent.CustomerResponse(
+        timestamp = LocalDateTime.now(),
+        responseType = CustomerResponseType.ReplyReceived,
+        replyOption = CustomerReplyOptions.Partial,
+        message = Some("Here are the files I can provide"),
+        attachments = Some(List("P45.pdf"))
+      ),
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.now(),
+        responseType = HmrcResponseType.Request,
+        message = Some(
+          "Please provide proof of your current address"
+        ),
+        attachments = None,
+        dueDate = Some(dueDate),
+        requestedItems = Some(List("Proof of address"))
+      )
+    )
+
 }
