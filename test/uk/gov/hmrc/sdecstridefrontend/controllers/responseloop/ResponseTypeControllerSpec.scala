@@ -79,7 +79,7 @@ class ResponseTypeControllerSpec extends AnyWordSpec with Matchers with GuiceOne
     // TODO: point each option at its real page as those pages are built
     Seq(
       "Send"                   -> devInProgress,
-      "Request"                -> devInProgress,
+      "Request"                -> appRoutes.ThreadViewController.onPageLoad("KL897865432213").url,
       "SendAndRequest"         -> devInProgress,
       "Update"                 -> responseRoutes.SendUpdateController.onPageLoad(threadRef).url,
       "SendAndRequestAMessage" -> sendAndRequestMessage,

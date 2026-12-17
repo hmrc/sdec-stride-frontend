@@ -62,12 +62,12 @@ class CheckYourAnswersController @Inject() (
 
   def onSubmit: Action[AnyContent] =
     strideAuth.authorisedFromStrideWithData { (_, request) =>
-      val threadType   = request.userAnswers.get(ThreadTypePage).get.toString
-      val updatedLabel = HmrcResponseType.parseTypeOption(threadType).get.timelineTitleKey
-      Future.successful(
-        Redirect(appRoutes.ThreadViewController.onPageLoad("KL897865432211"))
-          .flashing("updatedMessage" -> updatedLabel)
-      )
+      val result = for {
+        threadType   <- request.userAnswers.get(ThreadTypePage)
+        responseType <- HmrcResponseType.parseTypeOption(threadType.toString)
+      } yield Redirect(appRoutes.ThreadViewController.onPageLoad("KL897865432211"))
+        .flashing("updatedMessage" -> responseType.timelineTitleKey)
+      Future.successful(result.getOrElse(Redirect(appRoutes.JourneyRecoveryController.onPageLoad())))
     }
 
 }
