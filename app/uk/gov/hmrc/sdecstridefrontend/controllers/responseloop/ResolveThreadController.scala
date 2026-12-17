@@ -81,11 +81,7 @@ class ResolveThreadController @Inject() (
                 )
               )
             ),
-          resolveThread => {
-
-            if resolveThread.addMessage then resolveThread.message.getOrElse("")
-            else ""
-
+          resolveThread =>
             Future.successful(
               Redirect(routes.CheckYourAnswersController.onPageLoad(threadRef))
                 .addingToSession(
@@ -95,7 +91,6 @@ class ResolveThreadController @Inject() (
                   )*
                 )
             )
-          }
         )
     }
 }
