@@ -184,6 +184,9 @@ label.related_reference_colon = Related reference:
 
 label.the_following_must_be_provided_by_ = The following must be provided by {0}
 label.response_required_by = Response required by
+label.response_now_required_by = Response now required by
+label.previous_deadline_colon = Previous deadline:
+label.the_deadline_to_respond_to_this_request_has_been_changed_from_ = The deadline to respond to this request has been changed from {0} to {1}. {2} has been sent confirmation of the new deadline.
 
 label.response_deadline_changed = Response deadline changed
 label.status_colon = Status:

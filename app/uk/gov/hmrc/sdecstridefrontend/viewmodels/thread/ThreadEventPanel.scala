@@ -45,4 +45,14 @@ object ThreadEventPanel {
     val answer = HtmlFormat.escape(value).body
     apply(s"""<p class="govuk-body">$label <strong>$answer</strong></p>""")
 
+  def deadlineChangedPanel(labelKey: String, value: String, labelKey2: String, value2: String)(using
+    messages: Messages
+  ): String =
+    val label   = HtmlFormat.escape(messages(labelKey)).body
+    val answer  = HtmlFormat.escape(value).body
+    val label2  = HtmlFormat.escape(messages(labelKey2)).body
+    val answer2 = HtmlFormat.escape(value2).body
+    apply(s"""<p class="govuk-body">$label <strong>$answer</strong></p>
+         |<p class="govuk-body">$label2 $answer2</p>""".stripMargin)
+
 }

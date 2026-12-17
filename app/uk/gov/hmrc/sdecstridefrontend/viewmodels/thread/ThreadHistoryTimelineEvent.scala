@@ -34,6 +34,7 @@ object ThreadHistoryTimelineEvent {
       case e: ThreadEvent.SystemResponse       => systemResponse(e)
       case e: ThreadEvent.CustomerResponse     => customerResponse(e, recipientName)
       case e: ThreadEvent.CustomerStatusUpdate => customerUpdateStatus(e, recipientName)
+      case e: ThreadEvent.DeadlineChange       => responseDeadlineChanged(e, recipientName)
     }
 
   private def preservingLineBreaks(text: String)(using messages: Messages): String =
@@ -48,6 +49,23 @@ object ThreadHistoryTimelineEvent {
     val heading = s"""<h3 class="govuk-heading-s">${HtmlFormat.escape(messages("label.attachments")).body}</h3>"""
     val list    = SummaryListViewModel(ThreadEventAttachmentsSummary.rows(attachments))
     heading + govukSummaryList(list).body
+
+  private def buildDeadlineChangedContent(event: ThreadEvent.DeadlineChange, recipientName: String)(using
+    messages: Messages
+  ): String =
+    val defaultMessage = HtmlFormat
+      .escape(
+        messages(
+          "label.the_deadline_to_respond_to_this_request_has_been_changed_from_",
+          event.prevDeadline.toDateFormat,
+          event.dueDate.toDateFormat,
+          recipientName
+        )
+      )
+      .body
+    val reason =
+      s"""<p class="govuk-body"><strong>Reason: </strong>${HtmlFormat.escape(event.reasonOption).body}</p>"""
+    s"""<p class="govuk-body">$defaultMessage</p>""" + reason + event.additionalMessage.fold("")(preservingLineBreaks)
 
   private def hmrcResponse(event: ThreadEvent.HmrcResponse)(using messages: Messages): Event = {
     val panel =
@@ -101,5 +119,23 @@ object ThreadHistoryTimelineEvent {
       content = "",
       datetime = Some(event.timestamp.toString)
     )
+
+  private def responseDeadlineChanged(event: ThreadEvent.DeadlineChange, recipientName: String)(using
+    messages: Messages
+  ): Event = {
+    val panel = ThreadEventPanel.deadlineChangedPanel(
+      "label.response_now_required_by",
+      event.dueDate.toDateFormat,
+      "label.previous_deadline_colon",
+      event.prevDeadline.toDateFormat
+    )
+    val content = buildDeadlineChangedContent(event, recipientName)
+    Event(
+      title = buildTitle(event.responseType.timelineTitleKey, "label.by_hmrc"),
+      time = event.timestamp.toDateAndTimeFormat,
+      content = panel + content,
+      datetime = Some(event.timestamp.toString)
+    )
+  }
 
 }
