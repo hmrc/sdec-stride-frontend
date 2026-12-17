@@ -70,10 +70,12 @@ class ResponseTypeController @Inject() (
             ),
           responseType =>
             // TODO: replace each redirect with the real next page for that option once it exists
+            // Currently skipping to Thread View page to allow testing of updated Banner
             Future.successful(
               responseType.options match {
                 case ResponseTypeOptions.Request =>
-                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
+                  Redirect(routes.ThreadViewController.onPageLoad("KL897865432213"))
+                    .flashing("updatedMessage" -> "File(s) requested")
 
                 case ResponseTypeOptions.Send =>
                   Redirect(routes.DevelopmentInProgressController.onPageLoad())
@@ -89,7 +91,6 @@ class ResponseTypeController @Inject() (
                   Redirect(responseRoutes.SendAndRequestMessageController.onPageLoad(threadRef))
                     .addingToSession(CreateThreadSession.responseTypeEntries(responseType.options)*)
 
-                // TODO - for testing Thread View green top label - change for ResolveThread page
                 case ResponseTypeOptions.Resolve =>
                   Redirect(routes.ThreadViewController.onPageLoad("KL897865432216"))
                     .flashing("updatedMessage" -> "Thread resolved")
