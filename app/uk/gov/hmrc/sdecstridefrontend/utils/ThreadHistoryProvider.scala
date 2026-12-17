@@ -147,14 +147,14 @@ object ThreadHistoryProvider {
         requestedItems = None
       ),
       ThreadEvent.CustomerResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(1),
         responseType = CustomerResponseType.ReplyReceived,
         replyOption = CustomerReplyOptions.Partial,
         message = Some("Here are the files I can provide"),
         attachments = Some(List("P45.pdf"))
       ),
       ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(2),
         responseType = HmrcResponseType.Request,
         message = Some(
           "Please provide proof of your current address"
@@ -176,14 +176,14 @@ object ThreadHistoryProvider {
         requestedItems = None
       ),
       ThreadEvent.CustomerResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(1),
         responseType = CustomerResponseType.ReplyReceived,
         replyOption = CustomerReplyOptions.Partial,
         message = Some("Here are the files I can provide"),
         attachments = Some(List("P45.pdf"))
       ),
       ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(2),
         responseType = HmrcResponseType.Request,
         message = Some(
           "Please provide proof of your current address"
