@@ -57,6 +57,8 @@ object ThreadEvent {
     responseType: DeadlineChangedType,
     dueDate:      LocalDate,
     prevDeadline: LocalDate,
+    // TODO - the options in this DeadlineChangeReasonOptions need to match up to the formOptions used in the change deadline form page!!!!
+    //  leave a note on the SDEC-1652 ticket saying so!!!
 //    reasonOption:      DeadlineChangeReasonOptions,
     reasonOption:      String,
     additionalMessage: Option[String]
