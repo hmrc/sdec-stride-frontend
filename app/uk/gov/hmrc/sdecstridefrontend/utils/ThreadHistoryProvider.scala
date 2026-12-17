@@ -87,7 +87,7 @@ object ThreadHistoryProvider {
     List(
       ThreadEvent.HmrcResponse(
         timestamp = LocalDateTime.now(),
-        responseType = HmrcResponseType.SendAndRequestMessage,
+        responseType = HmrcResponseType.SendAndRequestAMessage,
         message = Some(
           "Please respond with a message."
         ),
@@ -113,6 +113,64 @@ object ThreadHistoryProvider {
         timestamp = LocalDateTime.now(),
         responseType = HmrcResponseType.Update,
         message = Some("Hi, we are currently processing your response"),
+        attachments = None,
+        dueDate = None,
+        requestedItems = None
+      ),
+      ThreadEvent.CustomerResponse(
+        timestamp = LocalDateTime.now().minusDays(1),
+        responseType = CustomerResponseType.ReplyReceived,
+        replyOption = CustomerReplyOptions.Partial,
+        message = Some("Here are the files I can provide"),
+        attachments = Some(List("P45.pdf"))
+      ),
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.now().minusDays(2),
+        responseType = HmrcResponseType.Request,
+        message = Some(
+          "Please provide proof of your current address"
+        ),
+        attachments = None,
+        dueDate = Some(dueDate),
+        requestedItems = Some(List("Proof of address"))
+      )
+    )
+
+  val ResolvedDefaultMessage: List[ThreadEvent] =
+    List(
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.now(),
+        responseType = HmrcResponseType.Resolve,
+        message = Some("The request is now complete and no further action is required from you at this time."),
+        attachments = None,
+        dueDate = None,
+        requestedItems = None
+      ),
+      ThreadEvent.CustomerResponse(
+        timestamp = LocalDateTime.now().minusDays(1),
+        responseType = CustomerResponseType.ReplyReceived,
+        replyOption = CustomerReplyOptions.Partial,
+        message = Some("Here are the files I can provide"),
+        attachments = Some(List("P45.pdf"))
+      ),
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.now().minusDays(2),
+        responseType = HmrcResponseType.Request,
+        message = Some(
+          "Please provide proof of your current address"
+        ),
+        attachments = None,
+        dueDate = Some(dueDate),
+        requestedItems = Some(List("Proof of address"))
+      )
+    )
+
+  val ResolvedCustomMessage: List[ThreadEvent] =
+    List(
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.now(),
+        responseType = HmrcResponseType.Resolve,
+        message = Some("Thank you for your response, the request is complete and nothing further is needed from you."),
         attachments = None,
         dueDate = None,
         requestedItems = None

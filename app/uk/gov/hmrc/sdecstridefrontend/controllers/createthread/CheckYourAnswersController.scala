@@ -21,6 +21,7 @@ import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import uk.gov.hmrc.sdecstridefrontend.controllers.routes as appRoutes
+import uk.gov.hmrc.sdecstridefrontend.models.thread.HmrcResponseType
 import uk.gov.hmrc.sdecstridefrontend.pages.{RecipientDetailsPage, ThreadDetailsPage, ThreadTypePage}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.checkyouranswers.{RecipientDetailsSummary, ThreadDetailsSummary}
@@ -59,8 +60,14 @@ class CheckYourAnswersController @Inject() (
       Future.successful(page.getOrElse(Redirect(appRoutes.JourneyRecoveryController.onPageLoad())))
     }
 
-  def onSubmit: Action[AnyContent] = strideAuth.authorisedFromStride { (_, _) =>
-    Future.successful(Redirect(appRoutes.ThreadViewController.onPageLoad("KL897865432211")))
-  }
+  def onSubmit: Action[AnyContent] =
+    strideAuth.authorisedFromStrideWithData { (_, request) =>
+      val result = for {
+        threadType   <- request.userAnswers.get(ThreadTypePage)
+        responseType <- HmrcResponseType.parseTypeOption(threadType.toString)
+      } yield Redirect(appRoutes.ThreadViewController.onPageLoad("KL897865432211"))
+        .flashing("updatedMessage" -> responseType.timelineTitleKey)
+      Future.successful(result.getOrElse(Redirect(appRoutes.JourneyRecoveryController.onPageLoad())))
+    }
 
 }

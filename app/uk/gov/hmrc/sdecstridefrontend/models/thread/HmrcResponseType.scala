@@ -33,7 +33,7 @@ enum HmrcResponseType(val timelineTitleKey: String) extends ThreadResponseType {
       extends HmrcResponseType(
         "label.update_sent"
       )
-  case SendAndRequestMessage
+  case SendAndRequestAMessage
       extends HmrcResponseType(
         "label.message_sent_and_reply_requested"
       )
@@ -45,5 +45,11 @@ enum HmrcResponseType(val timelineTitleKey: String) extends ThreadResponseType {
       extends HmrcResponseType(
         "label.response_deadline_changed"
       )
+
+}
+
+object HmrcResponseType {
+  def parseTypeOption(value: String): Option[HmrcResponseType] =
+    HmrcResponseType.values.find(_.toString.equalsIgnoreCase(value))
 
 }

@@ -55,6 +55,10 @@ class ThreadViewController @Inject() (
           MessageSentReplyRequested
         case "KL897865432215" =>
           UpdateSent
+        case "KL897865432216" =>
+          ResolvedDefaultMessage
+        case "KL897865432217" =>
+          ResolvedCustomMessage
         case _ =>
           FilesRequestedNoHistory
       }
@@ -79,23 +83,7 @@ class ThreadViewController @Inject() (
       case Nil            => (None, Nil)
     }
 
-  private def justResponded(threadRef: String): Option[String] =
-    threadRef match {
-      case "KL897865432211" =>
-        Some(HmrcResponseType.Request.timelineTitleKey) // File(s) requested (Creation - no history)
-      case "KL897865432212" =>
-        None // Request read by customer
-      case "KL897865432213" =>
-        Some(HmrcResponseType.Request.timelineTitleKey) // File(s) requested (Response/additional files req)
-      case "KL897865432214" =>
-        Some(HmrcResponseType.SendAndRequestMessage.timelineTitleKey) // Message sent and reply requested
-      case "KL897865432215" =>
-        Some(HmrcResponseType.Update.timelineTitleKey) // Update sent
-      case _ =>
-        None
-    }
-
-  private def isLocked: Option[String] = None
+  private def isLockedWithReason: Option[String] = None
 
   def onPageLoad(threadRef: String): Action[AnyContent] =
     strideAuth.authorisedFromStride { (_, request) =>
@@ -104,14 +92,15 @@ class ThreadViewController @Inject() (
       for {
         history <- getThreadHistory(threadRef)
         (latestUpdate, threadHistory) = splitLatest(history)
+        isResolved: Boolean = latestUpdate.exists(event => event.responseType == HmrcResponseType.Resolve)
       } yield Ok(
         threadView(
           threadRef,
           recipientName(threadRef),
           ThreadHistoryTimeline(latestUpdate.toList, recipientName(threadRef)),
           ThreadHistoryTimeline(threadHistory, recipientName(threadRef)),
-          justResponded(threadRef),
-          isLocked,
+          isLockedWithReason,
+          isResolved,
           sidebar(threadRef)
         )
       )

@@ -33,13 +33,13 @@
   threadSidebar: ThreadSidebar
 )
 
-@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, justResponded: Option[String], isLocked: Option[String], sidebar: ThreadSidebarDetails)(implicit request: Request[_], messages: Messages)
+@(threadRef: String, recipientName: String, latestUpdate: Timeline, threadHistory: Timeline, isLocked: Option[String], isResolved: Boolean, sidebar: ThreadSidebarDetails)(implicit request: Request[_], messages: Messages, flash: Flash)
 
 @layout(pageTitle = titleNoForm(messages("label.your_thread_timeline")), showBackLink = false) {
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      @justResponded.map { label =>
+      @flash.get("updatedMessage").map { label =>
         <div id="just-responded-panel">
           @govukPanel(Panel(
             title = Text(messages(label)),
@@ -78,14 +78,18 @@
       </div>
 
     @isLocked match {
-        case Some(_) => {
-          <p class="govuk-body" id="reply-unavailable">@messages("label.reply_action_currently_unavailable")</p>
-        }
-        case None => {
+      case Some(_) => {
+        <p class="govuk-body" id="reply-unavailable">@messages("label.reply_action_currently_unavailable")</p>
+      }
+      case None => {
+        @if(!isResolved) {
           @govukButton(
-            ButtonViewModel("label.reply").withId("reply-button")
+            ButtonViewModel("label.reply")
+              .withId("reply-button")
+              .asLink(uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.ResponseTypeController.onPageLoad(threadRef).toString)
           )
         }
+      }
     }
 
     @if(threadHistory.events.nonEmpty) {
