@@ -33,11 +33,11 @@ object ThreadHistoryProvider {
         timestamp = LocalDateTime.now(),
         responseType = HmrcResponseType.Request,
         message = Some(
-          "Please provide proof of your current address"
+          "Please provide the following:\n P60 for the current tax year, along with your birth certificate and driving licence."
         ),
         attachments = None,
         dueDate = Some(dueDate),
-        requestedItems = Some(List("Proof of address"))
+        requestedItems = Some(List("P60", "Birth certificate", "Driving licence"))
       )
     )
 
@@ -48,7 +48,7 @@ object ThreadHistoryProvider {
         responseType = ThreadReadByCustomer
       ),
       ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(1),
         responseType = HmrcResponseType.Request,
         message = Some(
           "Please provide proof of your current address"
@@ -72,7 +72,7 @@ object ThreadHistoryProvider {
         requestedItems = Some(List("P45"))
       ),
       ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(1),
         responseType = HmrcResponseType.Request,
         message = Some(
           "Please provide proof of your current address"
@@ -96,7 +96,7 @@ object ThreadHistoryProvider {
         requestedItems = None
       ),
       ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(1),
         responseType = HmrcResponseType.Request,
         message = Some(
           "Please provide proof of your current address"
@@ -118,14 +118,14 @@ object ThreadHistoryProvider {
         requestedItems = None
       ),
       ThreadEvent.CustomerResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(1),
         responseType = CustomerResponseType.ReplyReceived,
         replyOption = CustomerReplyOptions.Partial,
         message = Some("Here are the files I can provide"),
         attachments = Some(List("P45.pdf"))
       ),
       ThreadEvent.HmrcResponse(
-        timestamp = LocalDateTime.now(),
+        timestamp = LocalDateTime.now().minusDays(2),
         responseType = HmrcResponseType.Request,
         message = Some(
           "Please provide proof of your current address"
