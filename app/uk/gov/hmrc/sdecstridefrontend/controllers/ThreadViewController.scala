@@ -21,13 +21,13 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerStatusUpdateType.ThreadReadByCustomer
 import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
+import uk.gov.hmrc.sdecstridefrontend.utils.ThreadHistoryProvider.*
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
 
-import java.time.{LocalDate, LocalDateTime}
+import java.time.LocalDate
 import scala.concurrent.{ExecutionContext, Future}
 
 class ThreadViewController @Inject() (
@@ -39,27 +39,25 @@ class ThreadViewController @Inject() (
     with I18nSupport
     with Logging {
 
-  private def recipientName(threadRef: String) = "CustomerFirstname CustomerLastname"
-  private val dueDate                          = LocalDate.now().plusDays(14)
+  private def recipientName(threadRef: String): String = "CustomerFirstname CustomerLastname"
+  private val dueDate = LocalDate.now().plusDays(14)
 
-  private def getThreadHistory: Future[List[ThreadEvent]] =
+  private def getThreadHistory(threadRef: String): Future[List[ThreadEvent]] =
     Future.successful(
-      List(
-        ThreadEvent.HmrcResponse(
-          timestamp = LocalDateTime.now(),
-          responseType = HmrcResponseType.Request,
-          message = Some(
-            "Please provide the following:\n P60 for the current tax year, along with your birth certificate and driving licence."
-          ),
-          attachments = None,
-          dueDate = Some(dueDate),
-          requestedItems = Some(List("P60", "Birth certificate", "Driving licence"))
-        ),
-        ThreadEvent.CustomerStatusUpdate(
-          timestamp = LocalDateTime.of(2026, 12, 2, 16, 24),
-          responseType = ThreadReadByCustomer
-        )
-      )
+      threadRef match {
+        case "KL897865432211" =>
+          FilesRequestedNoHistory
+        case "KL897865432212" =>
+          RequestReadByCustomer
+        case "KL897865432213" =>
+          FilesReqestedWithHistory
+        case "KL897865432214" =>
+          MessageSentReplyRequested
+        case "KL897865432215" =>
+          UpdateSent
+        case _ =>
+          FilesRequestedNoHistory
+      }
     )
 
   private def sidebar(threadRef: String): ThreadSidebarDetails =
@@ -81,7 +79,21 @@ class ThreadViewController @Inject() (
       case Nil            => (None, Nil)
     }
 
-  private def justResponded: Option[String] = Some(HmrcResponseType.Request.timelineTitleKey)
+  private def justResponded(threadRef: String): Option[String] =
+    threadRef match {
+      case "KL897865432211" =>
+        Some(HmrcResponseType.Request.timelineTitleKey) // File(s) requested (Creation - no history)
+      case "KL897865432212" =>
+        None // Request read by customer
+      case "KL897865432213" =>
+        Some(HmrcResponseType.Request.timelineTitleKey) // File(s) requested (Response/additional files req)
+      case "KL897865432214" =>
+        Some(HmrcResponseType.SendAndRequestMessage.timelineTitleKey) // Message sent and reply requested
+      case "KL897865432215" =>
+        Some(HmrcResponseType.Update.timelineTitleKey) // Update sent
+      case _ =>
+        None
+    }
 
   private def isLocked: Option[String] = None
 
@@ -90,7 +102,7 @@ class ThreadViewController @Inject() (
       given Request[AnyContent] = request
 
       for {
-        history <- getThreadHistory
+        history <- getThreadHistory(threadRef)
         (latestUpdate, threadHistory) = splitLatest(history)
       } yield Ok(
         threadView(
@@ -98,7 +110,7 @@ class ThreadViewController @Inject() (
           recipientName(threadRef),
           ThreadHistoryTimeline(latestUpdate.toList, recipientName(threadRef)),
           ThreadHistoryTimeline(threadHistory, recipientName(threadRef)),
-          justResponded,
+          justResponded(threadRef),
           isLocked,
           sidebar(threadRef)
         )
