@@ -56,8 +56,10 @@ class ThreadViewController @Inject() (
         case "KL897865432215" =>
           UpdateSent
         case "KL897865432216" =>
-          Resolved
+          ResolvedDefaultMessage
         case "KL897865432217" =>
+          ResolvedCustomMessage
+        case "KL897865432218" =>
           DeadLineChanged
         case _ =>
           FilesRequestedNoHistory

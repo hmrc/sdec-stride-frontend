@@ -77,14 +77,19 @@
         @threadTimeline(latestUpdate)
       </div>
 
-    @if(isLocked.isDefined || isResolved) {
-      <p class="govuk-body" id="reply-unavailable">@messages("label.reply_action_currently_unavailable")</p>
-    } else {
-      @govukButton(
-        ButtonViewModel("label.reply")
-          .withId("reply-button")
-          .asLink(uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.ResponseTypeController.onPageLoad(threadRef).toString)
-      )
+    @isLocked match {
+      case Some(_) => {
+        <p class="govuk-body" id="reply-unavailable">@messages("label.reply_action_currently_unavailable")</p>
+      }
+      case None => {
+        @if(!isResolved) {
+          @govukButton(
+            ButtonViewModel("label.reply")
+              .withId("reply-button")
+              .asLink(uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes.ResponseTypeController.onPageLoad(threadRef).toString)
+          )
+        }
+      }
     }
 
     @if(threadHistory.events.nonEmpty) {
