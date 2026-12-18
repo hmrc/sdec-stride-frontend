@@ -49,17 +49,13 @@ class ResolveThreadControllerSpec extends AnyWordSpec with Matchers with GuiceOn
 
   "onPageLoad" should {
 
-    "return 200" in {
+    "return 200 with HTML content" in {
       val result = controller.onPageLoad(threadRef)(FakeRequest("GET", path))
-      status(result) mustBe Status.OK
-    }
 
-    "return HTML" in {
-      val result = controller.onPageLoad(threadRef)(FakeRequest("GET", path))
+      status(result) mustBe Status.OK
       contentType(result) mustBe Some("text/html")
       charset(result) mustBe Some("utf-8")
     }
-
   }
 
   "onSubmit" should {

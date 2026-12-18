@@ -197,4 +197,4 @@ label.select_whether_to_add_a_message = Select whether to use the system message
 
 label.include_your_own_message = Include your own message
 label.system_message = System message
-label.resolve_thread_system_message = The request is now complete and no further action is required from you at this time.
+label.the_request_is_now_complete_and_no_further_ = The request is now complete and no further action is required from you at this time.

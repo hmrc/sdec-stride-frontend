@@ -109,7 +109,7 @@ object CreateThreadSession {
   ): Seq[(String, String)] =
     Seq(
       ResolveAddMessage -> addMessage.toString,
-      ResolveMessage    -> (if addMessage then message.getOrElse("") else "")
+      ResolveMessage    -> message.filter(_ => addMessage).getOrElse("")
     )
 
   def resolveThread(session: Session): Option[(Boolean, Option[String])] =
