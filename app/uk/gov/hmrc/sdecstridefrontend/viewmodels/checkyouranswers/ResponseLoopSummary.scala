@@ -71,7 +71,7 @@ object ResponseLoopSummary {
         )
       else
         Seq(
-          SummaryRow("label.system_message", messages("label.resolve_thread_system_message"))
+          SummaryRow("label.system_message", messages("label.the_request_is_now_complete_and_no_further_"))
         )
 
     commonRows ++ messageRow
