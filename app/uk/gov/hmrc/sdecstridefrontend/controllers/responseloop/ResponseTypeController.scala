@@ -90,7 +90,8 @@ class ResponseTypeController @Inject() (
                     .addingToSession(CreateThreadSession.responseTypeEntries(responseType.options)*)
 
                 case ResponseTypeOptions.Resolve =>
-                  Redirect(routes.DevelopmentInProgressController.onPageLoad())
+                  Redirect(responseRoutes.ResolveThreadController.onPageLoad(threadRef))
+                    .addingToSession(CreateThreadSession.responseTypeEntries(responseType.options)*)
               }
             )
         )
