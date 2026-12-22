@@ -80,7 +80,7 @@ class CheckYourAnswersControllerSpec extends AnyWordSpec with Matchers with Guic
   }
 
   "onSubmit" must {
-    "redirect to the development in progress page until the countdown page exists" in {
+    "redirect to the Thread View page with example threadRef until the countdown page and backend exists" in {
       val result = controller.onSubmit(FakeRequest("POST", "/create-thread/check-your-answers"))
 
       status(result) mustBe Status.SEE_OTHER
