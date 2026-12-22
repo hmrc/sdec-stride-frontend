@@ -18,7 +18,7 @@ package uk.gov.hmrc.sdecstridefrontend.utils
 
 import uk.gov.hmrc.sdecstridefrontend.models.thread.CustomerStatusUpdateType.ThreadReadByCustomer
 import uk.gov.hmrc.sdecstridefrontend.models.thread.ThreadEvent.HmrcResponse
-import uk.gov.hmrc.sdecstridefrontend.models.thread.{CustomerReplyOptions, CustomerResponseType, HmrcResponseType, ThreadEvent}
+import uk.gov.hmrc.sdecstridefrontend.models.thread.{CustomerReplyOptions, CustomerResponseType, DeadlineChangedType, HmrcResponseType, ThreadEvent}
 
 import java.time.{LocalDate, LocalDateTime}
 
@@ -174,6 +174,35 @@ object ThreadHistoryProvider {
         attachments = None,
         dueDate = None,
         requestedItems = None
+      ),
+      ThreadEvent.CustomerResponse(
+        timestamp = LocalDateTime.now().minusDays(1),
+        responseType = CustomerResponseType.ReplyReceived,
+        replyOption = CustomerReplyOptions.Partial,
+        message = Some("Here are the files I can provide"),
+        attachments = Some(List("P45.pdf"))
+      ),
+      ThreadEvent.HmrcResponse(
+        timestamp = LocalDateTime.now().minusDays(2),
+        responseType = HmrcResponseType.Request,
+        message = Some(
+          "Please provide proof of your current address"
+        ),
+        attachments = None,
+        dueDate = Some(dueDate),
+        requestedItems = Some(List("Proof of address"))
+      )
+    )
+
+  val DeadLineChanged: List[ThreadEvent] =
+    List(
+      ThreadEvent.DeadlineChange(
+        timestamp = LocalDateTime.now(),
+        responseType = DeadlineChangedType.DeadlineChanged,
+        additionalMessage = Some("This is an additional message"),
+        dueDate = dueDate.plusDays(10),
+        reasonOption = "sadfasdf",
+        prevDeadline = dueDate
       ),
       ThreadEvent.CustomerResponse(
         timestamp = LocalDateTime.now().minusDays(1),
