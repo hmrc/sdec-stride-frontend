@@ -1,0 +1,165 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import java.time.LocalDate
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
+@import uk.gov.hmrc.sdecstridefrontend.forms.models.ChangeDeadline
+@import uk.gov.hmrc.sdecstridefrontend.controllers.changedeadline.routes
+@import uk.gov.hmrc.sdecstridefrontend.utils.DateTimeFormats.toDateFormat
+@import uk.gov.hmrc.govukfrontend.views.html.components.*
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.charactercount.CharacterCount
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.label.Label
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.errormessage.ErrorMessage
+@import uk.gov.hmrc.sdecstridefrontend.forms.ChangeDeadlineReason
+@import uk.gov.hmrc.sdecstridefrontend.views.html.components.ResponseDate
+@import uk.gov.hmrc.sdecstridefrontend.views.html.components.AddMessageRadios
+
+@this(
+  layout: Layout,
+  formHelper: FormWithCSRF,
+  govukErrorSummary: GovukErrorSummary,
+  govukInsetText: GovukInsetText,
+  responseDate: ResponseDate,
+  govukRadios: GovukRadios,
+  addMessageRadios: AddMessageRadios,
+  govukCharacterCount: GovukCharacterCount,
+  govukWarningText: GovukWarningText,
+  govukButton: GovukButton,
+)
+
+@(form: Form[ChangeDeadline], threadRef: String, currentDeadline: LocalDate)(implicit request: Request[_], messages: Messages)
+
+@messageHtml = {
+
+  @govukCharacterCount(
+    CharacterCount(
+      id = "message",
+      name = "message",
+      value = form("message").value,
+      maxLength = Some(1000),
+      attributes = Map(
+        "maxlength" -> "1000"
+      ),
+      label = Label(
+        content = Text(messages("label.write_your_message_or_note")),
+        classes = "govuk-label--s"
+      ),
+      hint = Some(
+        Hint(
+          content = Text(messages("label.this_will_be_recorded_in_the_thread_and_visible_to_the_customer"))
+        )
+      ),
+      errorMessage = form("message").error.map { error =>
+        ErrorMessage(
+          content = Text(messages(error.message))
+        )
+      }
+    )
+  )
+
+  @govukWarningText(
+    WarningText(
+      iconFallbackText = Some("Warning"),
+      content = Text(
+        messages("label.the_recipient_will_get_an_email_telling_them_they_have_new_message_")
+      )
+    )
+  )
+}
+
+@layout(pageTitle = title(form, messages("label.change_deadline"))) {
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      @if(form.errors.nonEmpty) {
+        @govukErrorSummary(
+          ErrorSummaryViewModel(form)
+        )
+      }
+
+      <h1 class="govuk-heading-l">
+        @messages("label.change_deadline")
+      </h1>
+
+      @govukInsetText(
+        InsetText(
+          content = Text(
+            messages("label.the_deadline_is_currently", currentDeadline.toDateFormat)
+          )
+        )
+      )
+
+      @formHelper(action = routes.ChangeDeadlineController.onSubmit(threadRef)) {
+
+        @responseDate(
+          form,
+          fieldName = "newDeadline",
+          legendKey = "label.what_is_the_new_deadline",
+          hintKey = "label.for_example_26_4_2026"
+        )
+
+        @govukRadios(
+          Radios(
+            name = "reason",
+            fieldset = Some(
+              Fieldset(
+                legend = Some(
+                  Legend(
+                    content = Text(messages("label.why_are_you_changing_the_deadline")),
+                    classes = "govuk-fieldset__legend--s"
+                  )
+                )
+              )
+            ),
+            hint = Some(
+              Hint(
+                content = Text(messages("label.this_will_be_recorded_in_the_thread"))
+              )
+            ),
+            errorMessage = form("reason").error.map { error =>
+              ErrorMessage(
+                content = Text(messages(error.message))
+              )
+            },
+            items = ChangeDeadlineReason.options.map { option =>
+              option.copy(
+                checked = form("reason").value.contains(option.value.getOrElse(""))
+              )
+            }
+          )
+        )
+
+        @addMessageRadios(
+          form = form,
+          legendKey = "label.add_an_additional_message_or_note_to_the_deadline_change",
+          legendClass = "govuk-fieldset__legend--s",
+          messageHtml = messageHtml,
+          hintKey = Some("label.select_yes_if_you_want_to_include_more_detail")
+        )
+
+        @govukButton(
+          ButtonViewModel(
+            Text(messages("label.continue"))
+          )
+        )
+
+      }
+
+    </div>
+  </div>
+}

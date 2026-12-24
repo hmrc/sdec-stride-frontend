@@ -21,6 +21,7 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.sdecstridefrontend.controllers.changedeadline.routes as changeDeadlineRoutes
 import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.utils.ThreadHistoryProvider.*
@@ -69,7 +70,7 @@ class ThreadViewController @Inject() (
       status = "Waiting",
       overdue = false,
       nextResponseDue = Some(dueDate),
-      changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url),
+      changeDeadlineLink = Some(changeDeadlineRoutes.ChangeDeadlineController.onPageLoad(threadRef).url),
       relatedReference = None,
       copyThreadLink = "",
       created = LocalDate.now(),

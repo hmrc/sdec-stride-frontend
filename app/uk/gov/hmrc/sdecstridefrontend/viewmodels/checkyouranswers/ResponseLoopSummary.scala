@@ -53,4 +53,27 @@ object ResponseLoopSummary {
       SummaryRow("label.what_you_want_to_do", messages(ResponseTypeOptions.Update.messageKey)),
       SummaryRow.preservingLineBreaks("label.message_to_the_individual", message)
     )
+
+  def resolveRows(
+    addMessage: Boolean,
+    message:    Option[String]
+  )(using messages: Messages): Seq[SummaryListRow] = {
+
+    val commonRows = Seq(
+      SummaryRow("label.what_you_want_to_do", messages(ResponseTypeOptions.Resolve.messageKey)),
+      SummaryRow("label.include_your_own_message", if addMessage then messages("label.yes") else messages("label.no"))
+    )
+
+    val messageRow =
+      if addMessage then
+        Seq(
+          SummaryRow.preservingLineBreaks("label.message_to_the_individual", message.getOrElse(""))
+        )
+      else
+        Seq(
+          SummaryRow("label.system_message", messages("label.the_request_is_now_complete_and_no_further_"))
+        )
+
+    commonRows ++ messageRow
+  }
 }

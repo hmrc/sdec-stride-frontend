@@ -1,0 +1,116 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.sdecstridefrontend.views.html.template.Layout
+@import uk.gov.hmrc.sdecstridefrontend.forms.models.ResolveThread
+@import uk.gov.hmrc.sdecstridefrontend.controllers.responseloop.routes
+
+@import uk.gov.hmrc.govukfrontend.views.html.components.*
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.charactercount.CharacterCount
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.label.Label
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.errormessage.ErrorMessage
+@import uk.gov.hmrc.sdecstridefrontend.views.html.components.AddMessageRadios
+
+@this(
+  layout: Layout,
+  formHelper: FormWithCSRF,
+  govukErrorSummary: GovukErrorSummary,
+  addMessageRadios: AddMessageRadios,
+  govukCharacterCount: GovukCharacterCount,
+  govukWarningText: GovukWarningText,
+  govukButton: GovukButton
+)
+
+@(form: Form[ResolveThread], threadRef: String, recipientName: String)(implicit request: Request[_], messages: Messages)
+
+@messageHtml = {
+
+  @govukCharacterCount(
+    CharacterCount(
+      id = "message",
+      name = "message",
+      value = form("message").value,
+      maxLength = Some(1000),
+      attributes = Map(
+        "maxlength" -> "1000"
+      ),
+      label = Label(
+        content = Text(messages("label.write_your_message")),
+        classes = "govuk-label--s"
+      ),
+      hint = Some(
+        Hint(
+          content = Text(
+            messages("label.use_this_space_to_add_a_message_about_the_thread_closure_")
+          )
+        )
+      ),
+      errorMessage = form("message").error.map { error =>
+        ErrorMessage(
+          content = Text(messages(error.message))
+        )
+      }
+    )
+  )
+
+  @govukWarningText(
+    WarningText(
+      iconFallbackText = Some("Warning"),
+      content = Text(
+        messages("label.the_recipient_will_get_an_email_telling_them_they_have_new_message_")
+      )
+    )
+  )
+}
+
+@layout(pageTitle = title(form, messages("label.do_you_want_to_add_a_message"))) {
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      @if(form.errors.nonEmpty) {
+        @govukErrorSummary(
+          ErrorSummaryViewModel(form)
+        )
+      }
+
+      <span class="govuk-caption-l">@messages("label.resolve_thread")</span>
+
+      <h1 class="govuk-heading-l">@messages("label.do_you_want_to_add_a_message")</h1>
+
+      @formHelper(action = routes.ResolveThreadController.onSubmit(threadRef)) {
+
+        @addMessageRadios(
+          form = form,
+          legendKey = "label.do_you_want_to_add_a_message",
+          legendClass = "govuk-visually-hidden",
+          messageHtml = messageHtml,
+          yesHintKey = Some("label.you_can_add_your_own_personal_message_"),
+          noHintKey = Some("label.the_system_will_send_an_automatic_message_")
+        )
+
+        @govukButton(
+          ButtonViewModel(
+            Text(messages("label.continue"))
+          )
+        )
+
+      }
+
+    </div>
+  </div>
+}
