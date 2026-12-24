@@ -26,6 +26,7 @@ import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.utils.ThreadHistoryProvider.*
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
+import uk.gov.hmrc.sdecstridefrontend.controllers.changedeadline.routes as changeDeadlineRoutes
 
 import java.time.LocalDate
 import scala.concurrent.{ExecutionContext, Future}
@@ -69,7 +70,7 @@ class ThreadViewController @Inject() (
       status = "Waiting",
       overdue = false,
       nextResponseDue = Some(dueDate),
-      changeDeadlineLink = Some(routes.DevelopmentInProgressController.onPageLoad().url),
+      changeDeadlineLink = Some(changeDeadlineRoutes.ChangeDeadlineController.onPageLoad(threadRef).url),
       relatedReference = None,
       copyThreadLink = "",
       created = LocalDate.now(),

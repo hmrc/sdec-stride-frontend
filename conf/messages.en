@@ -198,3 +198,25 @@ label.select_whether_to_add_a_message = Select whether to use the system message
 label.include_your_own_message = Include your own message
 label.system_message = System message
 label.the_request_is_now_complete_and_no_further_ = The request is now complete and no further action is required from you at this time.
+
+label.the_deadline_is_currently = The deadline is currently {0}
+label.what_is_the_new_deadline = What is the new deadline?
+label.for_example_26_4_2026 = For example, 26 4 2026
+label.the_new_deadline_must_be_in_the_future = The new date must be in the future
+label.why_are_you_changing_the_deadline = Why are you changing the deadline?
+label.this_will_be_recorded_in_the_thread = This will be recorded in the thread
+label.add_an_additional_message_or_note_to_the_deadline_change = Add an additional message or note to the deadline change?
+label.select_yes_if_you_want_to_include_more_detail = Select 'Yes' if you want to include more detail
+label.write_your_message_or_note = Write your message or note
+label.this_will_be_recorded_in_the_thread_and_visible_to_the_customer = This will be recorded in the thread and visible to the customer.
+
+label.internal_process = Internal process
+label.including_new_updates_changes_or_error_amends_to_internal_process = Including new updates, changes or error amends to internal process.
+label.customer_request = Customer request
+label.for_example_general_requests_for_additional_time = For example general requests for additional time.
+label.extra_support_requirements = Extra support requirements
+label.including_health_related_circumstances = Including health-related circumstances.
+label.customer_living_abroad = Customer living abroad
+label.this_could_include_additional_time_required_for_overseas_customers = This could include additional time required for overseas customers.
+label.legal_reasons = Legal reasons
+label.such_as_ongoing_legal_proceedings_or_other_legal_circumstances = Such as ongoing legal proceedings or other legal circumstances.

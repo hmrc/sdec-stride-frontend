@@ -17,7 +17,8 @@
 package uk.gov.hmrc.sdecstridefrontend.session
 
 import play.api.mvc.Session
-import uk.gov.hmrc.sdecstridefrontend.forms.{RecipientDetails, ResponseTypeOptions, ThreadDetails, ThreadTypeOptions}
+import uk.gov.hmrc.sdecstridefrontend.forms.{ChangeDeadlineReason, RecipientDetails, ResponseTypeOptions, ThreadDetails, ThreadTypeOptions}
+import uk.gov.hmrc.sdecstridefrontend.forms.models.ChangeDeadline
 
 import java.time.LocalDate
 import scala.util.Try
@@ -25,20 +26,24 @@ import scala.util.Try
 @deprecated("Use SessionRepository")
 object CreateThreadSession {
 
-  private val FirstName               = "firstName"
-  private val LastName                = "lastName"
-  private val Email                   = "email"
-  private val PhoneNumber             = "phoneNumber"
-  private val NationalInsuranceNumber = "nationalInsuranceNumber"
-  private val HasRelatedCase          = "hasRelatedCase"
-  private val CaseReferenceNumber     = "caseReferenceNumber"
-  private val SelectedThreadType      = "threadType"
-  private val ThreadMessage           = "threadMessage"
-  private val ThreadResponseDate      = "threadResponseDate"
-  private val SelectedResponseType    = "responseType"
-  private val UpdateMessage           = "updateMessage"
-  private val ResolveAddMessage       = "resolveAddMessage"
-  private val ResolveMessage          = "resolveMessage"
+  private val FirstName                = "firstName"
+  private val LastName                 = "lastName"
+  private val Email                    = "email"
+  private val PhoneNumber              = "phoneNumber"
+  private val NationalInsuranceNumber  = "nationalInsuranceNumber"
+  private val HasRelatedCase           = "hasRelatedCase"
+  private val CaseReferenceNumber      = "caseReferenceNumber"
+  private val SelectedThreadType       = "threadType"
+  private val ThreadMessage            = "threadMessage"
+  private val ThreadResponseDate       = "threadResponseDate"
+  private val SelectedResponseType     = "responseType"
+  private val UpdateMessage            = "updateMessage"
+  private val ResolveAddMessage        = "resolveAddMessage"
+  private val ResolveMessage           = "resolveMessage"
+  private val ChangeDeadlineDateKey    = "changeDeadlineDate"
+  private val ChangeDeadlineReasonKey  = "changeDeadlineReason"
+  private val ChangeDeadlineAddMessage = "changeDeadlineAddMessage"
+  private val ChangeDeadlineMessageKey = "changeDeadlineMessage"
 
   def recipientEntries(recipient: RecipientDetails): Seq[(String, String)] =
     Seq(
@@ -123,4 +128,34 @@ object CreateThreadSession {
 
         (addMessage, message)
       }
+
+  def changeDeadlineEntries(
+    changeDeadline: ChangeDeadline
+  ): Seq[(String, String)] =
+    Seq(
+      ChangeDeadlineDateKey    -> changeDeadline.newDeadline.toString,
+      ChangeDeadlineReasonKey  -> changeDeadline.reason.toString,
+      ChangeDeadlineAddMessage -> changeDeadline.addMessage.toString,
+      ChangeDeadlineMessageKey ->
+        (if changeDeadline.addMessage then changeDeadline.message.getOrElse("") else "")
+    )
+
+  def changeDeadline(session: Session): Option[ChangeDeadline] =
+    for {
+      dateString       <- session.get(ChangeDeadlineDateKey)
+      date             <- scala.util.Try(LocalDate.parse(dateString)).toOption
+      reasonString     <- session.get(ChangeDeadlineReasonKey)
+      reason           <- ChangeDeadlineReason.values.find(_.toString == reasonString)
+      addMessageString <- session.get(ChangeDeadlineAddMessage)
+      addMessage       <- addMessageString.toBooleanOption
+      message =
+        if addMessage then session.get(ChangeDeadlineMessageKey).filter(_.nonEmpty)
+        else None
+      if !addMessage || message.isDefined
+    } yield ChangeDeadline(
+      newDeadline = date,
+      reason = reason,
+      addMessage = addMessage,
+      message = message
+    )
 }
