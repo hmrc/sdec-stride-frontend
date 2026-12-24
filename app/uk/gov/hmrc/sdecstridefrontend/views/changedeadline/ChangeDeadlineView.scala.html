@@ -24,19 +24,21 @@
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.label.Label
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.errormessage.ErrorMessage
-@import uk.gov.hmrc.govukfrontend.views.viewmodels.dateinput.InputItem
 @import uk.gov.hmrc.sdecstridefrontend.forms.ChangeDeadlineReason
+@import uk.gov.hmrc.sdecstridefrontend.views.html.components.ResponseDate
+@import uk.gov.hmrc.sdecstridefrontend.views.html.components.AddMessageRadios
 
 @this(
   layout: Layout,
   formHelper: FormWithCSRF,
   govukErrorSummary: GovukErrorSummary,
   govukInsetText: GovukInsetText,
-  govukDateInput: GovukDateInput,
+  responseDate: ResponseDate,
   govukRadios: GovukRadios,
+  addMessageRadios: AddMessageRadios,
   govukCharacterCount: GovukCharacterCount,
   govukWarningText: GovukWarningText,
-  govukButton: GovukButton
+  govukButton: GovukButton,
 )
 
 @(form: Form[ChangeDeadline], threadRef: String, currentDeadline: LocalDate)(implicit request: Request[_], messages: Messages)
@@ -104,67 +106,11 @@
 
       @formHelper(action = routes.ChangeDeadlineController.onSubmit(threadRef)) {
 
-        @govukDateInput(
-          DateInput(
-            id = "newDeadline",
-            errorMessage =
-              form("newDeadline").error
-                .orElse(form("newDeadline.day").error)
-                .orElse(form("newDeadline.month").error)
-                .orElse(form("newDeadline.year").error)
-                .map { error =>
-                  ErrorMessage(
-                    content = Text(messages(error.message, error.args*))
-                  )
-                },
-            hint = Some(
-              Hint(
-                content = Text(messages("label.for_example_26_4_2026"))
-              )
-            ),
-            fieldset = Some(
-              Fieldset(
-                legend = Some(
-                  Legend(
-                    content = Text(messages("label.what_is_the_new_deadline")),
-                    classes = "govuk-fieldset__legend--s"
-                  )
-                )
-              )
-            ),
-            items = Seq(
-              InputItem(
-                name = "newDeadline.day",
-                classes = s"govuk-input--width-2${if form("newDeadline.day").hasErrors then " govuk-input--error" else ""}",
-                value = form("newDeadline.day").value,
-                label = Some("Day"),
-                attributes = Map(
-                  "maxlength" -> "2",
-                  "inputmode" -> "numeric"
-                )
-              ),
-              InputItem(
-                name = "newDeadline.month",
-                classes = s"govuk-input--width-2${if form("newDeadline.month").hasErrors then " govuk-input--error" else ""}",
-                value = form("newDeadline.month").value,
-                label = Some("Month"),
-                attributes = Map(
-                  "maxlength" -> "2",
-                  "inputmode" -> "numeric"
-                )
-              ),
-              InputItem(
-                name = "newDeadline.year",
-                classes = s"govuk-input--width-4${if form("newDeadline.year").hasErrors then " govuk-input--error" else ""}",
-                value = form("newDeadline.year").value,
-                label = Some("Year"),
-                attributes = Map(
-                  "maxlength" -> "4",
-                  "inputmode" -> "numeric"
-                )
-              )
-            )
-          )
+        @responseDate(
+          form,
+          fieldName = "newDeadline",
+          legendKey = "label.what_is_the_new_deadline",
+          hintKey = "label.for_example_26_4_2026"
         )
 
         @govukRadios(
@@ -198,43 +144,12 @@
           )
         )
 
-        @govukRadios(
-          Radios(
-            name = "addMessage",
-            fieldset = Some(
-              Fieldset(
-                legend = Some(
-                  Legend(
-                    content = Text(messages("label.add_an_additional_message_or_note_to_the_deadline_change")),
-                    classes = "govuk-fieldset__legend--s"
-                  )
-                )
-              )
-            ),
-            hint = Some(
-              Hint(
-                content = Text(messages("label.select_yes_if_you_want_to_include_more_detail"))
-              )
-            ),
-            errorMessage = form("addMessage").error.map { error =>
-              ErrorMessage(
-                content = Text(messages(error.message))
-              )
-            },
-            items = Seq(
-              RadioItem(
-                content = Text(messages("label.yes")),
-                value = Some("true"),
-                checked = form("addMessage").value.contains("true"),
-                conditionalHtml = Some(messageHtml)
-              ),
-              RadioItem(
-                content = Text(messages("label.no")),
-                value = Some("false"),
-                checked = form("addMessage").value.contains("false")
-              )
-            )
-          )
+        @addMessageRadios(
+          form = form,
+          legendKey = "label.add_an_additional_message_or_note_to_the_deadline_change",
+          legendClass = "govuk-fieldset__legend--s",
+          messageHtml = messageHtml,
+          hintKey = Some("label.select_yes_if_you_want_to_include_more_detail")
         )
 
         @govukButton(

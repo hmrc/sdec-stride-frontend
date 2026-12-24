@@ -1,0 +1,80 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import play.api.data.Form
+@import play.twirl.api.Html
+@import uk.gov.hmrc.govukfrontend.views.html.components._
+
+@this(govukRadios: GovukRadios)
+
+@(
+  form: Form[_],
+  legendKey: String,
+  legendClass: String,
+  messageHtml: Html,
+  hintKey: Option[String] = None,
+  yesHintKey: Option[String] = None,
+  noHintKey: Option[String] = None
+)(implicit messages: Messages)
+
+@govukRadios(
+  Radios(
+    name = "addMessage",
+    fieldset = Some(
+      Fieldset(
+        legend = Some(
+          Legend(
+            content = Text(messages(legendKey)),
+            classes = legendClass
+          )
+        )
+      )
+    ),
+    hint = hintKey.map { key =>
+      Hint(
+        content = Text(messages(key))
+      )
+    },
+    errorMessage = form("addMessage").error.map { error =>
+      ErrorMessage(
+        content = Text(messages(error.message, error.args*))
+      )
+    },
+    items = Seq(
+      RadioItem(
+        content = Text(messages("label.yes")),
+        value = Some("true"),
+        checked = form("addMessage").value.contains("true"),
+        conditionalHtml = Some(messageHtml),
+        hint = yesHintKey.map { key =>
+          Hint(
+            content = Text(messages(key))
+          )
+        }
+      ),
+      RadioItem(
+        content = Text(messages("label.no")),
+        value = Some("false"),
+        checked = form("addMessage").value.contains("false"),
+        hint = noHintKey.map { key =>
+          Hint(
+            content = Text(messages(key))
+          )
+        }
+      )
+    )
+  )
+)

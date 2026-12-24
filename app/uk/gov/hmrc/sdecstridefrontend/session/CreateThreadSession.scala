@@ -17,8 +17,8 @@
 package uk.gov.hmrc.sdecstridefrontend.session
 
 import play.api.mvc.Session
-import uk.gov.hmrc.sdecstridefrontend.forms.{ChangeDeadlineReason, RecipientDetails, ResponseTypeOptions, ThreadDetails, ThreadTypeOptions}
 import uk.gov.hmrc.sdecstridefrontend.forms.models.ChangeDeadline
+import uk.gov.hmrc.sdecstridefrontend.forms.{ChangeDeadlineReason, RecipientDetails, ResponseTypeOptions, ThreadDetails, ThreadTypeOptions}
 
 import java.time.LocalDate
 import scala.util.Try

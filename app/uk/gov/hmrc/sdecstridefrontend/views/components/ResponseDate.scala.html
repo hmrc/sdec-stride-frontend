@@ -21,34 +21,46 @@
   govukDateInput: GovukDateInput
 )
 
-@(form: Form[_])(implicit messages: Messages)
+@(
+  form: Form[_],
+  fieldName: String = "responseDate",
+  legendKey: String = "label.when_do_you_need_a_reply",
+  hintKey: String = "label.enter_a_deadline_for_a_response_from_your_recipient"
+)(implicit messages: Messages)
 
-  @govukDateInput(DateInput(
-    id = "responseDate",
+@govukDateInput(
+  DateInput(
+    id = fieldName,
     errorMessage =
-      form("responseDate").error
-        .orElse(form("responseDate.day").error)
-        .orElse(form("responseDate.month").error)
-        .orElse(form("responseDate.year").error)
+      form(fieldName).error
+        .orElse(form(s"$fieldName.day").error)
+        .orElse(form(s"$fieldName.month").error)
+        .orElse(form(s"$fieldName.year").error)
         .map { error =>
           ErrorMessage(
             content = Text(messages(error.message, error.args*))
           )
         },
-    hint = Some(Hint(
-      content = Text(messages("label.enter_a_deadline_for_a_response_from_your_recipient"))
-    )),
-    fieldset = Some(Fieldset(
-      legend = Some(Legend(
-        content = Text(messages("label.when_do_you_need_a_reply")),
-        classes = "govuk-fieldset__legend--s"
-      ))
-    )),
+    hint = Some(
+      Hint(
+        content = Text(messages(hintKey))
+      )
+    ),
+    fieldset = Some(
+      Fieldset(
+        legend = Some(
+          Legend(
+            content = Text(messages(legendKey)),
+            classes = "govuk-fieldset__legend--s"
+          )
+        )
+      )
+    ),
     items = Seq(
       InputItem(
-        name = "responseDate.day",
-        classes = s"govuk-input--width-2${if form("responseDate.day").hasErrors then " govuk-input--error" else ""}",
-        value = form("responseDate.day").value,
+        name = s"$fieldName.day",
+        classes = s"govuk-input--width-2${if form(s"$fieldName.day").hasErrors then " govuk-input--error" else ""}",
+        value = form(s"$fieldName.day").value,
         label = Some("Day"),
         attributes = Map(
           "maxlength" -> "2",
@@ -56,9 +68,9 @@
         )
       ),
       InputItem(
-        name = "responseDate.month",
-        classes = s"govuk-input--width-2${if form("responseDate.month").hasErrors then " govuk-input--error" else ""}",
-        value = form("responseDate.month").value,
+        name = s"$fieldName.month",
+        classes = s"govuk-input--width-2${if form(s"$fieldName.month").hasErrors then " govuk-input--error" else ""}",
+        value = form(s"$fieldName.month").value,
         label = Some("Month"),
         attributes = Map(
           "maxlength" -> "2",
@@ -66,9 +78,9 @@
         )
       ),
       InputItem(
-        name = "responseDate.year",
-        classes = s"govuk-input--width-4${if form("responseDate.year").hasErrors then " govuk-input--error" else ""}",
-        value = form("responseDate.year").value,
+        name = s"$fieldName.year",
+        classes = s"govuk-input--width-4${if form(s"$fieldName.year").hasErrors then " govuk-input--error" else ""}",
+        value = form(s"$fieldName.year").value,
         label = Some("Year"),
         attributes = Map(
           "maxlength" -> "4",
@@ -76,4 +88,5 @@
         )
       )
     )
-  ))
+  )
+)

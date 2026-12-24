@@ -23,12 +23,13 @@
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.label.Label
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.hint.Hint
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.errormessage.ErrorMessage
+@import uk.gov.hmrc.sdecstridefrontend.views.html.components.AddMessageRadios
 
 @this(
   layout: Layout,
   formHelper: FormWithCSRF,
   govukErrorSummary: GovukErrorSummary,
-  govukRadios: GovukRadios,
+  addMessageRadios: AddMessageRadios,
   govukCharacterCount: GovukCharacterCount,
   govukWarningText: GovukWarningText,
   govukButton: GovukButton
@@ -93,40 +94,13 @@
 
       @formHelper(action = routes.ResolveThreadController.onSubmit(threadRef)) {
 
-        @govukRadios(
-          Radios(
-            name = "addMessage",
-            fieldset = Some(
-              Fieldset(
-                legend = Some(
-                  Legend(
-                    content = Text(messages("label.do_you_want_to_add_a_message")),
-                    classes = "govuk-visually-hidden"
-                  )
-                )
-              )
-            ),
-            errorMessage = form("addMessage").error.map { error =>
-              ErrorMessage(
-                content = Text(messages(error.message))
-              )
-            },
-            items = Seq(
-              RadioItem(
-                content = Text(messages("label.yes")),
-                value = Some("true"),
-                checked = form("addMessage").value.contains("true"),
-                conditionalHtml = Some(messageHtml),
-                hint = Some(Hint(content = Text(messages("label.you_can_add_your_own_personal_message_")))),
-              ),
-              RadioItem(
-                content = Text(messages("label.no")),
-                value = Some("false"),
-                checked = form("addMessage").value.contains("false"),
-                hint = Some(Hint(content = Text(messages("label.the_system_will_send_an_automatic_message_"))))
-              )
-            )
-          )
+        @addMessageRadios(
+          form = form,
+          legendKey = "label.do_you_want_to_add_a_message",
+          legendClass = "govuk-visually-hidden",
+          messageHtml = messageHtml,
+          yesHintKey = Some("label.you_can_add_your_own_personal_message_"),
+          noHintKey = Some("label.the_system_will_send_an_automatic_message_")
         )
 
         @govukButton(

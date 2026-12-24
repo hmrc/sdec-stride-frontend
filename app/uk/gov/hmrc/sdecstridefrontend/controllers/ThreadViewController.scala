@@ -21,12 +21,12 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.sdecstridefrontend.controllers.changedeadline.routes as changeDeadlineRoutes
 import uk.gov.hmrc.sdecstridefrontend.models.thread.{HmrcResponseType, ThreadEvent}
 import uk.gov.hmrc.sdecstridefrontend.security.action.StrideAuthAlgebra
 import uk.gov.hmrc.sdecstridefrontend.utils.ThreadHistoryProvider.*
 import uk.gov.hmrc.sdecstridefrontend.viewmodels.thread.{ThreadHistoryTimeline, ThreadSidebarDetails}
 import uk.gov.hmrc.sdecstridefrontend.views.html.ThreadView
-import uk.gov.hmrc.sdecstridefrontend.controllers.changedeadline.routes as changeDeadlineRoutes
 
 import java.time.LocalDate
 import scala.concurrent.{ExecutionContext, Future}
